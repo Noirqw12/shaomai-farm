@@ -163,9 +163,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .seed-chip .sc-count{background:#f6e8c9;border-radius:99px;padding:1px 6px;font-size:10px;color:#8a6a3e;}
 .seed-chip.selected .sc-count{background:#d5efc0;color:#2f7d3c;}
 .tip-line{font-size:11px;color:#6b4b26;text-align:center;padding:2px 0 6px;min-height:24px;transition:opacity .2s;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.6);}
-.rain-layer{position:absolute;inset:-40px;z-index:40;pointer-events:none;opacity:0;transition:opacity .5s;background-image:repeating-linear-gradient(105deg,rgba(215,238,255,.55) 0px,rgba(215,238,255,.55) 1.5px,transparent 1.5px,transparent 14px);background-size:28px 48px;animation:rainFall .5s linear infinite;}
-.app.raining .rain-layer{opacity:.5;}
-@keyframes rainFall{from{background-position:0 0;}to{background-position:-12px 48px;}}
 
 /* ========== 底部导航（木栏） ========== */
 .tabbar{position:relative;display:flex;flex:none;z-index:20;background:linear-gradient(180deg,#c99156 0%,#a76d38 45%,#8d572a 100%);border-top:3px solid #f6e2b8;box-shadow:0 -3px 0 rgba(90,50,15,.25),0 -8px 16px rgba(40,20,5,.22);padding:7px 4px calc(5px + env(safe-area-inset-bottom));}
@@ -448,7 +445,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 </head>
 <body>
 <div class="app" id="app" data-phase="day">
-  <div class="rain-layer" aria-hidden="true"></div>
 
   <header class="hud">
     <div class="profile-card">
@@ -488,7 +484,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
         <div class="vignette"></div>
         <div class="petal-layer" id="petalLayer"></div>
       </div>
-      <div class="sky-chip"><span id="skyInfo">☀️ 晴天 · 第1天 08:00</span></div>
+      <div class="sky-chip"><span id="skyInfo">☀️ 第1天 08:00</span></div>
       <div class="side-fabs">
         <button class="fab" data-action="settings" aria-label="设置"><span class="fab-ic">⚙️</span><span class="fab-tx">设置</span></button>
         <button class="fab" id="btnSound" data-action="sound" aria-label="音效开关"><span class="fab-ic" id="soundIco">🔊</span><span class="fab-tx">音效</span></button>
@@ -670,7 +666,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
       selectedSeed: 'carrot',
       market: {},
       marketAt: now,
-      weather: { type: 'sunny', until: now + 180000 },
       neighbor: null,
       guideSeen: false,
       redeemed: {}
@@ -712,6 +707,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     out.plots = (Array.isArray(s.plots) && s.plots.length === 16) ? s.plots.map(normalizePlot) : base.plots;
     out.orders = Array.isArray(s.orders) ? s.orders : [];
     out.redeemed = (s.redeemed && typeof s.redeemed === 'object') ? s.redeemed : {};
+    delete out.weather;   // 老存档里残留的天气字段，直接丢弃
     if (typeof out.level !== 'number' || out.level < 1) out.level = 1;
     if (typeof out.xp !== 'number') out.xp = 0;
     if (typeof out.coins !== 'number') out.coins = 0;
@@ -850,7 +846,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     save();
   }
 
-  /* ================= 价格 & 天气 ================= */
+  /* ================= 价格 & 时间 ================= */
   function priceOf(id){
     const c = crop(id);
     const m = state.market[id] || 1;
@@ -860,27 +856,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   function rollMarket(now){
     CROPS.forEach(c => { state.market[c.id] = +(0.84 + Math.random() * 0.42).toFixed(2); });
     state.marketAt = now;
-  }
-
-  function rollWeather(now){
-    const r = Math.random();
-    const type = r < 0.62 ? 'sunny' : (r < 0.88 ? 'cloudy' : 'rain');
-    state.weather = { type: type, until: now + (90 + Math.random() * 200) * 1000 };
-  }
-
-  function rainWater(){
-    let n = 0;
-    state.plots.forEach(p => {
-      if (!p.locked && p.crop && p.progress < 1 && !p.watered) {
-        p.watered = true;
-        bumpProgress(p, 0.2);
-        n++;
-      }
-    });
-    if (n > 0) { toast('🌧️ 下雨啦！' + n + ' 块地自动喝饱了水'); sfx('water'); }
-    else toast('🌧️ 下雨啦！');
-    renderCurrent();
-    save();
   }
 
   function timeInfo(now){
@@ -895,15 +870,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 
   function renderSky(now){
     const ti = timeInfo(now);
-    const w = state.weather ? state.weather.type : 'sunny';
-    const wEmoji = w === 'rain' ? '🌧️' : w === 'cloudy' ? '☁️' : (ti.phase === 'night' ? '🌙' : '☀️');
-    const wName = w === 'rain' ? '小雨' : w === 'cloudy' ? '多云' : '晴天';
-    const sig = ti.phase + '|' + w + '|' + ti.day + '|' + ti.hh + ':' + ti.mm;
+    const pEmoji = ti.phase === 'night' ? '🌙' : ti.phase === 'dawn' ? '🌅' : ti.phase === 'dusk' ? '🌇' : '☀️';
+    const sig = ti.phase + '|' + ti.day + '|' + ti.hh + ':' + ti.mm;
     if (sig === lastSkySig) return;
     lastSkySig = sig;
     app.dataset.phase = ti.phase;
-    app.classList.toggle('raining', w === 'rain');
-    skyInfo.textContent = wEmoji + ' ' + wName + ' · 第' + ti.day + '天 ' + ti.hh + ':' + ti.mm;
+    skyInfo.textContent = pEmoji + ' 第' + ti.day + '天 ' + ti.hh + ':' + ti.mm;
   }
 
   /* ================= 作物生长 ================= */
@@ -2098,11 +2070,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     for (const p of state.plots) {
       if (!p.locked && p.crop && p.progress < 1) advancePlot(p, now);
     }
-    if (!state.weather || now >= state.weather.until) {
-      rollWeather(now);
-      renderSky(now);
-      if (state.weather.type === 'rain') rainWater();
-    }
     if (now - (state.marketAt || 0) > 5 * 60 * 1000) {
       rollMarket(now);
       if (currentTab === 'warehouse') renderWarehouse();
@@ -2178,7 +2145,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     ensureOrders();
     if (!state.marketAt || now - state.marketAt > 5 * 60 * 1000) rollMarket(now);
     ensureNeighbor(now);
-    if (!state.weather || now >= state.weather.until) rollWeather(now);
 
     buildPlotGrid();
     bindEvents();
