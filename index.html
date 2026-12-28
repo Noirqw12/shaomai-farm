@@ -357,6 +357,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .fr-btns button:active{transform:scale(.94);}
 .fr-btns button:disabled{opacity:.35;background:#efe9db;color:#9a8f7a;}
 
+/* ========== 兑换码 ========== */
+.code-input{width:100%;padding:13px 14px;border-radius:14px;border:2px solid #e7d4a8;background:#fffdf6;font-size:17px;font-weight:800;color:#4a3418;text-align:center;letter-spacing:2px;outline:none;font-family:inherit;margin-bottom:8px;display:block;}
+.code-input:focus{border-color:#e2a53a;box-shadow:0 0 0 3px rgba(226,165,58,.18);}
+.code-input::placeholder{color:#c2b191;font-weight:600;letter-spacing:0;font-size:13px;}
+.code-msg{min-height:20px;font-size:12px;font-weight:800;text-align:center;margin-bottom:6px;color:#d4452b;line-height:20px;}
+
 /* 小屏适配 */
 @media (max-height:720px){
   .plot-zone{top:59%;}
@@ -475,6 +481,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   const ITEM_MAP = {};
   ITEMS.forEach(it => { ITEM_MAP[it.id] = it; });
 
+  // 兑换码（每个存档每个码限兑一次）
+  const REDEEM_CODES = [
+    { code: '烧麦真帅', coins: 888888 }
+  ];
+  function normCode(v){ return String(v || '').replace(/\s+/g, '').toUpperCase(); }
+
   const DECORS = [
     { id:'flowers', name:'角落花坛', emoji:'🌷', price:300,  desc:'把农场点缀得更有生机' },
     { id:'dog',     name:'看门小狗', emoji:'🐕', price:600,  desc:'忠实伙伴，守在农场边' },
@@ -573,7 +585,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
       marketAt: now,
       weather: { type: 'sunny', until: now + 180000 },
       neighbor: null,
-      guideSeen: false
+      guideSeen: false,
+      redeemed: {}
     };
     CROPS.forEach(c => { s.market[c.id] = +(0.84 + Math.random() * 0.42).toFixed(2); });
     return s;
@@ -611,6 +624,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     out.decor = Array.isArray(s.decor) ? s.decor.filter(id => DECOR_MAP[id]) : [];
     out.plots = (Array.isArray(s.plots) && s.plots.length === 16) ? s.plots.map(normalizePlot) : base.plots;
     out.orders = Array.isArray(s.orders) ? s.orders : [];
+    out.redeemed = (s.redeemed && typeof s.redeemed === 'object') ? s.redeemed : {};
     if (typeof out.level !== 'number' || out.level < 1) out.level = 1;
     if (typeof out.xp !== 'number') out.xp = 0;
     if (typeof out.coins !== 'number') out.coins = 0;
@@ -1317,6 +1331,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
           '<p><b>📋 订单</b>：按订单要求交货，赚金币和经验升级。</p>' +
           '<p><b>🏡 邻居家</b>：每 5 分钟可摘 3 个邻居的菜。</p>' +
           '<p><b>🔒 开垦土地</b>：金币和等级够了，点锁着的地块就能开垦。</p>' +
+          '<p><b>🎁 兑换码</b>：在「设置 → 兑换码」输入兑换码领奖励，每个兑换码每个存档只能兑一次。</p>' +
         '</div>' +
         '<button class="btn-primary" data-action="closemodal">知道啦</button>' +
       '</div>'
@@ -1328,6 +1343,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
       '<div id="settingsSheet">' +
         '<h2 class="m-title">⚙️ 设置</h2>' +
         '<div class="set-row"><span>🔊 游戏音效</span><button class="switch' + (state.settings.sound ? ' on' : '') + '" data-action="togglesound"><i></i></button></div>' +
+        '<div class="set-row"><span>🎁 兑换码</span><button class="linkbtn" data-action="redeemask">兑换</button></div>' +
         '<div class="set-row"><span>📖 玩法说明</span><button class="linkbtn" data-action="help">查看</button></div>' +
         '<div class="set-row"><span>🔄 重新开始</span><button class="linkbtn danger" data-action="resetask">重置存档</button></div>' +
         '<p class="m-sub center" style="margin-top:12px;">游戏进度自动保存在当前浏览器中</p>' +
@@ -1839,6 +1855,62 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     renderCurrent(); save(); flushLevelUps();
   }
 
+  /* ================= 兑换码 ================= */
+  function openRedeem(){
+    openModal(
+      '<div>' +
+        '<h2 class="m-title">🎁 兑换码</h2>' +
+        '<p class="m-sub">输入兑换码领取奖励，每个兑换码只能兑换一次</p>' +
+        '<input id="redeemInput" class="code-input" type="text" placeholder="请输入兑换码" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" />' +
+        '<div class="code-msg" id="redeemMsg"></div>' +
+        '<div class="sheet-row">' +
+          '<button class="btn-ghost" data-action="closemodal">关闭</button>' +
+          '<button class="btn-primary small" style="flex:1;width:auto;" data-action="redeemdo">立即兑换</button>' +
+        '</div>' +
+      '</div>'
+    );
+    const inp = document.getElementById('redeemInput');
+    if (inp) {
+      setTimeout(() => { try { inp.focus(); } catch (e) {} }, 120);
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); redeemCode(inp.value); }
+      });
+    }
+  }
+
+  function redeemFail(msg){
+    const m = document.getElementById('redeemMsg');
+    if (m) m.textContent = msg;
+    sfx('error');
+  }
+
+  function redeemCode(raw){
+    const code = normCode(raw);
+    if (!code) { redeemFail('请先输入兑换码'); return; }
+    const found = REDEEM_CODES.find(c => normCode(c.code) === code);
+    if (!found) { redeemFail('❌ 兑换码无效，请检查后再试'); return; }
+    const key = normCode(found.code);
+    if (state.redeemed[key]) { redeemFail('⚠️ 这个兑换码已经兑换过了'); return; }
+    state.redeemed[key] = Date.now();
+    state.coins += found.coins;
+    state.stats.earned = (state.stats.earned || 0) + found.coins;
+    sfx('levelup');
+    const pill = document.querySelector('.coin-pill');
+    floatAt(pill, '+🪙 ' + fmt(found.coins), '#ffe08a');
+    burst(pill, ['🪙', '💰', '✨', '🎉']);
+    openModal(
+      '<div class="levelup">' +
+        '<div class="lu-emoji">🎁</div>' +
+        '<h2 class="m-title">兑换成功！</h2>' +
+        '<div class="lu-title">' + found.code + '</div>' +
+        '<p class="lu-reward">金币奖励 <b>🪙 +' + fmt(found.coins) + '</b></p>' +
+        '<p class="m-sub" style="margin-top:-4px;">当前金币：🪙 ' + fmt(state.coins) + '</p>' +
+        '<button class="btn-primary" data-action="closemodal">太棒了！</button>' +
+      '</div>'
+    );
+    renderHUD(); renderCurrent(); save();
+  }
+
   /* ================= 设置 ================= */
   function toggleSound(fromSettings){
     state.settings.sound = !state.settings.sound;
@@ -1895,6 +1967,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
       case 'steal': stealFromNeighbor(+el.dataset.k); break;
       case 'togglesound': toggleSound(!!document.getElementById('settingsSheet')); break;
       case 'help': openHelp(); break;
+      case 'redeemask': openRedeem(); break;
+      case 'redeemdo': {
+        const rin = document.getElementById('redeemInput');
+        redeemCode(rin ? rin.value : '');
+        break;
+      }
       case 'resetask': openResetAsk(); break;
       case 'resetdo': doReset(); break;
       case 'guideok':
