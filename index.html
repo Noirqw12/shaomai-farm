@@ -363,6 +363,75 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .code-input::placeholder{color:#c2b191;font-weight:600;letter-spacing:0;font-size:13px;}
 .code-msg{min-height:20px;font-size:12px;font-weight:800;text-align:center;margin-bottom:6px;color:#d4452b;line-height:20px;}
 
+/* ========== 画风升级：氛围层 ========== */
+.scenery-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+.sky-bloom{position:absolute;inset:0;background:radial-gradient(75% 42% at 46% 0%,rgba(255,250,225,.42),rgba(255,250,225,0) 70%);mix-blend-mode:screen;transition:opacity 1.2s;}
+.sun-rays{position:absolute;left:-30%;top:-24%;width:120%;height:95%;background:repeating-conic-gradient(from 96deg at 30% 12%,rgba(255,244,196,0) 0deg 5deg,rgba(255,244,196,.17) 7deg 9.5deg,rgba(255,244,196,0) 11.5deg 17deg);filter:blur(4px);mix-blend-mode:screen;animation:raysBreath 9s ease-in-out infinite;transition:opacity 1.4s;-webkit-mask-image:radial-gradient(62% 74% at 30% 12%,#000 0%,rgba(0,0,0,.8) 32%,transparent 78%);mask-image:radial-gradient(62% 74% at 30% 12%,#000 0%,rgba(0,0,0,.8) 32%,transparent 78%);}
+@keyframes raysBreath{0%,100%{opacity:.5;}50%{opacity:.95;}}
+.app[data-phase="night"] .sun-rays{animation:none;opacity:0;}
+.app[data-phase="night"] .sky-bloom{opacity:.25;}
+.cloud{position:absolute;width:88px;height:26px;background:#fff;border-radius:50px;opacity:.5;filter:blur(2px);top:9%;left:-130px;animation:cloudDrift 120s linear infinite;}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%;}
+.cloud::before{width:38px;height:38px;left:12px;top:-19px;}
+.cloud::after{width:26px;height:26px;right:14px;top:-12px;}
+.cloud.c2{width:64px;height:20px;top:16.5%;opacity:.4;animation-duration:170s;animation-delay:-70s;}
+.cloud.c2::before{width:28px;height:28px;top:-14px;left:10px;}
+.cloud.c2::after{width:20px;height:20px;top:-9px;right:10px;}
+@keyframes cloudDrift{0%{transform:translateX(0);}100%{transform:translateX(680px);}}
+.twinkle{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.9) 35%,rgba(255,255,255,0) 70%);opacity:0;animation:twinkle 3.4s ease-in-out infinite;}
+.twinkle::before,.twinkle::after{content:"";position:absolute;left:50%;top:50%;background:rgba(255,255,255,.9);border-radius:99px;transform:translate(-50%,-50%);}
+.twinkle::before{width:18px;height:2px;}
+.twinkle::after{width:2px;height:18px;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3);}50%{opacity:.95;transform:scale(1);}}
+.butterfly{position:absolute;width:16px;height:12px;}
+.butterfly::after{content:"";position:absolute;left:50%;top:2px;width:2.5px;height:8px;background:#6b4a1e;border-radius:99px;transform:translateX(-50%);}
+.butterfly .bw{position:absolute;top:0;width:8px;height:11px;background:linear-gradient(135deg,#ffe27a,#ff9f3e);border-radius:80% 80% 55% 55%;box-shadow:0 0 3px rgba(255,180,60,.55);}
+.butterfly .bw.l{left:0;transform-origin:100% 60%;animation:wingL .3s ease-in-out infinite alternate;}
+.butterfly .bw.r{right:0;transform-origin:0% 60%;animation:wingR .3s ease-in-out infinite alternate;background:linear-gradient(225deg,#ffe27a,#ff9f3e);}
+@keyframes wingL{0%{transform:rotateY(0deg) rotate(-6deg);}100%{transform:rotateY(64deg) rotate(-16deg);}}
+@keyframes wingR{0%{transform:rotateY(0deg) rotate(6deg);}100%{transform:rotateY(-64deg) rotate(16deg);}}
+.butterfly.b1{left:9%;top:53%;animation:flyPath1 24s ease-in-out infinite alternate;}
+.butterfly.b2{right:7%;top:38%;animation:flyPath2 28s ease-in-out infinite alternate;}
+.butterfly.b2 .bw{background:linear-gradient(135deg,#d9efff,#7db7ff);box-shadow:0 0 3px rgba(120,180,255,.6);}
+.butterfly.b2 .bw.r{background:linear-gradient(225deg,#d9efff,#7db7ff);}
+@keyframes flyPath1{0%{transform:translate(0,0) rotate(-6deg);}25%{transform:translate(64px,-44px) rotate(8deg);}50%{transform:translate(126px,12px) rotate(-8deg);}75%{transform:translate(44px,54px) rotate(6deg);}100%{transform:translate(-18px,12px) rotate(-5deg);}}
+@keyframes flyPath2{0%{transform:translate(0,0) rotate(6deg);}30%{transform:translate(-74px,32px) rotate(-8deg);}60%{transform:translate(-32px,-54px) rotate(7deg);}100%{transform:translate(30px,-12px) rotate(-5deg);}}
+.fireflies{position:absolute;inset:0;opacity:0;transition:opacity 2s;}
+.app[data-phase="night"] .fireflies{opacity:1;}
+.fireflies i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6a8;box-shadow:0 0 8px 3px rgba(255,230,110,.75);animation:flyGlow 5.5s ease-in-out infinite;}
+.fireflies i:nth-child(1){left:8%;top:50%;animation-delay:0s;}
+.fireflies i:nth-child(2){left:20%;top:66%;animation-delay:-1.3s;}
+.fireflies i:nth-child(3){left:34%;top:78%;animation-delay:-2.6s;}
+.fireflies i:nth-child(4){left:66%;top:76%;animation-delay:-.8s;}
+.fireflies i:nth-child(5){left:80%;top:68%;animation-delay:-3.4s;}
+.fireflies i:nth-child(6){left:90%;top:56%;animation-delay:-2s;}
+.fireflies i:nth-child(7){left:44%;top:72%;animation-delay:-4.1s;}
+@keyframes flyGlow{0%,100%{opacity:.1;transform:translate(0,0) scale(.7);}30%{opacity:1;}55%{opacity:.35;transform:translate(14px,-18px) scale(1);}80%{opacity:.9;transform:translate(-8px,-30px) scale(.85);}}
+.vignette{position:absolute;inset:0;background:radial-gradient(115% 82% at 50% 44%,rgba(0,0,0,0) 60%,rgba(34,54,14,.2) 100%);}
+.petal-layer{position:absolute;inset:0;overflow:hidden;}
+.petal{position:absolute;width:9px;height:9px;border-radius:72% 0 72% 0;background:linear-gradient(135deg,#ffe3ee,#ff9dc3);box-shadow:0 0 4px rgba(255,180,210,.55);opacity:0;pointer-events:none;animation:petalFall var(--dur,7s) linear forwards;}
+@keyframes petalFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg);}10%{opacity:.95;}75%{opacity:.85;}100%{opacity:0;transform:translate3d(var(--dx,-140px),var(--dy,420px),0) rotate(var(--rot,560deg));}}
+
+/* 成熟地块金色光环 + 生长摇摆 */
+.ready-halo{position:absolute;width:90%;height:90%;}
+.ready-halo i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,240,160,0) 0deg,rgba(255,244,170,.78) 13deg,rgba(255,240,160,0) 26deg,rgba(255,240,160,0) 49deg,rgba(255,244,170,.78) 62deg,rgba(255,240,160,0) 75deg,rgba(255,240,160,0) 98deg,rgba(255,244,170,.78) 111deg,rgba(255,240,160,0) 124deg,rgba(255,240,160,0) 147deg,rgba(255,244,170,.78) 160deg,rgba(255,240,160,0) 173deg,rgba(255,240,160,0) 196deg,rgba(255,244,170,.78) 209deg,rgba(255,240,160,0) 222deg,rgba(255,240,160,0) 245deg,rgba(255,244,170,.78) 258deg,rgba(255,240,160,0) 271deg,rgba(255,240,160,0) 294deg,rgba(255,244,170,.78) 307deg,rgba(255,240,160,0) 320deg,rgba(255,240,160,0) 343deg);-webkit-mask-image:radial-gradient(circle,#000 16%,rgba(0,0,0,.65) 48%,transparent 72%);mask-image:radial-gradient(circle,#000 16%,rgba(0,0,0,.65) 48%,transparent 72%);animation:haloSpin 8s linear infinite;filter:blur(1.2px);}
+@keyframes haloSpin{to{transform:rotate(360deg);}}
+.plot.growing .crop .cs,.plot.growing .crop .sprout{transform-origin:50% 90%;animation:cropSway 3.6s ease-in-out infinite alternate;}
+.plot:nth-child(3n) .crop .cs,.plot:nth-child(3n) .crop .sprout{animation-delay:-1.2s;}
+.plot:nth-child(3n+1) .crop .cs,.plot:nth-child(3n+1) .crop .sprout{animation-delay:-2.4s;}
+@keyframes cropSway{from{transform:rotate(-2.4deg);}to{transform:rotate(2.6deg);}}
+
+/* 金币胶囊：光泽扫过 + 变动跳动 */
+.coin-pill{position:relative;overflow:hidden;}
+.coin-pill::after{content:"";position:absolute;top:-40%;left:-70%;width:34%;height:180%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));transform:skewX(-18deg);animation:coinShine 4.6s ease-in-out infinite;pointer-events:none;}
+@keyframes coinShine{0%,55%{left:-70%;}80%,100%{left:130%;}}
+.coin-pill.bump{animation:coinBump .4s ease-out;}
+@keyframes coinBump{0%{transform:scale(1);}35%{transform:scale(1.13);}70%{transform:scale(.97);}100%{transform:scale(1);}}
+
+/* 有待收作物时“一键收获”呼吸光环 */
+#btnHarvestAll.ready-pulse .q-ic{animation:qPulse 1.5s ease-in-out infinite;}
+@keyframes qPulse{0%,100%{box-shadow:0 3px 0 rgba(120,70,25,.45),0 6px 12px rgba(60,30,5,.25),0 0 0 0 rgba(255,214,80,.8);}50%{box-shadow:0 3px 0 rgba(120,70,25,.45),0 6px 12px rgba(60,30,5,.25),0 0 0 10px rgba(255,214,80,0);}}
+
 /* 小屏适配 */
 @media (max-height:720px){
   .plot-zone{top:59%;}
@@ -400,9 +469,25 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   </header>
 
   <section class="view view-farm active" id="view-farm">
-    <div class="bg-layer"><img class="bg-img" alt="" draggable="false" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TAbxb6eoPoFv6wxAAc0cxadbnah"></div>
+    <div class="bg-layer"><img class="bg-img" alt="" draggable="false" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ft0MbygIXo4ZOxx7jHich4zGnCf"></div>
     <div class="phase-tint"></div>
     <div class="farm-stage">
+      <div class="scenery-fx" aria-hidden="true">
+        <div class="sky-bloom"></div>
+        <div class="sun-rays"></div>
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <div class="twinkle" style="left:57%;top:44%;animation-delay:-.4s"></div>
+        <div class="twinkle" style="left:64%;top:47.5%;animation-delay:-1.6s"></div>
+        <div class="twinkle" style="left:72%;top:50.5%;animation-delay:-2.4s"></div>
+        <div class="twinkle" style="left:81%;top:53.5%;animation-delay:-1s"></div>
+        <div class="twinkle" style="left:60%;top:45.5%;animation-delay:-2.9s"></div>
+        <div class="butterfly b1"><i class="bw l"></i><i class="bw r"></i></div>
+        <div class="butterfly b2"><i class="bw l"></i><i class="bw r"></i></div>
+        <div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="vignette"></div>
+        <div class="petal-layer" id="petalLayer"></div>
+      </div>
       <div class="sky-chip"><span id="skyInfo">☀️ 晴天 · 第1天 08:00</span></div>
       <div class="side-fabs">
         <button class="fab" data-action="settings" aria-label="设置"><span class="fab-ic">⚙️</span><span class="fab-tx">设置</span></button>
@@ -419,7 +504,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
         <div class="quickbar">
           <button class="qbtn" data-action="waterall"><span class="q-ic">💧</span><span class="q-tx">一键浇水</span></button>
           <button class="qbtn" data-action="fertpanel"><span class="q-ic">🌿</span><span class="qdot" id="fertDot">0</span><span class="q-tx">施肥</span></button>
-          <button class="qbtn" data-action="harvestall"><span class="q-ic">🧺</span><span class="q-tx">一键收获</span></button>
+          <button class="qbtn" id="btnHarvestAll" data-action="harvestall"><span class="q-ic">🧺</span><span class="q-tx">一键收获</span></button>
           <button class="qbtn" data-action="neighbor"><span class="q-ic">🏡</span><span class="qdot" id="neighborDot">3</span><span class="q-tx">邻居家</span></button>
         </div>
         <div class="seed-dock" id="seedDock"></div>
@@ -547,6 +632,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   const plotCount = $('#plotCount');
   const neighborDot = $('#neighborDot');
   const decorLayer = $('#decorLayer');
+  const petalLayer = $('#petalLayer');
 
   /* ================= 运行时变量 ================= */
   let state = null;
@@ -560,6 +646,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   let noSave = false;
   let tipIdx = 0;
   let audioCtx = null;
+  let lastCoinShown = -1;
 
   /* ================= 存档 ================= */
   function newState(){
@@ -913,7 +1000,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     const c = crop(p.crop);
     if (p.progress >= 1) {
       el.classList.add('ready');
-      el.innerHTML = '<div class="crop up mature">' + csIcon(c.id) + '</div><div class="ready-tag up">⭐ 可摘</div>';
+      el.innerHTML = '<div class="ready-halo up"><i></i></div><div class="crop up mature">' + csIcon(c.id) + '</div><div class="ready-tag up">⭐ 可摘</div>';
       return;
     }
     el.classList.add('growing');
@@ -993,6 +1080,11 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 
   function renderHUD(){
     $('#coinText').textContent = fmt(state.coins);
+    const cPill = document.querySelector('.coin-pill');
+    if (cPill && lastCoinShown !== state.coins) {
+      if (lastCoinShown >= 0) { cPill.classList.remove('bump'); void cPill.offsetWidth; cPill.classList.add('bump'); }
+      lastCoinShown = state.coins;
+    }
     $('#lvNum').textContent = state.level;
     $('#lvChip').textContent = titleOf(state.level);
     const need = xpNeed(state.level);
@@ -2024,11 +2116,38 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     }
     if (currentTab === 'farm') {
       for (let i = 0; i < 16; i++) updatePlotCell(i, now);
+      const hb = document.getElementById('btnHarvestAll');
+      if (hb) {
+        let anyReady = false;
+        for (const p of state.plots) { if (!p.locked && p.crop && p.progress >= 1) { anyReady = true; break; } }
+        hb.classList.toggle('ready-pulse', anyReady);
+      }
     }
     renderSky(now);
     const nbT = document.getElementById('nbTimer');
     if (nbT && state.neighbor) nbT.textContent = fmtTime((state.neighbor.nextRefresh - now) / 1000);
     if (now - lastSaveAt > 5000) save();
+  }
+
+  function spawnPetal(){
+    if (document.hidden || currentTab !== 'farm' || !petalLayer) return;
+    if (petalLayer.childElementCount > 14) return;
+    const p = document.createElement('i');
+    p.className = 'petal';
+    const fromRight = Math.random() < 0.62;
+    const x = fromRight ? (64 + Math.random() * 34) : (Math.random() * 22);
+    const y = fromRight ? (19 + Math.random() * 16) : (58 + Math.random() * 14);
+    p.style.left = x.toFixed(1) + '%';
+    p.style.top = y.toFixed(1) + '%';
+    const dur = 5.5 + Math.random() * 4;
+    const sc = 0.65 + Math.random() * 0.75;
+    p.style.width = p.style.height = (9 * sc).toFixed(1) + 'px';
+    p.style.setProperty('--dur', dur.toFixed(1) + 's');
+    p.style.setProperty('--dx', (-(60 + Math.random() * 170)).toFixed(0) + 'px');
+    p.style.setProperty('--dy', (190 + Math.random() * 320).toFixed(0) + 'px');
+    p.style.setProperty('--rot', Math.round(360 + Math.random() * 540) + 'deg');
+    petalLayer.appendChild(p);
+    setTimeout(() => p.remove(), dur * 1000 + 400);
   }
 
   function rotateTip(){
@@ -2067,6 +2186,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     tick();
     setInterval(tick, 250);
     setInterval(rotateTip, 6500);
+    setInterval(spawnPetal, 720);
+    [300, 800, 1300].forEach(ms => setTimeout(spawnPetal, ms));
     tipLine.textContent = TIPS[0];
 
     if (!state.guideSeen) {
