@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#7ec850">
+<title>烧麦农场 · 单机版</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+/* ========== 基础 ========== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{margin:0;color:#3c2e1d;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Segoe UI",sans-serif;background:radial-gradient(120% 90% at 50% 0%,#dcf0c9 0%,#aad694 55%,#86ba7b 100%);display:flex;justify-content:center;overflow:hidden;-webkit-user-select:none;user-select:none;}
+button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0;}
+.app{position:relative;width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#cfe6b0;box-shadow:0 0 60px rgba(30,70,20,.28);}
+@media (min-width:560px){
+  .app{height:calc(100dvh - 28px);margin-top:14px;border-radius:30px;border:4px solid rgba(255,255,255,.85);}
+}
+:root{
+  --cell:56px; --gap:7px;
+  --soil-gold:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GbzlbQMauoeeRtxZO9Ac8kazn6e");
+  --soil-dark:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CR9dbHK0Hoh2mWxH6skcVLiXntc");
+  --crops:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VhmNbyQO5ouUhaxKhrjcEeDgnZc");
+}
+@media (min-width:420px){ :root{ --cell:64px; --gap:8px; } }
+@media (min-width:480px){ :root{ --cell:72px; --gap:8px; } }
+
+/* ========== 作物精灵（4×4 图标整合图） ========== */
+.cs{display:inline-block;width:1em;height:1em;flex:none;background-image:var(--crops);background-size:400% 400%;background-repeat:no-repeat;line-height:1;}
+.cs-carrot{background-position:0% 0%;}
+.cs-cabbage{background-position:33.333% 0%;}
+.cs-potato{background-position:66.667% 0%;}
+.cs-tomato{background-position:100% 0%;}
+.cs-eggplant{background-position:0% 33.333%;}
+.cs-corn{background-position:33.333% 33.333%;}
+.cs-strawberry{background-position:66.667% 33.333%;}
+.cs-mushroom{background-position:100% 33.333%;}
+.cs-grape{background-position:0% 66.667%;}
+.cs-watermelon{background-position:33.333% 66.667%;}
+.cs-peach{background-position:66.667% 66.667%;}
+.cs-pineapple{background-position:100% 66.667%;}
+.cs-cherry{background-position:0% 100%;}
+.cs-sunflower{background-position:33.333% 100%;}
+.cs-pumpkin{background-position:66.667% 100%;}
+.cs-rose{background-position:100% 100%;}
+
+/* ========== 顶部 HUD（悬浮木牌） ========== */
+.hud{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:10px 10px 0;pointer-events:none;}
+.profile-card{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:20px;background:linear-gradient(180deg,#cf9557,#a86d3a);border:2px solid #fbe8c2;box-shadow:0 3px 0 rgba(90,50,20,.4),0 6px 14px rgba(40,20,5,.25);min-width:0;}
+.avatar{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffe9a8,#f5bd5e 60%,#e39a3f);border:2.5px solid #fff6de;display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);}
+.p-info{min-width:0;}
+.p-row{display:flex;align-items:center;gap:4px;white-space:nowrap;}
+.p-row b{font-size:13px;color:#fff8e8;text-shadow:0 1px 0 rgba(80,40,10,.55);letter-spacing:.5px;}
+.lv-star{font-size:10px;font-weight:900;color:#7a4400;background:linear-gradient(180deg,#ffe98a,#ffc94a);padding:1px 6px;border-radius:99px;border:1px solid #fff3c4;}
+.title-chip{font-size:9px;color:#5c3415;background:#f8e8c8;padding:1px 6px;border-radius:99px;font-weight:800;}
+.xp-wrap{display:flex;align-items:center;gap:5px;margin-top:4px;}
+.xpbar{width:96px;height:11px;background:#6d4522;border-radius:99px;overflow:hidden;border:1.5px solid #f2d9ac;box-shadow:inset 0 1px 2px rgba(0,0,0,.35);}
+.xpbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#b9ef68,#5cc352);border-radius:99px;transition:width .35s;}
+.xp-text{font-size:9px;color:#fff3dc;font-weight:800;text-shadow:0 1px 0 rgba(80,40,10,.55);white-space:nowrap;}
+.coin-pill{display:flex;align-items:center;gap:4px;background:linear-gradient(180deg,#fff8e3,#f8e5bd);border:2px solid #fffdf5;padding:6px 13px 6px 9px;border-radius:99px;font-weight:900;color:#8a5200;font-size:14px;box-shadow:0 3px 0 rgba(90,50,20,.35),0 5px 10px rgba(40,20,5,.2);flex:none;}
+.coin-pill .coin-ico{font-size:15px;line-height:1;}
+
+/* ========== 视图容器 ========== */
+.view{flex:1;overflow-y:auto;overflow-x:hidden;display:none;scrollbar-width:none;}
+.view::-webkit-scrollbar{display:none;}
+.view.active{display:block;}
+.view:not(.view-farm){background:#f8f1df;}
+.view-farm{position:relative;overflow:hidden;background:#b9dc9c;}
+.view-farm.active{display:block;}
+.bg-layer{position:absolute;inset:0;z-index:0;overflow:hidden;background:#bfe0a4;}
+.bg-img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;pointer-events:none;-webkit-user-drag:none;}
+.phase-tint{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s;background:linear-gradient(180deg,rgba(22,32,74,.58),rgba(16,26,60,.4));}
+.app[data-phase="night"] .phase-tint{opacity:1;}
+.app[data-phase="dusk"] .phase-tint{opacity:.6;background:linear-gradient(180deg,rgba(255,120,60,.28),rgba(110,60,96,.3));}
+.app[data-phase="dawn"] .phase-tint{opacity:.45;background:linear-gradient(180deg,rgba(255,180,120,.24),rgba(255,220,180,.1));}
+.farm-stage{position:absolute;inset:0;z-index:3;pointer-events:none;}
+.farm-stage button{pointer-events:auto;}
+
+/* 天空信息 & 侧边按钮 */
+.sky-chip{position:absolute;top:84px;left:50%;transform:translateX(-50%);z-index:8;display:flex;pointer-events:none;}
+.sky-chip span{background:rgba(58,38,14,.42);color:#fff8e8;font-size:11px;font-weight:800;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,240,210,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);white-space:nowrap;letter-spacing:.3px;}
+.side-fabs{position:absolute;right:8px;top:88px;display:flex;flex-direction:column;gap:8px;z-index:9;}
+.fab{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.fab .fab-ic{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff7de,#f2cf90 58%,#dfa95d);border:2.5px solid #fffaec;box-shadow:0 3px 0 rgba(120,70,25,.42),0 5px 10px rgba(60,30,5,.22);display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;}
+.fab:active .fab-ic{transform:translateY(2px);}
+.fab .fab-tx{font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(50,25,5,.85),0 0 3px rgba(50,25,5,.5);}
+
+/* 等距农田 */
+.plot-zone{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%);display:flex;justify-content:center;z-index:5;pointer-events:none;}
+.plot-anchor{position:relative;}
+.field-sign{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:6px;background:rgba(84,52,22,.84);border:1.5px solid #f0d9a8;color:#fff4dc;padding:3px 11px;border-radius:99px;white-space:nowrap;box-shadow:0 2px 6px rgba(30,15,0,.28);}
+.fs-title{font-size:11px;font-weight:900;letter-spacing:.3px;}
+.fs-count{font-size:10px;font-weight:800;color:#ffe6a8;background:rgba(0,0,0,.24);padding:1px 6px;border-radius:99px;}
+.plot-tilt{position:relative;display:grid;grid-template-columns:repeat(4,var(--cell));grid-auto-rows:var(--cell);gap:var(--gap);transform:rotateX(56deg) rotateZ(45deg);transform-style:preserve-3d;pointer-events:auto;}
+.plot{position:relative;width:var(--cell);height:var(--cell);border-radius:12px;background:var(--soil-gold) center/100% 100% no-repeat;overflow:visible;transform-style:preserve-3d;padding:0;transition:transform .12s ease;font-family:inherit;}
+.plot:active{transform:scale(.94);}
+.plot.locked{background-image:var(--soil-dark);}
+.plot.locked::before{content:"";position:absolute;inset:0;border-radius:12px;background:rgba(34,22,10,.22);pointer-events:none;}
+.plot.ready{box-shadow:0 0 0 2px rgba(255,236,150,.9),0 0 14px 4px rgba(255,214,80,.6);animation:readyGlow 1.6s ease-in-out infinite;}
+@keyframes readyGlow{0%,100%{box-shadow:0 0 0 2px rgba(255,236,150,.85),0 0 10px 3px rgba(255,214,80,.45);}50%{box-shadow:0 0 0 3px rgba(255,247,196,1),0 0 20px 7px rgba(255,222,92,.8);}}
+
+/* 反向旋转，让立牌/作物/文字保持直立 */
+.up{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateZ(-45deg) rotateX(-56deg) translateZ(200px);pointer-events:none;white-space:nowrap;}
+
+.plot .lockbox{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2;text-align:center;}
+.plot .lockicon{font-size:calc(var(--cell)*.3);filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));}
+.plot .lockprice{font-size:calc(var(--cell)*.16);font-weight:900;color:#ffe9b0;text-shadow:0 1px 1px rgba(0,0,0,.6);}
+.plot .locklv{font-size:calc(var(--cell)*.13);color:#f3dfc2;font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.55);}
+
+.plot .ghost{width:calc(var(--cell)*.62);height:calc(var(--cell)*.62);display:flex;align-items:center;justify-content:center;opacity:.6;}
+.plot .ghost .cs{width:100%;height:100%;}
+.plot .ghost .gseed{font-size:calc(var(--cell)*.34);line-height:1;}
+.plot .ghost .plus{position:absolute;right:-16%;bottom:-10%;font-size:calc(var(--cell)*.2);font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(80,40,0,.7);}
+
+.plot .crop{display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 3px rgba(30,20,0,.38));}
+.plot .crop .cs{width:100%;height:100%;}
+.plot .crop .sprout{line-height:1;}
+.plot .crop.stage-0{width:calc(var(--cell)*.42);height:calc(var(--cell)*.42);}
+.plot .crop.stage-0 .sprout{font-size:calc(var(--cell)*.3);}
+.plot .crop.stage-1{width:calc(var(--cell)*.5);height:calc(var(--cell)*.5);}
+.plot .crop.stage-1 .sprout{font-size:calc(var(--cell)*.38);}
+.plot .crop.stage-2{width:calc(var(--cell)*.62);height:calc(var(--cell)*.62);opacity:.92;}
+.plot .crop.stage-3{width:calc(var(--cell)*.8);height:calc(var(--cell)*.8);}
+.plot .crop.mature{width:calc(var(--cell)*.96);height:calc(var(--cell)*.96);animation:cropBob 1.5s ease-in-out infinite;}
+@keyframes cropBob{0%,100%{transform:translate(-50%,-50%) rotateZ(-45deg) rotateX(-56deg) translateZ(200px) scale(1);}50%{transform:translate(-50%,-50%) rotateZ(-45deg) rotateX(-56deg) translateZ(200px) scale(1.07);}}
+
+.plot .badge{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;box-shadow:0 1px 2px rgba(0,0,0,.35);}
+.plot .badge.water{left:13%;top:73%;background:radial-gradient(circle at 35% 30%,#e8f6ff,#a9d8f5);border:1.5px solid #fff;}
+.plot .badge.pest{left:86%;top:25%;background:radial-gradient(circle at 35% 30%,#ffe8dc,#ffb799);border:1.5px solid #fff;animation:wiggle .9s ease-in-out infinite;}
+@keyframes wiggle{0%,100%{transform:translate(-50%,-50%) rotateZ(-45deg) rotateX(-56deg) translateZ(200px) rotate(-10deg);}50%{transform:translate(-50%,-50%) rotateZ(-45deg) rotateX(-56deg) translateZ(200px) rotate(12deg) scale(1.1);}}
+.plot .eta{left:16%;top:16%;background:rgba(60,35,10,.74);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;border:1px solid rgba(255,240,200,.5);}
+.plot .ready-tag{left:14%;top:14%;background:linear-gradient(180deg,#fff9e3,#ffe6a0);border:1.5px solid #e9b94e;color:#8a5200;font-size:11px;font-weight:900;padding:2px 8px;border-radius:99px;box-shadow:0 2px 0 rgba(120,70,10,.35);}
+.plot .pbar{position:absolute;left:17%;right:17%;bottom:15%;height:7%;max-height:6px;background:rgba(45,25,8,.5);border-radius:99px;overflow:hidden;pointer-events:none;}
+.plot .pbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c8ea6b,#65bf52);border-radius:99px;}
+.plot.has-pest .pbar i{background:linear-gradient(90deg,#ffb48a,#ff7b54);}
+
+/* 装扮 */
+#decorLayer{position:absolute;inset:0;z-index:4;pointer-events:none;}
+.decor{position:absolute;line-height:1;filter:drop-shadow(0 3px 2px rgba(0,0,0,.28));animation:sway 3.6s ease-in-out infinite;}
+.decor[data-id="flowers"]{left:-26px;top:30%;font-size:30px;}
+.decor[data-id="dog"]{right:-28px;top:24%;font-size:36px;}
+.decor[data-id="pond"]{left:2%;top:88%;font-size:36px;}
+.decor[data-id="tree"]{right:6%;top:94%;font-size:40px;}
+@keyframes sway{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+
+/* 底部操作区 */
+.farm-bottom{position:absolute;left:0;right:0;bottom:0;z-index:12;padding:26px 10px 4px;background:linear-gradient(180deg,rgba(255,247,224,0) 0%,rgba(255,247,224,.5) 28%,rgba(255,246,222,.88) 60%,rgba(255,246,222,.97) 100%);pointer-events:none;}
+.farm-bottom>*{pointer-events:auto;}
+.quickbar{display:flex;justify-content:center;gap:18px;margin-bottom:6px;}
+.qbtn{position:relative;display:flex;flex-direction:column;align-items:center;}
+.qbtn .q-ic{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff7de,#f2cf90 58%,#dfa95d);border:2.5px solid #fffaec;box-shadow:0 3px 0 rgba(120,70,25,.45),0 6px 12px rgba(60,30,5,.25);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .1s;}
+.qbtn:active .q-ic{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 rgba(120,70,25,.45);}
+.qbtn .q-tx{margin-top:-7px;position:relative;z-index:1;font-size:11px;font-weight:900;color:#5f3c17;background:linear-gradient(180deg,#fffaf0,#f7e3bb);border:1.5px solid #e2bd80;padding:1px 9px;border-radius:99px;box-shadow:0 1px 0 rgba(120,70,25,.25);white-space:nowrap;}
+.qdot{position:absolute;top:-2px;right:2px;z-index:2;background:#ff6b57;color:#fff;font-size:9px;font-weight:900;min-width:17px;height:17px;padding:0 4px;border-radius:99px;border:2px solid #fff;line-height:13px;text-align:center;display:flex;align-items:center;justify-content:center;}
+.seed-dock{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;}
+.seed-dock::-webkit-scrollbar{display:none;}
+.seed-chip{flex:none;display:flex;align-items:center;gap:5px;background:#fffaf0;border:2px solid #ecd2a0;border-radius:999px;padding:5px 10px 5px 7px;font-size:12px;font-weight:800;color:#5a3c1c;box-shadow:0 2px 0 rgba(120,70,25,.28);white-space:nowrap;}
+.seed-chip.selected{border-color:#5eb052;background:#f0fbe2;box-shadow:0 2px 0 rgba(60,110,40,.35),0 0 0 2px rgba(126,205,96,.35);}
+.seed-chip.goshop{border:2px dashed #c09a63;background:rgba(255,250,240,.9);color:#8a5a24;box-shadow:none;}
+.seed-chip .sc-emoji{width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;}
+.seed-chip .sc-emoji .cs{width:22px;height:22px;}
+.seed-chip .sc-count{background:#f6e8c9;border-radius:99px;padding:1px 6px;font-size:10px;color:#8a6a3e;}
+.seed-chip.selected .sc-count{background:#d5efc0;color:#2f7d3c;}
+.tip-line{font-size:11px;color:#6b4b26;text-align:center;padding:2px 0 6px;min-height:24px;transition:opacity .2s;font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.6);}
+.rain-layer{position:absolute;inset:-40px;z-index:40;pointer-events:none;opacity:0;transition:opacity .5s;background-image:repeating-linear-gradient(105deg,rgba(215,238,255,.55) 0px,rgba(215,238,255,.55) 1.5px,transparent 1.5px,transparent 14px);background-size:28px 48px;animation:rainFall .5s linear infinite;}
+.app.raining .rain-layer{opacity:.5;}
+@keyframes rainFall{from{background-position:0 0;}to{background-position:-12px 48px;}}
+
+/* ========== 底部导航（木栏） ========== */
+.tabbar{position:relative;display:flex;flex:none;z-index:20;background:linear-gradient(180deg,#c99156 0%,#a76d38 45%,#8d572a 100%);border-top:3px solid #f6e2b8;box-shadow:0 -3px 0 rgba(90,50,15,.25),0 -8px 16px rgba(40,20,5,.22);padding:7px 4px calc(5px + env(safe-area-inset-bottom));}
+.tabbar::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 8px,transparent 8px 16px);opacity:.5;pointer-events:none;}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:1px 0 0;font-size:10px;font-weight:900;color:#f3ddb6;letter-spacing:.3px;transition:color .15s;}
+.tab .ti{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;background:radial-gradient(circle at 32% 26%,#fff7de,#eec98a 60%,#c9934f);border:2px solid #ffeed0;box-shadow:0 2px 0 rgba(60,30,5,.35),inset 0 -2px 3px rgba(120,70,20,.25);filter:saturate(.55) brightness(.92);transition:transform .2s,filter .2s,box-shadow .2s;opacity:.82;}
+.tab.active{color:#fff7e0;}
+.tab.active .ti{filter:none;opacity:1;transform:translateY(-3px) scale(1.08);border-color:#fff3b8;box-shadow:0 3px 0 rgba(60,30,5,.35),0 0 0 3px rgba(255,224,110,.45);}
+
+/* ========== 通用页面（暖奶油色） ========== */
+.page{padding:14px 14px 30px;}
+.view:not(.view-farm) .page{padding-top:88px;}
+.page-head h2{margin:0;font-size:21px;letter-spacing:.5px;color:#5a3a18;}
+.page-head p{margin:4px 0 12px;font-size:12px;color:#9a8262;}
+.page-note{margin-top:12px;font-size:11px;color:#a08a6a;text-align:center;line-height:1.6;}
+.seg{display:flex;background:#ecdfc2;border-radius:14px;padding:4px;gap:4px;margin-bottom:12px;}
+.seg-btn{flex:1;padding:8px 0;border-radius:11px;font-size:12px;font-weight:800;color:#8c6c42;}
+.seg-btn.active{background:#fffaf0;color:#a2620f;box-shadow:0 2px 6px rgba(120,70,20,.18);}
+.card-list{display:flex;flex-direction:column;gap:8px;}
+.shop-row{display:flex;gap:10px;align-items:center;background:#fffdf6;border-radius:16px;padding:10px;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.shop-row.dim .sr-icon{filter:grayscale(1);opacity:.55;}
+.shop-row.dim .sr-info{opacity:.6;}
+.sr-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#f8efd9;flex:none;line-height:1;}
+.sr-icon .cs{width:32px;height:32px;}
+.sr-info{flex:1;min-width:0;}
+.sr-name{font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#4a3418;}
+.sr-lv{font-size:9px;font-weight:800;background:#f3e6c8;color:#8a5a24;padding:1px 6px;border-radius:99px;}
+.sr-meta{font-size:10px;color:#a08a6a;line-height:1.55;margin-top:1px;}
+.sr-buy{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.sr-price{font-size:12px;font-weight:900;color:#a25f00;white-space:nowrap;}
+.sr-btns{display:flex;gap:4px;}
+.sr-btns button{font-size:10px;font-weight:800;padding:5px 8px;border-radius:9px;background:#f6e8c9;color:#7a4a17;white-space:nowrap;}
+.sr-btns button:active{transform:scale(.94);}
+.lock-note{font-size:10px;font-weight:800;color:#a39a86;background:#f1ebdc;padding:5px 8px;border-radius:9px;white-space:nowrap;}
+
+.wh-top{display:flex;justify-content:space-between;align-items:center;background:#fffdf6;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.wh-label{font-size:10px;color:#a08a6a;}
+.wh-total{font-size:20px;font-weight:900;color:#a25f00;}
+.mkt{font-weight:800;}
+.mkt.up{color:#e2553c;}
+.mkt.down{color:#2f9a52;}
+.mkt.flat{color:#a39a86;}
+.empty-box{background:#fffdf6;border-radius:18px;padding:30px 16px;text-align:center;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.eb-emoji{font-size:44px;}
+.eb-title{font-size:15px;font-weight:900;margin-top:6px;color:#5a3a18;}
+.eb-sub{font-size:11px;color:#a08a6a;margin-top:4px;line-height:1.6;}
+
+.order-card{background:#fffdf6;border-radius:18px;padding:12px;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.oc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;}
+.oc-from{font-size:12px;font-weight:800;color:#5a3a18;}
+.oc-reward{font-size:11px;font-weight:900;color:#a25f00;background:#fff3d6;padding:2px 8px;border-radius:99px;white-space:nowrap;}
+.oc-reqs{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.oc-req{display:flex;align-items:center;gap:8px;background:#f9f2e1;border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;color:#4a3418;}
+.oc-ic{width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;flex:none;}
+.oc-ic .cs{width:22px;height:22px;}
+.oc-req-name{flex:1;}
+.oc-have{font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;}
+.oc-have.ok{background:#dff3cf;color:#2f7d3c;}
+.oc-have.no{background:#fdece6;color:#c25a41;}
+.oc-btn{width:100%;padding:10px;border-radius:12px;font-size:13px;font-weight:900;background:linear-gradient(180deg,#68c767,#3f9a4f);color:#fff;box-shadow:0 3px 0 #2c7a38;}
+.oc-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #2c7a38;}
+.oc-btn.off{background:#ece5d4;color:#a39a86;box-shadow:none;}
+
+.album-progress{background:#fffdf6;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.ap-top{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:6px;color:#5a3a18;}
+.bar{height:8px;background:#efe6d0;border-radius:99px;overflow:hidden;flex:1;}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9be05b,#3f9a4f);border-radius:99px;transition:width .4s;}
+.album-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.album-card{background:#f1e9d6;border-radius:14px;padding:8px 4px 6px;text-align:center;}
+.album-card.found{background:#fffdf6;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.album-card:not(.found) .ac-emoji{filter:grayscale(1);opacity:.35;}
+.ac-emoji{height:36px;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1.2;}
+.ac-emoji .cs{width:34px;height:34px;}
+.ac-name{font-size:11px;font-weight:800;margin-top:2px;color:#4a3418;}
+.album-card:not(.found) .ac-name{color:#a39a86;}
+.ac-count{font-size:9px;color:#a08a6a;margin-top:1px;}
+.stats-card{background:#fffdf6;border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.st-title{font-size:13px;font-weight:900;margin-bottom:8px;color:#5a3a18;}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.st-grid>div{background:#f9f2e1;border-radius:10px;padding:7px 6px;text-align:center;}
+.st-grid span{display:block;font-size:9px;color:#a08a6a;}
+.st-grid b{display:block;font-size:12px;margin-top:1px;color:#4a3418;}
+.ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.ach{display:flex;align-items:center;gap:7px;background:#f1e9d6;border-radius:12px;padding:8px 10px;font-size:12px;font-weight:800;color:#a39a86;}
+.ach .ach-emoji{font-size:18px;filter:grayscale(1);opacity:.45;}
+.ach.ok{background:#fffdf6;color:#4a3418;box-shadow:0 2px 0 rgba(140,95,35,.16);}
+.ach.ok .ach-emoji{filter:none;opacity:1;}
+
+/* ========== 弹窗与组件 ========== */
+.btn-primary{display:block;width:100%;padding:13px;border-radius:16px;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(180deg,#68c767,#3f9a4f);box-shadow:0 4px 0 #2c7a38;letter-spacing:.5px;}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #2c7a38;}
+.btn-primary.small{width:auto;padding:9px 16px;font-size:13px;border-radius:13px;flex:none;}
+.btn-primary:disabled{background:#d5cdb9;color:#f8f3e6;box-shadow:none;}
+.btn-ghost{flex:1;padding:12px;border-radius:14px;font-size:13px;font-weight:800;background:#f3ead6;color:#7a623d;}
+.btn-ghost:active{transform:scale(.98);}
+.btn-danger{flex:1;padding:12px;border-radius:14px;font-size:13px;font-weight:900;background:#fdece6;color:#c5462c;}
+.overlay{position:fixed;inset:0;background:rgba(30,20,8,.5);display:none;align-items:flex-end;justify-content:center;z-index:80;}
+.overlay.open{display:flex;animation:fadeIn .18s;}
+.modal{width:100%;max-width:520px;max-height:84dvh;overflow-y:auto;background:#fffaf0;border-top:4px solid #f0d9a6;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:slideUp .24s cubic-bezier(.2,.8,.3,1);}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideUp{from{transform:translateY(40px);opacity:.4;}to{transform:translateY(0);opacity:1;}}
+.m-title{margin:0 0 4px;font-size:20px;text-align:center;letter-spacing:.5px;color:#5a3a18;}
+.m-sub{margin:0 0 12px;font-size:12px;color:#9a8262;text-align:center;line-height:1.6;}
+.m-sub.center{text-align:center;}
+.sheet-head{display:flex;gap:12px;align-items:center;margin-bottom:10px;}
+.sheet-emoji{width:58px;height:58px;border-radius:18px;background:#f8efd9;display:flex;align-items:center;justify-content:center;font-size:34px;flex:none;}
+.sheet-emoji .cs{width:42px;height:42px;}
+.sheet-name{font-size:17px;font-weight:900;color:#4a3418;}
+.sheet-lv{font-size:9px;font-weight:800;background:#f3e6c8;color:#8a5a24;padding:1px 6px;border-radius:99px;vertical-align:middle;}
+.sheet-desc{font-size:11px;color:#9a8262;margin-top:3px;line-height:1.5;}
+.sheet-prog{display:flex;align-items:center;gap:8px;margin:4px 0 12px;}
+.sheet-prog span{font-size:11px;font-weight:900;color:#3f8a4e;min-width:34px;text-align:right;}
+.sheet-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px;}
+.act-btn{border-radius:14px;background:#f4ecd8;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#4a3418;}
+.act-btn b{font-size:12px;}
+.act-btn small{font-size:9px;color:#9a8262;font-weight:700;}
+.act-btn:active{transform:scale(.97);}
+.act-btn.off{opacity:.45;}
+.act-btn:disabled{opacity:.45;}
+.sheet-row{display:flex;gap:8px;margin-top:8px;}
+.levelup{text-align:center;}
+.lu-emoji{font-size:52px;line-height:1.1;animation:popIn .4s cubic-bezier(.2,1.6,.4,1);display:flex;justify-content:center;align-items:center;min-height:60px;}
+.lu-emoji .cs{width:64px;height:64px;}
+@keyframes popIn{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+.lu-title{display:inline-block;font-size:13px;font-weight:900;color:#a2620f;background:#fbeecb;padding:3px 12px;border-radius:99px;margin:4px 0 6px;}
+.lu-reward{font-size:13px;margin:6px 0 10px;color:#4a3418;}
+.lu-unlock{background:#f9f2e1;border-radius:14px;padding:10px;margin-bottom:12px;}
+.lu-unlock-t{font-size:11px;color:#9a8262;font-weight:800;margin-bottom:6px;}
+.lu-crops{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}
+.lu-crops span{font-size:12px;font-weight:800;background:#fffdf6;padding:4px 10px;border-radius:99px;box-shadow:0 1px 0 rgba(140,95,35,.15);display:inline-flex;align-items:center;gap:4px;color:#4a3418;}
+.lu-crops .cs{width:18px;height:18px;}
+.welcome{text-align:center;}
+.wl-emoji{font-size:50px;line-height:1.1;}
+.guide-list{text-align:left;list-style:none;padding:10px 12px;margin:10px 0;background:#f9f2e1;border-radius:16px;}
+.guide-list li{font-size:12px;line-height:1.85;color:#4f3d24;}
+.guide-list b{color:#a2620f;}
+.wl-note{font-size:11px;color:#a08a6a;margin:0 0 12px;}
+.help-list{background:#f9f2e1;border-radius:16px;padding:10px 14px;margin-bottom:12px;}
+.help-list p{margin:6px 0;font-size:12px;line-height:1.7;color:#4f3d24;}
+.help-list b{color:#a2620f;}
+.set-row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0e6cf;font-size:13px;font-weight:800;color:#4a3418;}
+.switch{width:46px;height:26px;border-radius:99px;background:#e0d7c2;position:relative;transition:background .2s;}
+.switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s;}
+.switch.on{background:#4fae5a;}
+.switch.on i{left:23px;}
+.linkbtn{font-size:12px;font-weight:800;color:#8a5a24;background:#f3e6c8;padding:6px 12px;border-radius:10px;}
+.linkbtn.danger{color:#c5462c;background:#fdece6;}
+
+/* 邻居家 */
+.nb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;}
+.nb-plot{background:#f9f2e1;border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid transparent;transition:transform .1s;}
+.nb-plot:not(.taken):active{transform:scale(.95);border-color:#7ed957;}
+.nb-plot.taken{opacity:.55;}
+.nb-emoji{height:40px;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1.2;}
+.nb-emoji .cs{width:40px;height:40px;}
+.nb-name{font-size:11px;font-weight:800;color:#4a3418;}
+.nb-tag{font-size:9px;font-weight:800;color:#2f7d3c;background:#dff3cf;padding:1px 7px;border-radius:99px;}
+.nb-foot{text-align:center;font-size:11px;color:#9a8262;margin-bottom:10px;}
+.nb-foot b{color:#a2620f;font-size:13px;}
+
+/* 提示与特效 */
+.toast-wrap{position:fixed;top:86px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:120;pointer-events:none;width:max-content;max-width:88vw;}
+.toast{background:rgba(60,38,14,.92);color:#fff8e8;font-size:12px;font-weight:700;padding:8px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transform:translateY(-8px) scale(.96);transition:all .25s;max-width:88vw;text-align:center;line-height:1.4;border:1px solid rgba(255,230,180,.3);}
+.toast.show{opacity:1;transform:none;}
+.fx-layer{position:fixed;inset:0;pointer-events:none;z-index:110;overflow:hidden;}
+.float{position:fixed;transform:translate(-50%,-50%);font-size:15px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.5),0 0 8px rgba(0,0,0,.2);white-space:nowrap;animation:floatUp .9s ease-out forwards;z-index:111;}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,-30%) scale(.7);}20%{opacity:1;transform:translate(-50%,-65%) scale(1.1);}100%{opacity:0;transform:translate(-50%,-190%) scale(.95);}}
+.spark{position:fixed;font-size:16px;transform:translate(-50%,-50%);animation:sparkFly .7s ease-out forwards;z-index:111;}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.6);}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.15) rotate(25deg);}}
+
+/* ========== 施肥面板 ========== */
+.fert-stock{display:flex;gap:6px;margin:2px 0 10px;}
+.fert-stock .fs-item{flex:1;background:#f4ecd8;border-radius:12px;padding:7px 4px;text-align:center;line-height:1.35;min-width:0;}
+.fs-item b{display:block;font-size:11px;color:#4a3418;white-space:nowrap;}
+.fs-item small{font-size:9px;color:#9a8262;font-weight:700;}
+.fert-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:34dvh;overflow-y:auto;}
+.fert-row{display:flex;align-items:center;gap:8px;background:#fffdf6;border-radius:14px;padding:6px 8px;box-shadow:0 2px 0 rgba(140,95,35,.12);}
+.fert-row .fr-ic{width:34px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;background:#f8efd9;border-radius:10px;}
+.fert-row .fr-ic .cs{width:28px;height:28px;}
+.fr-info{flex:1;min-width:0;}
+.fr-name{font-size:12px;font-weight:800;color:#4a3418;display:flex;justify-content:space-between;gap:6px;align-items:center;}
+.fr-name span{color:#3f8a4e;font-size:11px;font-weight:900;}
+.fr-bar{height:5px;background:#efe6d0;border-radius:99px;overflow:hidden;margin-top:4px;}
+.fr-bar i{display:block;height:100%;background:linear-gradient(90deg,#9be05b,#3f9a4f);border-radius:99px;}
+.fr-btns{display:flex;gap:4px;flex:none;}
+.fr-btns button{font-size:10px;font-weight:900;padding:6px 6px;border-radius:9px;background:#eaf4d8;color:#3c6f22;white-space:nowrap;}
+.fr-btns button.f2{background:#e3f1fb;color:#23648c;}
+.fr-btns button.fi{background:#fdeede;color:#9a5a10;}
+.fr-btns button:active{transform:scale(.94);}
+.fr-btns button:disabled{opacity:.35;background:#efe9db;color:#9a8f7a;}
+
+/* 小屏适配 */
+@media (max-height:720px){
+  .plot-zone{top:59%;}
+  .farm-bottom{padding-top:16px;}
+  .quickbar{margin-bottom:2px;gap:14px;}
+  .qbtn .q-ic{width:44px;height:44px;font-size:21px;}
+  .side-fabs{top:80px;}
+  .sky-chip{top:76px;}
+}
+
+/* 标题字体 */
+.page-head h2,.m-title,.lu-title,.fs-title,.p-row b,.qbtn .q-tx{font-family:"ZCOOL KuaiLe",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-phase="day">
+  <div class="rain-layer" aria-hidden="true"></div>
+
+  <header class="hud">
+    <div class="profile-card">
+      <div class="avatar">🌻</div>
+      <div class="p-info">
+        <div class="p-row">
+          <b>烧麦农场</b>
+          <span class="lv-star">Lv.<span id="lvNum">1</span></span>
+          <span class="title-chip" id="lvChip">见习农夫</span>
+        </div>
+        <div class="xp-wrap">
+          <div class="xpbar"><i id="xpFill"></i></div>
+          <span class="xp-text" id="xpText">0 / 27</span>
+        </div>
+      </div>
+    </div>
+    <div class="coin-pill"><span class="coin-ico">🪙</span><b id="coinText">150</b></div>
+  </header>
+
+  <section class="view view-farm active" id="view-farm">
+    <div class="bg-layer"><img class="bg-img" alt="" draggable="false" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TAbxb6eoPoFv6wxAAc0cxadbnah"></div>
+    <div class="phase-tint"></div>
+    <div class="farm-stage">
+      <div class="sky-chip"><span id="skyInfo">☀️ 晴天 · 第1天 08:00</span></div>
+      <div class="side-fabs">
+        <button class="fab" data-action="settings" aria-label="设置"><span class="fab-ic">⚙️</span><span class="fab-tx">设置</span></button>
+        <button class="fab" id="btnSound" data-action="sound" aria-label="音效开关"><span class="fab-ic" id="soundIco">🔊</span><span class="fab-tx">音效</span></button>
+      </div>
+      <div class="plot-zone">
+        <div class="plot-anchor">
+          <div class="field-sign"><span class="fs-title">🌾 我的小菜地</span><span class="fs-count" id="plotCount">4/16 块地</span></div>
+          <div class="plot-tilt" id="plotGrid"></div>
+          <div id="decorLayer"></div>
+        </div>
+      </div>
+      <div class="farm-bottom">
+        <div class="quickbar">
+          <button class="qbtn" data-action="waterall"><span class="q-ic">💧</span><span class="q-tx">一键浇水</span></button>
+          <button class="qbtn" data-action="fertpanel"><span class="q-ic">🌿</span><span class="qdot" id="fertDot">0</span><span class="q-tx">施肥</span></button>
+          <button class="qbtn" data-action="harvestall"><span class="q-ic">🧺</span><span class="q-tx">一键收获</span></button>
+          <button class="qbtn" data-action="neighbor"><span class="q-ic">🏡</span><span class="qdot" id="neighborDot">3</span><span class="q-tx">邻居家</span></button>
+        </div>
+        <div class="seed-dock" id="seedDock"></div>
+        <div class="tip-line" id="tipLine">💡 点空地播种，成熟后点一下收获</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-shop"></section>
+  <section class="view" id="view-warehouse"></section>
+  <section class="view" id="view-orders"></section>
+  <section class="view" id="view-album"></section>
+
+  <nav class="tabbar">
+    <button class="tab active" data-action="tab" data-tab="farm"><span class="ti">🏡</span>农场</button>
+    <button class="tab" data-action="tab" data-tab="shop"><span class="ti">🛒</span>商店</button>
+    <button class="tab" data-action="tab" data-tab="warehouse"><span class="ti">📦</span>仓库</button>
+    <button class="tab" data-action="tab" data-tab="orders"><span class="ti">📋</span>订单</button>
+    <button class="tab" data-action="tab" data-tab="album"><span class="ti">📖</span>图鉴</button>
+  </nav>
+</div>
+
+<div class="fx-layer" id="fxLayer"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 数据 ================= */
+  const CROPS = [
+    { id:'carrot',    name:'胡萝卜', emoji:'🥕', lvl:1,  time:30,   buy:10,   yield:2, sell:9,   xp:4   },
+    { id:'cabbage',   name:'大白菜', emoji:'🥬', lvl:1,  time:60,   buy:20,   yield:2, sell:16,  xp:7   },
+    { id:'potato',    name:'土豆',   emoji:'🥔', lvl:2,  time:120,  buy:35,   yield:3, sell:18,  xp:12  },
+    { id:'tomato',    name:'番茄',   emoji:'🍅', lvl:3,  time:180,  buy:60,   yield:3, sell:32,  xp:18  },
+    { id:'eggplant',  name:'茄子',   emoji:'🍆', lvl:4,  time:240,  buy:90,   yield:3, sell:48,  xp:24  },
+    { id:'corn',      name:'玉米',   emoji:'🌽', lvl:5,  time:300,  buy:130,  yield:3, sell:66,  xp:30  },
+    { id:'strawberry',name:'草莓',   emoji:'🍓', lvl:6,  time:360,  buy:180,  yield:3, sell:92,  xp:38  },
+    { id:'mushroom',  name:'蘑菇',   emoji:'🍄', lvl:7,  time:480,  buy:240,  yield:4, sell:92,  xp:48  },
+    { id:'grape',     name:'葡萄',   emoji:'🍇', lvl:8,  time:600,  buy:320,  yield:4, sell:122, xp:60  },
+    { id:'watermelon',name:'西瓜',   emoji:'🍉', lvl:10, time:720,  buy:420,  yield:4, sell:158, xp:75  },
+    { id:'peach',     name:'蜜桃',   emoji:'🍑', lvl:12, time:900,  buy:560,  yield:4, sell:210, xp:95  },
+    { id:'pineapple', name:'菠萝',   emoji:'🍍', lvl:14, time:1080, buy:720,  yield:4, sell:270, xp:120 },
+    { id:'cherry',    name:'樱桃',   emoji:'🍒', lvl:16, time:1320, buy:950,  yield:5, sell:300, xp:150 },
+    { id:'sunflower', name:'向日葵', emoji:'🌻', lvl:18, time:1560, buy:1200, yield:5, sell:380, xp:185 },
+    { id:'pumpkin',   name:'南瓜',   emoji:'🎃', lvl:20, time:1800, buy:1500, yield:5, sell:480, xp:225 },
+    { id:'rose',      name:'玫瑰',   emoji:'🌹', lvl:22, time:2100, buy:1900, yield:5, sell:600, xp:280 }
+  ];
+  const CROP_MAP = {};
+  CROPS.forEach(c => { CROP_MAP[c.id] = c; });
+  function csIcon(id){ return '<span class="cs cs-' + id + '"></span>'; }
+
+  const ITEMS = [
+    { id:'fert1', name:'普通化肥', emoji:'🌿', price:120, desc:'在「施肥」面板或点开地块使用，进度立即 +30%' },
+    { id:'fert2', name:'高级化肥', emoji:'🧪', price:320, desc:'在「施肥」面板或点开地块使用，进度立即 +60%' },
+    { id:'insta', name:'催熟剂',   emoji:'⏩', price:800, desc:'在「施肥」面板或点开地块使用，作物立即成熟' }
+  ];
+  const ITEM_MAP = {};
+  ITEMS.forEach(it => { ITEM_MAP[it.id] = it; });
+
+  const DECORS = [
+    { id:'flowers', name:'角落花坛', emoji:'🌷', price:300,  desc:'把农场点缀得更有生机' },
+    { id:'dog',     name:'看门小狗', emoji:'🐕', price:600,  desc:'忠实伙伴，守在农场边' },
+    { id:'pond',    name:'鸭子池塘', emoji:'🦆', price:900,  desc:'小鸭子嘎嘎叫，农场更有趣' },
+    { id:'tree',    name:'樱花树',   emoji:'🌸', price:1200, desc:'春天最美的风景' }
+  ];
+  const DECOR_MAP = {};
+  DECORS.forEach(d => { DECOR_MAP[d.id] = d; });
+
+  const TITLES = [[1,'见习农夫'],[3,'农场学徒'],[5,'勤劳园丁'],[7,'种植能手'],[10,'丰收达人'],[13,'金牌农夫'],[16,'农场大亨'],[20,'田园大师'],[24,'传奇庄主'],[28,'农场传奇']];
+
+  // 第 5~16 块地的开垦条件
+  const PLOT_UNLOCKS = [
+    { cost:200,  lvl:2  }, { cost:350,  lvl:2  }, { cost:500,  lvl:3  }, { cost:700,  lvl:4  },
+    { cost:900,  lvl:5  }, { cost:1200, lvl:6  }, { cost:1500, lvl:8  }, { cost:1900, lvl:10 },
+    { cost:2400, lvl:12 }, { cost:3000, lvl:15 }, { cost:3800, lvl:18 }, { cost:5000, lvl:21 }
+  ];
+
+  const TIPS = [
+    '💡 点空地播种，成熟后点一下收获',
+    '💡 浇水进度 +20%，每季只能浇一次',
+    '💡 虫害会让生长速度减半，点一下地块就能捉掉',
+    '💡 仓库价格每 5 分钟波动一次，趁高价卖',
+    '💡 点生长中的地块可以施肥、铲除',
+    '💡 点底部「施肥」可一键给所有作物施肥加速',
+    '💡 邻居家每 5 分钟刷新，能摘 3 个菜',
+    '💡 完成订单能拿金币和经验，别错过',
+    '💡 离开以后，作物也会继续生长哦'
+  ];
+
+  const MAX_LEVEL = 30;
+  const SAVE_KEY = 'happy_farm_save_v1';
+
+  /* ================= 工具 ================= */
+  const $ = (s) => document.querySelector(s);
+  const fmt = (n) => Math.round(n).toLocaleString('zh-CN');
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+  function crop(id){ return CROP_MAP[id]; }
+  function xpNeed(lv){ return Math.round(15 + 12 * Math.pow(lv, 1.6)); }
+  function titleOf(lv){ let t = TITLES[0][1]; for (const [min, name] of TITLES) { if (lv >= min) t = name; } return t; }
+  function fmtTime(sec){ sec = Math.max(0, Math.ceil(sec)); const m = Math.floor(sec / 60), s = sec % 60; return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
+  function fmtDur(sec){ if (sec < 60) return sec + '秒'; const m = Math.floor(sec / 60), s = sec % 60; return s ? (m + '分' + s + '秒') : (m + '分钟'); }
+  function unlockInfo(i){ return PLOT_UNLOCKS[i - 4] || { cost: 0, lvl: 1 }; }
+  function emptyPlot(){ return { locked: false, crop: null }; }
+
+  /* ================= DOM 引用 ================= */
+  const app = $('#app');
+  const fxLayer = $('#fxLayer');
+  const overlay = $('#overlay');
+  const modal = $('#modal');
+  const toastWrap = $('#toastWrap');
+  const plotGrid = $('#plotGrid');
+  const seedDock = $('#seedDock');
+  const skyInfo = $('#skyInfo');
+  const tipLine = $('#tipLine');
+  const plotCount = $('#plotCount');
+  const neighborDot = $('#neighborDot');
+  const decorLayer = $('#decorLayer');
+
+  /* ================= 运行时变量 ================= */
+  let state = null;
+  let plotEls = [];
+  let currentTab = 'farm';
+  let shopSeg = 'seeds';
+  let pendingUps = [];
+  let lastSaveAt = 0;
+  let lastSkySig = '';
+  let neighborOpen = false;
+  let noSave = false;
+  let tipIdx = 0;
+  let audioCtx = null;
+
+  /* ================= 存档 ================= */
+  function newState(){
+    const now = Date.now();
+    const s = {
+      v: 1,
+      epoch: now,
+      lastUpdate: now,
+      coins: 150,
+      xp: 0,
+      level: 1,
+      seeds: { carrot: 4, cabbage: 2 },
+      items: { fert1: 1, fert2: 0, insta: 0 },
+      products: {},
+      plots: Array.from({ length: 16 }, (_, i) => i < 4 ? emptyPlot() : { locked: true }),
+      decor: [],
+      orders: [],
+      album: {},
+      stats: { planted: 0, harvested: 0, harvestedItems: 0, watered: 0, fertilized: 0, bugs: 0, stolen: 0, earned: 0, sold: 0 },
+      settings: { sound: true },
+      selectedSeed: 'carrot',
+      market: {},
+      marketAt: now,
+      weather: { type: 'sunny', until: now + 180000 },
+      neighbor: null,
+      guideSeen: false
+    };
+    CROPS.forEach(c => { s.market[c.id] = +(0.84 + Math.random() * 0.42).toFixed(2); });
+    return s;
+  }
+
+  function normalizePlot(p){
+    if (!p || p.locked) return { locked: true };
+    return {
+      locked: false,
+      crop: p.crop || null,
+      progress: Math.max(0, Math.min(1, typeof p.progress === 'number' ? p.progress : 0)),
+      last: p.last || Date.now(),
+      watered: !!p.watered,
+      pest: !!p.pest,
+      pestAt: (typeof p.pestAt === 'number') ? p.pestAt : null
+    };
+  }
+
+  function loadState(){
+    let raw = null;
+    try { raw = localStorage.getItem(SAVE_KEY); } catch (e) {}
+    if (!raw) return newState();
+    let s = null;
+    try { s = JSON.parse(raw); } catch (e) {}
+    if (!s || typeof s !== 'object' || s.v !== 1) return newState();
+    const base = newState();
+    const out = Object.assign({}, base, s);
+    out.settings = Object.assign({}, base.settings, s.settings || {});
+    out.stats = Object.assign({}, base.stats, s.stats || {});
+    out.seeds = (s.seeds && typeof s.seeds === 'object') ? s.seeds : base.seeds;
+    out.items = Object.assign({}, base.items, s.items || {});
+    out.products = (s.products && typeof s.products === 'object') ? s.products : {};
+    out.album = (s.album && typeof s.album === 'object') ? s.album : {};
+    out.market = Object.assign({}, base.market, s.market || {});
+    out.decor = Array.isArray(s.decor) ? s.decor.filter(id => DECOR_MAP[id]) : [];
+    out.plots = (Array.isArray(s.plots) && s.plots.length === 16) ? s.plots.map(normalizePlot) : base.plots;
+    out.orders = Array.isArray(s.orders) ? s.orders : [];
+    if (typeof out.level !== 'number' || out.level < 1) out.level = 1;
+    if (typeof out.xp !== 'number') out.xp = 0;
+    if (typeof out.coins !== 'number') out.coins = 0;
+    if (typeof out.epoch !== 'number') out.epoch = Date.now();
+    return out;
+  }
+
+  function save(){
+    if (noSave || !state) return;
+    try {
+      state.lastUpdate = Date.now();
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      lastSaveAt = Date.now();
+    } catch (e) {}
+  }
+
+  /* ================= 音效 ================= */
+  function sfx(name){
+    if (!state || !state.settings.sound) return;
+    try {
+      if (!audioCtx) {
+        if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const t = audioCtx.currentTime;
+      const tone = (freq, delay, dur, type, vol) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type || 'sine';
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t + delay);
+        g.gain.linearRampToValueAtTime(vol || 0.06, t + delay + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(t + delay);
+        o.stop(t + delay + dur + 0.03);
+      };
+      switch (name) {
+        case 'pop': tone(560, 0, 0.09, 'sine', 0.05); break;
+        case 'plant': tone(430, 0, 0.08, 'sine', 0.05); tone(640, 0.06, 0.12, 'sine', 0.045); break;
+        case 'water': tone(500, 0, 0.09, 'sine', 0.05); tone(760, 0.07, 0.14, 'sine', 0.05); tone(980, 0.14, 0.12, 'sine', 0.035); break;
+        case 'harvest': tone(523, 0, 0.1, 'triangle', 0.07); tone(659, 0.07, 0.1, 'triangle', 0.07); tone(784, 0.14, 0.18, 'triangle', 0.08); break;
+        case 'coin': tone(988, 0, 0.07, 'square', 0.035); tone(1319, 0.06, 0.14, 'square', 0.035); break;
+        case 'bug': tone(320, 0, 0.06, 'square', 0.04); tone(240, 0.06, 0.12, 'square', 0.04); break;
+        case 'error': tone(200, 0, 0.15, 'sawtooth', 0.035); break;
+        case 'levelup': [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone(f, i * 0.085, 0.24, 'triangle', 0.075)); break;
+      }
+    } catch (e) {}
+  }
+
+  /* ================= 提示 & 特效 ================= */
+  function toast(msg){
+    while (toastWrap.children.length >= 3) toastWrap.removeChild(toastWrap.firstChild);
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    toastWrap.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+    setTimeout(() => {
+      el.classList.remove('show');
+      setTimeout(() => el.remove(), 350);
+    }, 2300);
+  }
+
+  function floatAt(el, text, color){
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const f = document.createElement('div');
+    f.className = 'float';
+    f.textContent = text;
+    f.style.left = (r.left + r.width / 2) + 'px';
+    f.style.top = (r.top + r.height / 2) + 'px';
+    f.style.color = color || '#fff';
+    fxLayer.appendChild(f);
+    setTimeout(() => f.remove(), 900);
+  }
+
+  function burst(el, emojis){
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let k = 0; k < 6; k++) {
+      const s = document.createElement('span');
+      s.className = 'spark';
+      s.textContent = emojis[k % emojis.length];
+      const ang = (Math.PI * 2 / 6) * k + Math.random() * 0.6;
+      const dist = 34 + Math.random() * 30;
+      s.style.left = cx + 'px';
+      s.style.top = cy + 'px';
+      s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      s.style.setProperty('--dy', (Math.sin(ang) * dist - 14).toFixed(1) + 'px');
+      fxLayer.appendChild(s);
+      setTimeout(() => s.remove(), 700);
+    }
+  }
+
+  /* ================= 等级经验 ================= */
+  function addXp(n){
+    if (n <= 0) return;
+    state.xp += Math.round(n);
+    let guard = 0;
+    while (state.level < MAX_LEVEL && state.xp >= xpNeed(state.level) && guard++ < 100) {
+      state.xp -= xpNeed(state.level);
+      state.level++;
+      pendingUps.push(state.level);
+    }
+    if (state.level >= MAX_LEVEL) { state.level = MAX_LEVEL; state.xp = 0; }
+  }
+
+  function flushLevelUps(){
+    if (!pendingUps.length) return;
+    const ups = pendingUps.slice();
+    pendingUps = [];
+    const minLv = ups[0], maxLv = ups[ups.length - 1];
+    let reward = 0;
+    ups.forEach(lv => { reward += lv * 30; });
+    state.coins += reward;
+    state.stats.earned += reward;
+    const unlocked = CROPS.filter(c => c.lvl >= minLv && c.lvl <= maxLv);
+    sfx('levelup');
+    openModal(
+      '<div class="levelup">' +
+        '<div class="lu-emoji">🎉</div>' +
+        '<h2 class="m-title">升级啦！Lv.' + maxLv + '</h2>' +
+        '<div class="lu-title">' + titleOf(maxLv) + '</div>' +
+        '<p class="lu-reward">升级奖励 <b>🪙 +' + fmt(reward) + '</b></p>' +
+        (unlocked.length ? '<div class="lu-unlock"><div class="lu-unlock-t">解锁新作物</div><div class="lu-crops">' + unlocked.map(c => '<span>' + csIcon(c.id) + c.name + '</span>').join('') + '</div></div>' : '') +
+        '<button class="btn-primary" data-action="closemodal">太棒了！</button>' +
+      '</div>'
+    );
+    renderCurrent();
+    save();
+  }
+
+  /* ================= 价格 & 天气 ================= */
+  function priceOf(id){
+    const c = crop(id);
+    const m = state.market[id] || 1;
+    return Math.max(1, Math.round(c.sell * m));
+  }
+
+  function rollMarket(now){
+    CROPS.forEach(c => { state.market[c.id] = +(0.84 + Math.random() * 0.42).toFixed(2); });
+    state.marketAt = now;
+  }
+
+  function rollWeather(now){
+    const r = Math.random();
+    const type = r < 0.62 ? 'sunny' : (r < 0.88 ? 'cloudy' : 'rain');
+    state.weather = { type: type, until: now + (90 + Math.random() * 200) * 1000 };
+  }
+
+  function rainWater(){
+    let n = 0;
+    state.plots.forEach(p => {
+      if (!p.locked && p.crop && p.progress < 1 && !p.watered) {
+        p.watered = true;
+        bumpProgress(p, 0.2);
+        n++;
+      }
+    });
+    if (n > 0) { toast('🌧️ 下雨啦！' + n + ' 块地自动喝饱了水'); sfx('water'); }
+    else toast('🌧️ 下雨啦！');
+    renderCurrent();
+    save();
+  }
+
+  function timeInfo(now){
+    // 1 游戏分钟 = 0.5 秒，1 天 = 12 分钟，开局从第 1 天 08:00 开始
+    const gm = Math.floor(480 + (now - state.epoch) / 500);
+    const day = Math.floor(gm / 1440) + 1;
+    const mod = ((gm % 1440) + 1440) % 1440;
+    const hour = Math.floor(mod / 60), minute = mod % 60;
+    const phase = (hour >= 5 && hour < 7) ? 'dawn' : (hour >= 7 && hour < 18) ? 'day' : (hour >= 18 && hour < 20) ? 'dusk' : 'night';
+    return { day: day, hour: hour, minute: minute, phase: phase, hh: String(hour).padStart(2, '0'), mm: String(minute).padStart(2, '0') };
+  }
+
+  function renderSky(now){
+    const ti = timeInfo(now);
+    const w = state.weather ? state.weather.type : 'sunny';
+    const wEmoji = w === 'rain' ? '🌧️' : w === 'cloudy' ? '☁️' : (ti.phase === 'night' ? '🌙' : '☀️');
+    const wName = w === 'rain' ? '小雨' : w === 'cloudy' ? '多云' : '晴天';
+    const sig = ti.phase + '|' + w + '|' + ti.day + '|' + ti.hh + ':' + ti.mm;
+    if (sig === lastSkySig) return;
+    lastSkySig = sig;
+    app.dataset.phase = ti.phase;
+    app.classList.toggle('raining', w === 'rain');
+    skyInfo.textContent = wEmoji + ' ' + wName + ' · 第' + ti.day + '天 ' + ti.hh + ':' + ti.mm;
+  }
+
+  /* ================= 作物生长 ================= */
+  function bumpProgress(p, add){
+    if (!p || !p.crop) return;
+    p.progress = Math.min(1, (p.progress || 0) + add);
+    if (p.progress < 1 && p.pestAt != null && !p.pest && p.progress >= p.pestAt) {
+      p.pest = true;
+    }
+  }
+
+  function advancePlot(p, now){
+    if (!p || !p.crop) return;
+    if (!p.last) { p.last = now; return; }
+    const dt = (now - p.last) / 1000;
+    p.last = now;
+    if (dt <= 0 || p.progress >= 1) return;
+    const c = crop(p.crop);
+    if (!c) return;
+    if (!p.pest && p.pestAt != null && p.progress >= p.pestAt) p.pest = true;
+    let rem = dt, guard = 0;
+    while (rem > 0 && p.progress < 1 && guard++ < 6) {
+      const speed = p.pest ? 0.5 : 1;
+      if (!p.pest && p.pestAt != null && p.progress < p.pestAt) {
+        const needSec = (p.pestAt - p.progress) * c.time / speed;
+        if (rem >= needSec) {
+          p.progress = p.pestAt;
+          p.pest = true;
+          rem -= needSec;
+          continue;
+        }
+      }
+      p.progress = Math.min(1, p.progress + rem / c.time * speed);
+      rem = 0;
+    }
+    if (p.progress > 1) p.progress = 1;
+  }
+
+  function stageOf(prog){
+    if (prog < 0.18) return 0;
+    if (prog < 0.45) return 1;
+    if (prog < 0.72) return 2;
+    return 3;
+  }
+
+  /* ================= 农田渲染 ================= */
+  function buildPlotGrid(){
+    plotGrid.innerHTML = '';
+    plotEls = [];
+    // 按「离镜头从远到近」的顺序插入 DOM（r+c 越大越靠前），保证立牌/作物遮挡关系正确
+    const order = [];
+    for (let i = 0; i < 16; i++) order.push(i);
+    order.sort((a, b) => (((a % 4) + Math.floor(a / 4)) - ((b % 4) + Math.floor(b / 4))) || ((a % 4) - (b % 4)));
+    for (const i of order) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'plot';
+      b.dataset.action = 'plot';
+      b.dataset.i = i;
+      b.style.gridRow = String(Math.floor(i / 4) + 1);
+      b.style.gridColumn = String((i % 4) + 1);
+      plotGrid.appendChild(b);
+      plotEls[i] = b;
+    }
+  }
+
+  function plotSig(p){
+    if (p.locked) return 'L';
+    if (!p.crop) {
+      const sid = state.selectedSeed;
+      return 'E|' + ((sid && (state.seeds[sid] || 0) > 0) ? sid : '-');
+    }
+    if (p.progress >= 1) return 'M|' + p.crop;
+    return 'G|' + p.crop + '|' + stageOf(p.progress) + '|' + (p.watered ? 1 : 0) + '|' + (p.pest ? 1 : 0);
+  }
+
+  function applyPlotCell(i, p){
+    const el = plotEls[i];
+    el.className = 'plot';
+    if (p.locked) {
+      const info = unlockInfo(i);
+      el.classList.add('locked');
+      el.innerHTML = '<div class="lockbox up"><div class="lockicon">🔒</div><div class="lockprice">🪙 ' + fmt(info.cost) + '</div><div class="locklv">Lv.' + info.lvl + ' 解锁</div></div>';
+      return;
+    }
+    if (!p.crop) {
+      el.classList.add('empty');
+      const sid = state.selectedSeed;
+      const hasSeed = sid && (state.seeds[sid] || 0) > 0;
+      const ghost = hasSeed ? csIcon(sid) : '<span class="gseed">🌱</span>';
+      el.innerHTML = '<div class="ghost up">' + ghost + '<span class="plus">＋</span></div>';
+      return;
+    }
+    const c = crop(p.crop);
+    if (p.progress >= 1) {
+      el.classList.add('ready');
+      el.innerHTML = '<div class="crop up mature">' + csIcon(c.id) + '</div><div class="ready-tag up">⭐ 可摘</div>';
+      return;
+    }
+    el.classList.add('growing');
+    if (p.watered) el.classList.add('watered');
+    if (p.pest) el.classList.add('has-pest');
+    const st = stageOf(p.progress);
+    let cropHTML;
+    if (st === 0) cropHTML = '<div class="crop up stage-0"><span class="sprout">🌱</span></div>';
+    else if (st === 1) cropHTML = '<div class="crop up stage-1"><span class="sprout">🌿</span></div>';
+    else cropHTML = '<div class="crop up stage-' + st + '">' + csIcon(c.id) + '</div>';
+    let html = '';
+    html += '<div class="eta up"></div>';
+    html += cropHTML;
+    if (p.watered) html += '<div class="badge water up">💧</div>';
+    if (p.pest) html += '<div class="badge pest up">🐛</div>';
+    html += '<div class="pbar"><i></i></div>';
+    el.innerHTML = html;
+  }
+
+  function updatePlotCell(i, now){
+    const p = state.plots[i];
+    const el = plotEls[i];
+    if (!el) return;
+    const sig = plotSig(p);
+    if (el.dataset.sig !== sig) {
+      el.dataset.sig = sig;
+      applyPlotCell(i, p);
+    }
+    if (!p.locked && p.crop && p.progress < 1) {
+      const bar = el.querySelector('.pbar i');
+      const eta = el.querySelector('.eta');
+      if (bar) bar.style.width = Math.min(100, p.progress * 100) + '%';
+      if (eta) {
+        if (p.pest) {
+          eta.style.display = 'none';
+        } else {
+          eta.style.display = '';
+          eta.textContent = fmtTime((1 - p.progress) * crop(p.crop).time);
+        }
+      }
+    }
+  }
+
+  function renderAllPlots(now){
+    for (let i = 0; i < 16; i++) updatePlotCell(i, now);
+    const unlocked = state.plots.filter(p => !p.locked).length;
+    plotCount.textContent = unlocked + '/16 块地';
+  }
+
+  function renderDock(){
+    const sl = seedDock.scrollLeft;
+    const owned = CROPS.filter(c => (state.seeds[c.id] || 0) > 0);
+    if (!owned.length) {
+      state.selectedSeed = null;
+      seedDock.innerHTML = '<button class="seed-chip goshop" data-action="tab" data-tab="shop">🛒 没种子了，去商店买种子 →</button>';
+      seedDock.scrollLeft = sl;
+      return;
+    }
+    if (!state.selectedSeed || (state.seeds[state.selectedSeed] || 0) <= 0) {
+      state.selectedSeed = owned[0].id;
+    }
+    let html = owned.map(c =>
+      '<button class="seed-chip' + (state.selectedSeed === c.id ? ' selected' : '') + '" data-action="pickseed" data-id="' + c.id + '">' +
+        '<span class="sc-emoji">' + csIcon(c.id) + '</span>' +
+        '<span class="sc-name">' + c.name + '</span>' +
+        '<span class="sc-count">×' + state.seeds[c.id] + '</span>' +
+      '</button>'
+    ).join('');
+    html += '<button class="seed-chip goshop" data-action="tab" data-tab="shop">＋ 买种子</button>';
+    seedDock.innerHTML = html;
+    seedDock.scrollLeft = sl;
+  }
+
+  function renderDecor(){
+    decorLayer.innerHTML = state.decor.map(id => '<span class="decor" data-id="' + id + '">' + DECOR_MAP[id].emoji + '</span>').join('');
+  }
+
+  function renderHUD(){
+    $('#coinText').textContent = fmt(state.coins);
+    $('#lvNum').textContent = state.level;
+    $('#lvChip').textContent = titleOf(state.level);
+    const need = xpNeed(state.level);
+    const isMax = state.level >= MAX_LEVEL;
+    const pct = isMax ? 100 : Math.min(100, state.xp / need * 100);
+    $('#xpFill').style.width = pct + '%';
+    $('#xpText').textContent = isMax ? '已满级' : (state.xp + ' / ' + need);
+    const sb = $('#soundIco');
+    if (sb) sb.textContent = state.settings.sound ? '🔊' : '🔇';
+    const fdot = $('#fertDot');
+    if (fdot) {
+      const ft = (state.items.fert1 || 0) + (state.items.fert2 || 0) + (state.items.insta || 0);
+      fdot.style.display = ft > 0 ? 'flex' : 'none';
+      fdot.textContent = ft;
+    }
+  }
+
+  function updateNeighborBadge(){
+    if (!neighborDot) return;
+    const left = (state.neighbor && state.neighbor.left) || 0;
+    neighborDot.style.display = left > 0 ? 'flex' : 'none';
+    neighborDot.textContent = left;
+  }
+
+  /* ================= 视图切换 ================= */
+  function switchTab(tab){
+    currentTab = tab;
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    const view = document.getElementById('view-' + tab);
+    if (view) view.scrollTop = 0;
+    renderCurrent();
+  }
+
+  function renderCurrent(){
+    renderHUD();
+    if (currentTab === 'farm') {
+      renderDock();
+      renderAllPlots(Date.now());
+      renderDecor();
+      updateNeighborBadge();
+    } else if (currentTab === 'shop') {
+      renderShop();
+    } else if (currentTab === 'warehouse') {
+      renderWarehouse();
+    } else if (currentTab === 'orders') {
+      renderOrders();
+    } else if (currentTab === 'album') {
+      renderAlbum();
+    }
+  }
+
+  /* ================= 商店 ================= */
+  function renderShop(){
+    const view = document.getElementById('view-shop');
+    const sc = view.scrollTop;
+    let listHTML = '';
+    if (shopSeg === 'seeds') {
+      listHTML = CROPS.map(c => {
+        const locked = state.level < c.lvl;
+        const profit = c.yield * c.sell - c.buy;
+        return '<div class="shop-row' + (locked ? ' dim' : '') + '">' +
+          '<div class="sr-icon">' + csIcon(c.id) + '</div>' +
+          '<div class="sr-info">' +
+            '<div class="sr-name">' + c.name + ' <span class="sr-lv">Lv.' + c.lvl + '</span></div>' +
+            '<div class="sr-meta">⏱ ' + fmtDur(c.time) + ' · 收获 ' + c.yield + ' 个 · 经验 +' + c.xp + '</div>' +
+            '<div class="sr-meta">成本 🪙' + c.buy + ' → 约售 🪙' + (c.yield * c.sell) + '（净赚 🪙' + profit + '）</div>' +
+          '</div>' +
+          '<div class="sr-buy">' +
+            (locked
+              ? '<div class="lock-note">Lv.' + c.lvl + ' 解锁</div>'
+              : '<div class="sr-price">🪙 ' + c.buy + '</div>' +
+                '<div class="sr-btns">' +
+                  '<button data-action="buyseed" data-id="' + c.id + '" data-n="1">买1</button>' +
+                  '<button data-action="buyseed" data-id="' + c.id + '" data-n="5">×5</button>' +
+                '</div>') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    } else if (shopSeg === 'items') {
+      listHTML = ITEMS.map(it =>
+        '<div class="shop-row">' +
+          '<div class="sr-icon">' + it.emoji + '</div>' +
+          '<div class="sr-info">' +
+            '<div class="sr-name">' + it.name + ' <span class="sr-lv">持有 ×' + (state.items[it.id] || 0) + '</span></div>' +
+            '<div class="sr-meta">' + it.desc + '</div>' +
+          '</div>' +
+          '<div class="sr-buy">' +
+            '<div class="sr-price">🪙 ' + it.price + '</div>' +
+            '<div class="sr-btns"><button data-action="buyitem" data-id="' + it.id + '">买1</button></div>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+    } else {
+      listHTML = DECORS.map(d => {
+        const owned = state.decor.includes(d.id);
+        return '<div class="shop-row' + (owned ? ' dim' : '') + '">' +
+          '<div class="sr-icon">' + d.emoji + '</div>' +
+          '<div class="sr-info"><div class="sr-name">' + d.name + '</div><div class="sr-meta">' + d.desc + '</div></div>' +
+          '<div class="sr-buy">' +
+            (owned ? '<div class="lock-note">已拥有</div>' : '<div class="sr-price">🪙 ' + d.price + '</div><div class="sr-btns"><button data-action="buydecor" data-id="' + d.id + '">购买</button></div>') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+    view.innerHTML = '<div class="page">' +
+      '<div class="page-head"><h2>🛒 种子商店</h2><p>种子、化肥和农场装扮都在这里</p></div>' +
+      '<div class="seg">' +
+        '<button class="seg-btn' + (shopSeg === 'seeds' ? ' active' : '') + '" data-action="shopseg" data-seg="seeds">🌱 种子</button>' +
+        '<button class="seg-btn' + (shopSeg === 'items' ? ' active' : '') + '" data-action="shopseg" data-seg="items">🧪 道具</button>' +
+        '<button class="seg-btn' + (shopSeg === 'decor' ? ' active' : '') + '" data-action="shopseg" data-seg="decor">🌸 装扮</button>' +
+      '</div>' +
+      '<div class="card-list">' + listHTML + '</div>' +
+      '<div class="page-note">💡 买好种子后回农场选种播种，收获后去仓库卖钱～</div>' +
+    '</div>';
+    view.scrollTop = sc;
+  }
+
+  /* ================= 仓库 ================= */
+  function renderWarehouse(){
+    const view = document.getElementById('view-warehouse');
+    const sc = view.scrollTop;
+    const ids = CROPS.map(c => c.id).filter(id => (state.products[id] || 0) > 0);
+    let total = 0;
+    ids.forEach(id => { total += priceOf(id) * state.products[id]; });
+    let listHTML = '';
+    if (!ids.length) {
+      listHTML = '<div class="empty-box"><div class="eb-emoji">🧺</div><div class="eb-title">仓库空空的</div><div class="eb-sub">收获的作物会放在这里，趁高价卖给村民吧</div></div>';
+    } else {
+      listHTML = ids.map(id => {
+        const c = crop(id);
+        const n = state.products[id];
+        const unit = priceOf(id);
+        const m = state.market[id] || 1;
+        const pct = Math.round((m - 1) * 100);
+        const cls = pct > 2 ? 'up' : pct < -2 ? 'down' : 'flat';
+        const arrow = pct > 2 ? ('▲ +' + pct + '%') : pct < -2 ? ('▼ ' + pct + '%') : '— 平稳';
+        return '<div class="shop-row">' +
+          '<div class="sr-icon">' + csIcon(c.id) + '</div>' +
+          '<div class="sr-info">' +
+            '<div class="sr-name">' + c.name + ' <span class="sr-lv">×' + n + '</span></div>' +
+            '<div class="sr-meta">单价 🪙' + unit + ' <span class="mkt ' + cls + '">' + arrow + '</span></div>' +
+          '</div>' +
+          '<div class="sr-buy">' +
+            '<div class="sr-price">🪙 ' + fmt(unit * n) + '</div>' +
+            '<div class="sr-btns">' +
+              '<button data-action="sell" data-id="' + id + '" data-n="1">卖1</button>' +
+              '<button data-action="sell" data-id="' + id + '" data-n="all">全卖</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+    view.innerHTML = '<div class="page">' +
+      '<div class="page-head"><h2>📦 仓库</h2><p>市场价格每 5 分钟波动一次，趁高价出手吧</p></div>' +
+      '<div class="wh-top">' +
+        '<div><div class="wh-label">仓库总价值</div><div class="wh-total">🪙 ' + fmt(total) + '</div></div>' +
+        '<button class="btn-primary small" data-action="sellall"' + (total > 0 ? '' : ' disabled') + '>全部出售</button>' +
+      '</div>' +
+      '<div class="card-list">' + listHTML + '</div>' +
+    '</div>';
+    view.scrollTop = sc;
+  }
+
+  /* ================= 订单 ================= */
+  function newOrder(){
+    const avail = CROPS.filter(c => c.lvl <= state.level);
+    const pool = avail.length ? avail : [CROPS[0]];
+    const pick = () => {
+      let total = 0;
+      const weights = pool.map((_, i) => { const w = Math.pow(1.35, i); total += w; return w; });
+      let r = Math.random() * total;
+      for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) return pool[i]; }
+      return pool[pool.length - 1];
+    };
+    const first = pick();
+    const types = [first];
+    if (pool.length > 1 && Math.random() < 0.55) {
+      let second = pick(), guard = 0;
+      while (second.id === first.id && guard++ < 10) second = pick();
+      if (second.id !== first.id) types.push(second);
+    }
+    const req = types.map(c => {
+      const base = c.lvl <= 2 ? 4 : 3;
+      const qty = Math.max(2, Math.round(base + Math.random() * 3));
+      return { crop: c.id, n: qty };
+    });
+    const value = req.reduce((s, r) => s + crop(r.crop).sell * r.n, 0);
+    const coins = Math.max(30, Math.round(value * (1.35 + Math.random() * 0.25) / 5) * 5);
+    const xp = Math.max(10, Math.round(req.reduce((s, r) => s + crop(r.crop).xp * r.n, 0) * 0.6 + 8));
+    const names = ['王大爷', '李婶婶', '小明', '张奶奶', '村长老李', '邮递员小刘', '隔壁阿花', '小卖部老板'];
+    return {
+      id: 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      from: pickOne(names),
+      req: req,
+      coins: coins,
+      xp: xp
+    };
+  }
+
+  function ensureOrders(){
+    if (!Array.isArray(state.orders)) state.orders = [];
+    while (state.orders.length < 3) state.orders.push(newOrder());
+  }
+
+  function canDeliver(o){
+    return o.req.every(r => (state.products[r.crop] || 0) >= r.n);
+  }
+
+  function orderHTML(o){
+    const ok = canDeliver(o);
+    const reqs = o.req.map(r => {
+      const c = crop(r.crop);
+      const have = state.products[r.crop] || 0;
+      return '<div class="oc-req">' +
+        '<span class="oc-ic">' + csIcon(r.crop) + '</span>' +
+        '<span class="oc-req-name">' + c.name + ' ×' + r.n + '</span>' +
+        '<span class="oc-have ' + (have >= r.n ? 'ok' : 'no') + '">' + Math.min(have, 999) + '/' + r.n + '</span>' +
+      '</div>';
+    }).join('');
+    return '<div class="order-card">' +
+      '<div class="oc-top"><span class="oc-from">👤 ' + o.from + ' 的订单</span><span class="oc-reward">🪙 ' + fmt(o.coins) + ' · ⭐ ' + o.xp + '</span></div>' +
+      '<div class="oc-reqs">' + reqs + '</div>' +
+      '<button class="oc-btn' + (ok ? '' : ' off') + '" data-action="deliver" data-id="' + o.id + '"' + (ok ? '' : ' disabled') + '>' + (ok ? '✅ 交付订单' : '还差一点货') + '</button>' +
+    '</div>';
+  }
+
+  function renderOrders(){
+    const view = document.getElementById('view-orders');
+    const sc = view.scrollTop;
+    view.innerHTML = '<div class="page">' +
+      '<div class="page-head"><h2>📋 订单板</h2><p>村民们的收购订单，完成可赚金币和经验</p></div>' +
+      '<div class="card-list">' + state.orders.map(orderHTML).join('') + '</div>' +
+      '<div class="page-note">💡 每完成一单，马上会来一单新的</div>' +
+    '</div>';
+    view.scrollTop = sc;
+  }
+
+  /* ================= 图鉴 ================= */
+  function renderAlbum(){
+    const view = document.getElementById('view-album');
+    const sc = view.scrollTop;
+    const found = CROPS.filter(c => state.album[c.id] && state.album[c.id].count > 0).length;
+    const st = state.stats || {};
+    const achs = [
+      { emoji: '🌱', name: '初次丰收', ok: (st.harvested || 0) >= 1 },
+      { emoji: '💰', name: '小有积蓄', ok: (st.earned || 0) >= 1000 },
+      { emoji: '💧', name: '勤劳园丁', ok: (st.watered || 0) >= 30 },
+      { emoji: '🐛', name: '除虫专家', ok: (st.bugs || 0) >= 10 },
+      { emoji: '🤫', name: '偷菜达人', ok: (st.stolen || 0) >= 10 },
+      { emoji: '🧺', name: '收获百次', ok: (st.harvested || 0) >= 100 },
+      { emoji: '🏆', name: '传奇庄主', ok: state.level >= 22 },
+      { emoji: '📖', name: '图鉴大师', ok: found >= CROPS.length }
+    ];
+    view.innerHTML = '<div class="page">' +
+      '<div class="page-head"><h2>📖 作物图鉴</h2><p>收获过的作物会点亮图鉴，收集全部 16 种吧</p></div>' +
+      '<div class="album-progress">' +
+        '<div class="ap-top"><span>图鉴收集</span><b>' + found + ' / ' + CROPS.length + '</b></div>' +
+        '<div class="bar"><i style="width:' + (found / CROPS.length * 100) + '%"></i></div>' +
+      '</div>' +
+      '<div class="album-grid">' +
+        CROPS.map(c => {
+          const a = state.album[c.id];
+          const f = a && a.count > 0;
+          return '<div class="album-card' + (f ? ' found' : '') + '">' +
+            '<div class="ac-emoji">' + csIcon(c.id) + '</div>' +
+            '<div class="ac-name">' + c.name + '</div>' +
+            '<div class="ac-count">' + (f ? '已收获 ×' + a.count : '未收获') + '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      '<div class="stats-card">' +
+        '<div class="st-title">🏅 我的农场数据</div>' +
+        '<div class="st-grid">' +
+          '<div><span>累计播种</span><b>' + (st.planted || 0) + ' 次</b></div>' +
+          '<div><span>收获次数</span><b>' + (st.harvested || 0) + ' 次</b></div>' +
+          '<div><span>累计浇水</span><b>' + (st.watered || 0) + ' 次</b></div>' +
+          '<div><span>捉虫次数</span><b>' + (st.bugs || 0) + ' 次</b></div>' +
+          '<div><span>偷菜个数</span><b>' + (st.stolen || 0) + ' 个</b></div>' +
+          '<div><span>累计收益</span><b>🪙 ' + fmt(st.earned || 0) + '</b></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="st-title" style="margin:14px 4px 8px;">🎖️ 成就徽章</div>' +
+      '<div class="ach-grid">' +
+        achs.map(a => '<div class="ach' + (a.ok ? ' ok' : '') + '"><span class="ach-emoji">' + a.emoji + '</span><span>' + a.name + '</span></div>').join('') +
+      '</div>' +
+    '</div>';
+    view.scrollTop = sc;
+  }
+
+  /* ================= 弹窗 ================= */
+  function openModal(html){
+    neighborOpen = false;
+    modal.innerHTML = html;
+    overlay.classList.add('open');
+    modal.scrollTop = 0;
+  }
+
+  function closeModal(){
+    overlay.classList.remove('open');
+    modal.innerHTML = '';
+    neighborOpen = false;
+  }
+
+  function openWelcome(){
+    openModal(
+      '<div class="welcome">' +
+        '<div class="wl-emoji">🌻</div>' +
+        '<h2 class="m-title">欢迎来到烧麦农场</h2>' +
+        '<p class="m-sub">一款致敬经典的 QQ 农场单机版</p>' +
+        '<ul class="guide-list">' +
+          '<li><b>🌱 播种</b>：在下面选好种子，点空地点一下</li>' +
+          '<li><b>🧺 收获</b>：作物成熟后点它，再去「仓库」卖钱</li>' +
+          '<li><b>💧 照料</b>：底部一键浇水；点地块可浇水、施肥、铲除</li>' +
+          '<li><b>🌿 施肥</b>：点底部「施肥」面板，一键或逐块施肥，立刻加速</li>' +
+          '<li><b>🐛 捉虫</b>：有虫害时点一下，生长恢复正常速度</li>' +
+          '<li><b>📋 订单</b>：完成村民订单，赚金币和经验升级</li>' +
+          '<li><b>🏡 邻居家</b>：每 5 分钟能去悄悄摘 3 个菜</li>' +
+        '</ul>' +
+        '<p class="wl-note">进度会自动保存在本机浏览器里，关掉下次再打开还在～</p>' +
+        '<button class="btn-primary" data-action="guideok">开始种田！</button>' +
+      '</div>'
+    );
+  }
+
+  function openHelp(){
+    openModal(
+      '<div>' +
+        '<h2 class="m-title">📖 玩法说明</h2>' +
+        '<div class="help-list">' +
+          '<p><b>🌱 播种</b>：点下方种子栏选种子，再点空地块。</p>' +
+          '<p><b>💧 浇水</b>：点生长中的地块 → 浇水，进度 +20%（每季一次）。</p>' +
+          '<p><b>🐛 虫害</b>：地块出现 🐛 时点一下捉虫，生长速度恢复；不捉会减半。</p>' +
+          '<p><b>🌿 施肥</b>：点底部「施肥」打开面板：普通化肥 +30%、高级化肥 +60%、催熟剂立刻成熟；也能一键给全部作物施肥。点开生长中的地块同样可以用，商店有售。</p>' +
+          '<p><b>🧺 收获与卖钱</b>：成熟作物点一下收进仓库，在「仓库」里随时出售。</p>' +
+          '<p><b>📋 订单</b>：按订单要求交货，赚金币和经验升级。</p>' +
+          '<p><b>🏡 邻居家</b>：每 5 分钟可摘 3 个邻居的菜。</p>' +
+          '<p><b>🔒 开垦土地</b>：金币和等级够了，点锁着的地块就能开垦。</p>' +
+        '</div>' +
+        '<button class="btn-primary" data-action="closemodal">知道啦</button>' +
+      '</div>'
+    );
+  }
+
+  function openSettings(){
+    openModal(
+      '<div id="settingsSheet">' +
+        '<h2 class="m-title">⚙️ 设置</h2>' +
+        '<div class="set-row"><span>🔊 游戏音效</span><button class="switch' + (state.settings.sound ? ' on' : '') + '" data-action="togglesound"><i></i></button></div>' +
+        '<div class="set-row"><span>📖 玩法说明</span><button class="linkbtn" data-action="help">查看</button></div>' +
+        '<div class="set-row"><span>🔄 重新开始</span><button class="linkbtn danger" data-action="resetask">重置存档</button></div>' +
+        '<p class="m-sub center" style="margin-top:12px;">游戏进度自动保存在当前浏览器中</p>' +
+        '<button class="btn-ghost" data-action="closemodal" style="width:100%;">关闭</button>' +
+      '</div>'
+    );
+  }
+
+  function openResetAsk(){
+    openModal(
+      '<div class="levelup">' +
+        '<div class="lu-emoji">⚠️</div>' +
+        '<h2 class="m-title">重置存档？</h2>' +
+        '<p class="m-sub center">所有金币、等级和作物都会被清空，无法找回。</p>' +
+        '<div class="sheet-row">' +
+          '<button class="btn-ghost" data-action="closemodal">再想想</button>' +
+          '<button class="btn-danger" data-action="resetdo">确定重置</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function doReset(){
+    noSave = true;
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    location.reload();
+  }
+
+  /* ================= 邻居家 ================= */
+  function ensureNeighbor(now){
+    const N = state.neighbor;
+    if (N && Array.isArray(N.plots) && N.plots.length === 6 && now < N.nextRefresh) return;
+    const pool = CROPS.filter(c => c.lvl <= Math.max(1, state.level + 2));
+    const plots = [];
+    for (let k = 0; k < 6; k++) {
+      const c = pool[Math.floor(Math.random() * pool.length)];
+      plots.push({ crop: c.id, taken: false });
+    }
+    state.neighbor = { plots: plots, left: 3, nextRefresh: now + 5 * 60 * 1000 };
+  }
+
+  function neighborHTML(){
+    const N = state.neighbor;
+    if (!N) return '';
+    const remain = Math.max(0, N.nextRefresh - Date.now());
+    return '<h2 class="m-title">🏡 邻居家的农场</h2>' +
+      '<p class="m-sub">趁邻居不在家，悄悄摘几个～每轮最多摘 3 个，5 分钟后刷新</p>' +
+      '<div class="nb-grid">' +
+        N.plots.map((it, k) => {
+          const c = crop(it.crop);
+          if (it.taken) return '<div class="nb-plot taken"><div class="nb-emoji">🍂</div><div class="nb-name">摘完了</div></div>';
+          return '<button class="nb-plot" data-action="steal" data-k="' + k + '"><div class="nb-emoji">' + csIcon(it.crop) + '</div><div class="nb-name">' + c.name + '</div><div class="nb-tag">摘 1 个</div></button>';
+        }).join('') +
+      '</div>' +
+      '<div class="nb-foot">还能摘 <b>' + N.left + '</b> 个 · <span id="nbTimer">' + fmtTime(remain / 1000) + '</span> 后邻居回家</div>' +
+      '<button class="btn-ghost" data-action="closemodal" style="width:100%;">溜了溜了</button>';
+  }
+
+  function openNeighbor(){
+    ensureNeighbor(Date.now());
+    openModal('<div id="nbWrap">' + neighborHTML() + '</div>');
+    neighborOpen = true;
+    updateNeighborBadge();
+  }
+
+  function refreshNeighborModal(){
+    if (!neighborOpen) return;
+    const w = document.getElementById('nbWrap');
+    if (w) w.innerHTML = neighborHTML();
+  }
+
+  function stealFromNeighbor(k){
+    const N = state.neighbor;
+    if (!N) return;
+    const it = N.plots[k];
+    if (!it || it.taken) return;
+    if (N.left <= 0) { sfx('error'); toast('邻居快回来了，歇一会儿再来吧 😆'); return; }
+    const c = crop(it.crop);
+    it.taken = true;
+    N.left--;
+    state.products[c.id] = (state.products[c.id] || 0) + 1;
+    state.stats.stolen = (state.stats.stolen || 0) + 1;
+    addXp(2);
+    sfx('coin');
+    toast('🤫 悄悄摘走了 1 个' + c.name);
+    refreshNeighborModal();
+    updateNeighborBadge();
+    renderHUD();
+    save();
+    flushLevelUps();
+  }
+
+  /* ================= 农田操作 ================= */
+  function onPlot(i){
+    const p = state.plots[i];
+    if (!p) return;
+    if (p.locked) { tryUnlock(i); return; }
+    if (!p.crop) { plantAt(i); return; }
+    if (p.progress >= 1) { harvestAt(i); renderCurrent(); save(); flushLevelUps(); return; }
+    if (p.pest) { clearPestAt(i); return; }
+    openPlotSheet(i);
+  }
+
+  function tryUnlock(i){
+    const info = unlockInfo(i);
+    if (state.level < info.lvl) { sfx('error'); toast('🔒 达到 Lv.' + info.lvl + ' 才能开垦这块地'); return; }
+    if (state.coins < info.cost) { sfx('error'); toast('金币不够，还差 🪙' + fmt(info.cost - state.coins)); return; }
+    sfx('pop');
+    openModal(
+      '<div class="levelup">' +
+        '<div class="lu-emoji">🪴</div>' +
+        '<h2 class="m-title">开垦这块地？</h2>' +
+        '<p class="m-sub center">花费 <b>🪙 ' + fmt(info.cost) + '</b>，开垦后可以多种一株作物。</p>' +
+        '<div class="sheet-row">' +
+          '<button class="btn-ghost" data-action="closemodal">再等等</button>' +
+          '<button class="btn-primary" data-action="confirmunlock" data-i="' + i + '">确认开垦</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function confirmUnlock(i){
+    const info = unlockInfo(i);
+    const p = state.plots[i];
+    if (!p || !p.locked) return;
+    if (state.level < info.lvl || state.coins < info.cost) { closeModal(); return; }
+    state.coins -= info.cost;
+    state.plots[i] = emptyPlot();
+    sfx('harvest');
+    closeModal();
+    toast('🪴 开垦成功！新地块可以种菜啦');
+    renderCurrent(); save(); flushLevelUps();
+  }
+
+  function plantAt(i){
+    const p = state.plots[i];
+    if (!p || p.locked || p.crop) return;
+    let sid = state.selectedSeed;
+    if (!sid || (state.seeds[sid] || 0) <= 0) {
+      const next = CROPS.find(c => (state.seeds[c.id] || 0) > 0);
+      sid = next ? next.id : null;
+    }
+    if (!sid) { sfx('error'); toast('🌱 没有种子了，去商店买一些吧'); return; }
+    const c = crop(sid);
+    state.seeds[sid]--;
+    if (state.seeds[sid] <= 0) delete state.seeds[sid];
+    p.crop = sid;
+    p.progress = 0;
+    p.last = Date.now();
+    p.watered = false;
+    p.pest = false;
+    p.pestAt = Math.random() < 0.15 ? 0.3 : null;
+    state.stats.planted++;
+    addXp(1);
+    sfx('plant');
+    floatAt(plotEls[i], '种下 ' + c.emoji, '#e2ffbd');
+    if ((state.seeds[sid] || 0) <= 0) {
+      const next = CROPS.find(x => (state.seeds[x.id] || 0) > 0);
+      state.selectedSeed = next ? next.id : null;
+    }
+    renderCurrent(); save(); flushLevelUps();
+  }
+
+  function harvestAt(i){
+    const p = state.plots[i];
+    if (!p || p.locked || !p.crop || p.progress < 1) return false;
+    const c = crop(p.crop);
+    state.products[c.id] = (state.products[c.id] || 0) + c.yield;
+    state.stats.harvested++;
+    state.stats.harvestedItems = (state.stats.harvestedItems || 0) + c.yield;
+    if (!state.album[c.id]) state.album[c.id] = { count: 0 };
+    const isNew = state.album[c.id].count === 0;
+    state.album[c.id].count++;
+    state.plots[i] = emptyPlot();
+    addXp(c.xp + (isNew ? 30 : 0));
+    sfx('harvest');
+    const el = plotEls[i];
+    floatAt(el, '+' + c.yield + ' ' + c.emoji, '#fff3b0');
+    burst(el, [c.emoji, '✨', '💛']);
+    if (isNew) toast('📖 新图鉴：' + c.name + '！（额外 +30 经验）');
+    return true;
+  }
+
+  function clearPestAt(i){
+    const p = state.plots[i];
+    if (!p || !p.pest) return;
+    p.pest = false;
+    p.pestAt = null;
+    state.stats.bugs = (state.stats.bugs || 0) + 1;
+    addXp(3);
+    sfx('bug');
+    floatAt(plotEls[i], '🐛 捉到害虫 +3⭐', '#ffe08a');
+    renderCurrent(); save(); flushLevelUps();
+  }
+
+  function waterOne(i){
+    const p = state.plots[i];
+    if (!p || !p.crop || p.progress >= 1 || p.watered) return;
+    p.watered = true;
+    bumpProgress(p, 0.2);
+    state.stats.watered++;
+    addXp(2);
+    sfx('water');
+    floatAt(plotEls[i], '💧 +20%', '#c9efff');
+    renderCurrent(); save();
+    if (p.progress < 1) openPlotSheet(i); else closeModal();
+    flushLevelUps();
+  }
+
+  function waterAll(){
+    let n = 0;
+    state.plots.forEach(p => {
+      if (!p.locked && p.crop && p.progress < 1 && !p.watered) {
+        p.watered = true;
+        bumpProgress(p, 0.2);
+        state.stats.watered++;
+        n++;
+        addXp(2);
+      }
+    });
+    if (!n) { sfx('error'); toast('现在没有需要浇水的地块'); return; }
+    sfx('water');
+    toast('💧 给 ' + n + ' 块地浇了水，生长 +20%');
+    renderCurrent(); save(); flushLevelUps();
+  }
+
+  function useFert(i, itemId){
+    const p = state.plots[i];
+    if (!p || !p.crop || p.progress >= 1) return;
+    if ((state.items[itemId] || 0) <= 0) {
+      sfx('error');
+      toast('这个道具用完了，去商店买吧');
+      return;
+    }
+    state.items[itemId]--;
+    if (itemId === 'insta') bumpProgress(p, 1 - p.progress);
+    else if (itemId === 'fert2') bumpProgress(p, 0.6);
+    else bumpProgress(p, 0.3);
+    state.stats.fertilized = (state.stats.fertilized || 0) + 1;
+    addXp(2);
+    sfx('pop');
+    floatAt(plotEls[i], '🌿 生长加速！', '#e2ffbd');
+    renderCurrent(); save();
+    if (p.progress < 1) openPlotSheet(i); else closeModal();
+    flushLevelUps();
+  }
+
+  /* —— 施肥面板 —— */
+  function growingPlots(){
+    const out = [];
+    for (let i = 0; i < 16; i++) {
+      const p = state.plots[i];
+      if (!p.locked && p.crop && p.progress < 1) out.push(i);
+    }
+    return out;
+  }
+
+  function openFertSheet(){
+    const list = growingPlots();
+    if (!list.length) { sfx('error'); toast('🌱 现在没有生长中的作物，先去播种吧'); return; }
+    const f1 = state.items.fert1 || 0, f2 = state.items.fert2 || 0, fi = state.items.insta || 0;
+    let rows = '';
+    list.forEach(i => {
+      const p = state.plots[i];
+      const c = crop(p.crop);
+      const pc = Math.round(p.progress * 100);
+      rows += '<div class="fert-row">' +
+        '<div class="fr-ic">' + csIcon(c.id) + '</div>' +
+        '<div class="fr-info">' +
+          '<div class="fr-name">' + c.name + (p.pest ? ' 🐛' : '') + '<span>' + pc + '%</span></div>' +
+          '<div class="fr-bar"><i style="width:' + pc + '%"></i></div>' +
+        '</div>' +
+        '<div class="fr-btns">' +
+          '<button class="f1" data-action="fertone" data-i="' + i + '" data-item="fert1"' + (f1 <= 0 ? ' disabled' : '') + '>🌿×' + f1 + '</button>' +
+          '<button class="f2" data-action="fertone" data-i="' + i + '" data-item="fert2"' + (f2 <= 0 ? ' disabled' : '') + '>🧪×' + f2 + '</button>' +
+          '<button class="fi" data-action="fertone" data-i="' + i + '" data-item="insta"' + (fi <= 0 ? ' disabled' : '') + '>⏩×' + fi + '</button>' +
+        '</div>' +
+      '</div>';
+    });
+    const canAll = (f1 + f2) > 0;
+    openModal(
+      '<h2 class="m-title">🌿 施肥</h2>' +
+      '<p class="m-sub">给生长中的作物施肥，立刻加速生长</p>' +
+      '<div class="fert-stock">' +
+        '<div class="fs-item"><b>🌿 普通 ×' + f1 + '</b><small>进度 +30%</small></div>' +
+        '<div class="fs-item"><b>🧪 高级 ×' + f2 + '</b><small>进度 +60%</small></div>' +
+        '<div class="fs-item"><b>⏩ 催熟 ×' + fi + '</b><small>立即成熟</small></div>' +
+      '</div>' +
+      '<div class="fert-list">' + rows + '</div>' +
+      '<button class="btn-primary" data-action="fertall"' + (canAll ? '' : ' disabled') + '>' + (canAll ? '🌿 一键施肥（' + list.length + ' 块地）' : '没有化肥了，去商店买一些吧') + '</button>' +
+      '<div class="sheet-row"><button class="btn-ghost" data-action="closemodal">关闭</button></div>'
+    );
+  }
+
+  function fertOne(i, itemId){
+    const p = state.plots[i];
+    if (!p || p.locked || !p.crop || p.progress >= 1) return;
+    if ((state.items[itemId] || 0) <= 0) { sfx('error'); toast('这个肥料用完了，去商店买吧'); return; }
+    state.items[itemId]--;
+    if (itemId === 'insta') bumpProgress(p, 1 - p.progress);
+    else if (itemId === 'fert2') bumpProgress(p, 0.6);
+    else bumpProgress(p, 0.3);
+    state.stats.fertilized = (state.stats.fertilized || 0) + 1;
+    addXp(2);
+    sfx('pop');
+    floatAt(plotEls[i], itemId === 'insta' ? '⏩ 立即成熟！' : (itemId === 'fert2' ? '🧪 +60%' : '🌿 +30%'), '#e2ffbd');
+    renderHUD(); save();
+    flushLevelUps();
+    if (modal.querySelector('.levelup')) { renderCurrent(); return; }
+    if (growingPlots().length) openFertSheet();
+    else { closeModal(); toast('🌿 作物都成熟啦，快去收获吧！'); }
+    renderCurrent();
+  }
+
+  function fertAll(){
+    const list = growingPlots();
+    if (!list.length) { sfx('error'); toast('现在没有生长中的作物'); return; }
+    let a = 0, b = 0;
+    for (const i of list) {
+      const p = state.plots[i];
+      let itemId = null;
+      if ((state.items.fert1 || 0) > 0) itemId = 'fert1';
+      else if ((state.items.fert2 || 0) > 0) itemId = 'fert2';
+      if (!itemId) break;
+      state.items[itemId]--;
+      bumpProgress(p, itemId === 'fert2' ? 0.6 : 0.3);
+      state.stats.fertilized = (state.stats.fertilized || 0) + 1;
+      addXp(2);
+      floatAt(plotEls[i], itemId === 'fert2' ? '🧪 +60%' : '🌿 +30%', '#e2ffbd');
+      if (itemId === 'fert2') b++; else a++;
+    }
+    if (!a && !b) { sfx('error'); toast('🌿 没有化肥了，去「商店 → 道具」买一些吧'); return; }
+    sfx('pop');
+    const parts = [];
+    if (a) parts.push('普通化肥 ×' + a);
+    if (b) parts.push('高级化肥 ×' + b);
+    toast('🌿 一键施肥：' + parts.join(' · '));
+    save(); flushLevelUps();
+    if (modal.querySelector('.levelup')) { renderCurrent(); return; }
+    if (growingPlots().length) openFertSheet();
+    else { closeModal(); toast('🌿 这片地施过肥啦，快去收获吧！'); }
+    renderCurrent();
+  }
+
+  function askShovel(i){
+    const p = state.plots[i];
+    if (!p || !p.crop) return;
+    const c = crop(p.crop);
+    openModal(
+      '<div class="levelup">' +
+        '<div class="lu-emoji">' + csIcon(c.id) + '</div>' +
+        '<h2 class="m-title">铲除这株' + c.name + '？</h2>' +
+        '<p class="m-sub center">铲除后种子不会返还哦。</p>' +
+        '<div class="sheet-row">' +
+          '<button class="btn-ghost" data-action="closemodal">取消</button>' +
+          '<button class="btn-danger" data-action="shoveldo" data-i="' + i + '">确认铲除</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function doShovel(i){
+    const p = state.plots[i];
+    if (!p || !p.crop) return;
+    state.plots[i] = emptyPlot();
+    closeModal();
+    sfx('pop');
+    toast('已铲除，重新种点别的吧');
+    renderCurrent(); save();
+  }
+
+  function openPlotSheet(i){
+    const p = state.plots[i];
+    if (!p || p.locked || !p.crop) return;
+    const c = crop(p.crop);
+    const mature = p.progress >= 1;
+    const etaSec = (1 - p.progress) * c.time * (p.pest ? 2 : 1);
+    let actions = '';
+    if (mature) {
+      actions = '<button class="btn-primary" data-action="harvestone" data-i="' + i + '">🧺 立即收获（×' + c.yield + '）</button>';
+    } else {
+      const f1 = state.items.fert1 || 0, f2 = state.items.fert2 || 0, fi = state.items.insta || 0;
+      actions = '<div class="sheet-actions">' +
+        '<button class="act-btn' + (p.watered ? ' off' : '') + '" data-action="waterone" data-i="' + i + '"' + (p.watered ? ' disabled' : '') + '><b>💧 浇水</b><small>' + (p.watered ? '本季已浇过' : '进度 +20%') + '</small></button>' +
+        '<button class="act-btn' + (f1 <= 0 ? ' off' : '') + '" data-action="fert" data-i="' + i + '" data-item="fert1"><b>🌿 普通化肥 ×' + f1 + '</b><small>进度 +30%</small></button>' +
+        '<button class="act-btn' + (f2 <= 0 ? ' off' : '') + '" data-action="fert" data-i="' + i + '" data-item="fert2"><b>🧪 高级化肥 ×' + f2 + '</b><small>进度 +60%</small></button>' +
+        '<button class="act-btn' + (fi <= 0 ? ' off' : '') + '" data-action="fert" data-i="' + i + '" data-item="insta"><b>⏩ 催熟剂 ×' + fi + '</b><small>立即成熟</small></button>' +
+      '</div>';
+    }
+    openModal(
+      '<div class="sheet-head">' +
+        '<div class="sheet-emoji">' + csIcon(c.id) + '</div>' +
+        '<div>' +
+          '<div class="sheet-name">' + c.name + ' <span class="sheet-lv">Lv.' + c.lvl + '</span></div>' +
+          '<div class="sheet-desc">' + (mature ? '✅ 已经成熟啦，快收获吧！' : (p.pest ? '🐛 有虫害，生长速度减半，点地块可以捉虫' : '预计还需 ' + fmtTime(etaSec) + ' · 收获 ' + c.yield + ' 个 · 经验 +' + c.xp)) + '</div>' +
+        '</div>' +
+      '</div>' +
+      (mature ? '' : '<div class="sheet-prog"><div class="bar"><i style="width:' + (p.progress * 100) + '%"></i></div><span>' + Math.round(p.progress * 100) + '%</span></div>') +
+      actions +
+      '<div class="sheet-row">' +
+        (mature ? '' : '<button class="btn-ghost" data-action="shovel" data-i="' + i + '">🗑️ 铲除</button>') +
+        '<button class="btn-ghost" data-action="closemodal">关闭</button>' +
+      '</div>'
+    );
+  }
+
+  function harvestAll(){
+    let cnt = 0;
+    for (let i = 0; i < 16; i++) {
+      const p = state.plots[i];
+      if (!p.locked && p.crop && p.progress >= 1) {
+        if (harvestAt(i)) cnt++;
+      }
+    }
+    if (!cnt) { sfx('error'); toast('还没有成熟的作物哦'); return; }
+    toast('🧺 收获了 ' + cnt + ' 块地！');
+    renderCurrent(); save(); flushLevelUps();
+  }
+
+  /* ================= 商店 / 仓库 / 订单操作 ================= */
+  function buySeed(id, n){
+    const c = crop(id);
+    if (!c) return;
+    if (state.level < c.lvl) { sfx('error'); toast('Lv.' + c.lvl + ' 才能购买 ' + c.name + ' 种子'); return; }
+    const cost = c.buy * n;
+    if (state.coins < cost) { sfx('error'); toast('金币不足，还差 🪙' + fmt(cost - state.coins)); return; }
+    state.coins -= cost;
+    state.seeds[id] = (state.seeds[id] || 0) + n;
+    state.selectedSeed = id;
+    sfx('coin');
+    toast('🛒 买了 ' + c.name + '种子 ×' + n);
+    renderCurrent(); save();
+  }
+
+  function buyItem(id){
+    const it = ITEM_MAP[id];
+    if (!it) return;
+    if (state.coins < it.price) { sfx('error'); toast('金币不足，还差 🪙' + fmt(it.price - state.coins)); return; }
+    state.coins -= it.price;
+    state.items[id] = (state.items[id] || 0) + 1;
+    sfx('coin');
+    toast('🧪 购买 ' + it.name + ' ×1');
+    renderCurrent(); save();
+  }
+
+  function buyDecor(id){
+    const d = DECOR_MAP[id];
+    if (!d) return;
+    if (state.decor.includes(id)) return;
+    if (state.coins < d.price) { sfx('error'); toast('金币不足，还差 🪙' + fmt(d.price - state.coins)); return; }
+    state.coins -= d.price;
+    state.decor.push(id);
+    sfx('harvest');
+    toast('🌸 已装扮：' + d.name);
+    renderDecor(); renderCurrent(); save();
+  }
+
+  function sellProduct(id, n){
+    const have = state.products[id] || 0;
+    if (have <= 0) return;
+    const qty = (n === 'all') ? have : Math.min(have, Number(n) || 1);
+    const c = crop(id);
+    const unit = priceOf(id);
+    const total = unit * qty;
+    state.products[id] = have - qty;
+    if (state.products[id] <= 0) delete state.products[id];
+    state.coins += total;
+    state.stats.earned += total;
+    state.stats.sold = (state.stats.sold || 0) + qty;
+    sfx('coin');
+    toast('💰 卖出 ' + c.name + ' ×' + qty + '，获得 🪙' + fmt(total));
+    renderCurrent(); save();
+  }
+
+  function sellAll(){
+    let total = 0, kinds = 0;
+    CROPS.forEach(c => {
+      const n = state.products[c.id] || 0;
+      if (n > 0) {
+        total += priceOf(c.id) * n;
+        state.stats.sold = (state.stats.sold || 0) + n;
+        delete state.products[c.id];
+        kinds++;
+      }
+    });
+    if (!total) { sfx('error'); toast('仓库里没有可以卖的作物'); return; }
+    state.coins += total;
+    state.stats.earned += total;
+    sfx('coin');
+    toast('💰 全部卖出，获得 🪙' + fmt(total));
+    renderCurrent(); save();
+  }
+
+  function deliverOrder(id){
+    const idx = state.orders.findIndex(o => o.id === id);
+    if (idx < 0) return;
+    const o = state.orders[idx];
+    if (!canDeliver(o)) return;
+    o.req.forEach(r => {
+      state.products[r.crop] -= r.n;
+      if (state.products[r.crop] <= 0) delete state.products[r.crop];
+    });
+    state.coins += o.coins;
+    state.stats.earned += o.coins;
+    addXp(o.xp);
+    state.orders[idx] = newOrder();
+    sfx('coin');
+    toast('✅ 订单完成！+🪙' + fmt(o.coins) + ' · +⭐' + o.xp);
+    renderCurrent(); save(); flushLevelUps();
+  }
+
+  /* ================= 设置 ================= */
+  function toggleSound(fromSettings){
+    state.settings.sound = !state.settings.sound;
+    if (state.settings.sound) sfx('pop');
+    renderHUD();
+    if (fromSettings) openSettings();
+    save();
+  }
+
+  /* ================= 事件 ================= */
+  function pickSeed(id){
+    if ((state.seeds[id] || 0) <= 0) return;
+    state.selectedSeed = id;
+    sfx('pop');
+    renderDock();
+    renderAllPlots(Date.now());
+    save();
+  }
+
+  function onClick(e){
+    const el = e.target.closest('[data-action]');
+    if (!el || el.disabled) return;
+    const act = el.dataset.action;
+    switch (act) {
+      case 'tab': switchTab(el.dataset.tab); break;
+      case 'pickseed': pickSeed(el.dataset.id); break;
+      case 'plot': onPlot(+el.dataset.i); break;
+      case 'waterall': waterAll(); break;
+      case 'fertpanel': openFertSheet(); break;
+      case 'fertone': fertOne(+el.dataset.i, el.dataset.item); break;
+      case 'fertall': fertAll(); break;
+      case 'harvestall': harvestAll(); break;
+      case 'neighbor': openNeighbor(); break;
+      case 'sound': toggleSound(false); break;
+      case 'settings': openSettings(); break;
+      case 'closemodal': closeModal(); break;
+      case 'shopseg': shopSeg = el.dataset.seg; renderShop(); break;
+      case 'buyseed': buySeed(el.dataset.id, +el.dataset.n); break;
+      case 'buyitem': buyItem(el.dataset.id); break;
+      case 'buydecor': buyDecor(el.dataset.id); break;
+      case 'sell': sellProduct(el.dataset.id, el.dataset.n); break;
+      case 'sellall': sellAll(); break;
+      case 'deliver': deliverOrder(el.dataset.id); break;
+      case 'waterone': waterOne(+el.dataset.i); break;
+      case 'fert': useFert(+el.dataset.i, el.dataset.item); break;
+      case 'shovel': askShovel(+el.dataset.i); break;
+      case 'shoveldo': doShovel(+el.dataset.i); break;
+      case 'harvestone':
+        harvestAt(+el.dataset.i);
+        closeModal();
+        renderCurrent(); save(); flushLevelUps();
+        break;
+      case 'confirmunlock': confirmUnlock(+el.dataset.i); break;
+      case 'steal': stealFromNeighbor(+el.dataset.k); break;
+      case 'togglesound': toggleSound(!!document.getElementById('settingsSheet')); break;
+      case 'help': openHelp(); break;
+      case 'resetask': openResetAsk(); break;
+      case 'resetdo': doReset(); break;
+      case 'guideok':
+        state.guideSeen = true;
+        closeModal();
+        sfx('pop');
+        save();
+        break;
+    }
+  }
+
+  function bindEvents(){
+    document.addEventListener('click', onClick);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        if (state && !state.guideSeen) { state.guideSeen = true; save(); }
+        closeModal();
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) save();
+      else tick();
+    });
+    window.addEventListener('pagehide', () => save());
+  }
+
+  /* ================= 主循环 ================= */
+  function tick(){
+    if (!state) return;
+    const now = Date.now();
+    for (const p of state.plots) {
+      if (!p.locked && p.crop && p.progress < 1) advancePlot(p, now);
+    }
+    if (!state.weather || now >= state.weather.until) {
+      rollWeather(now);
+      renderSky(now);
+      if (state.weather.type === 'rain') rainWater();
+    }
+    if (now - (state.marketAt || 0) > 5 * 60 * 1000) {
+      rollMarket(now);
+      if (currentTab === 'warehouse') renderWarehouse();
+      else if (currentTab === 'shop') renderShop();
+    }
+    if (!state.neighbor || now >= state.neighbor.nextRefresh) {
+      const wasOpen = neighborOpen;
+      ensureNeighbor(now);
+      updateNeighborBadge();
+      if (wasOpen) refreshNeighborModal();
+    }
+    if (currentTab === 'farm') {
+      for (let i = 0; i < 16; i++) updatePlotCell(i, now);
+    }
+    renderSky(now);
+    const nbT = document.getElementById('nbTimer');
+    if (nbT && state.neighbor) nbT.textContent = fmtTime((state.neighbor.nextRefresh - now) / 1000);
+    if (now - lastSaveAt > 5000) save();
+  }
+
+  function rotateTip(){
+    tipIdx = (tipIdx + 1) % TIPS.length;
+    const el = document.getElementById('tipLine');
+    if (!el) return;
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.textContent = TIPS[tipIdx];
+      el.style.opacity = '1';
+    }, 200);
+  }
+
+  /* ================= 启动 ================= */
+  function boot(){
+    state = loadState();
+    const now = Date.now();
+    const away = now - (state.lastUpdate || now);
+
+    // 离线生长
+    let hadGrowing = false;
+    state.plots.forEach(p => {
+      if (!p.locked && p.crop && p.progress < 1) {
+        hadGrowing = true;
+        advancePlot(p, now);
+      }
+    });
+    ensureOrders();
+    if (!state.marketAt || now - state.marketAt > 5 * 60 * 1000) rollMarket(now);
+    ensureNeighbor(now);
+    if (!state.weather || now >= state.weather.until) rollWeather(now);
+
+    buildPlotGrid();
+    bindEvents();
+    switchTab('farm');
+    tick();
+    setInterval(tick, 250);
+    setInterval(rotateTip, 6500);
+    tipLine.textContent = TIPS[0];
+
+    if (!state.guideSeen) {
+      setTimeout(openWelcome, 350);
+    } else if (away > 120000 && hadGrowing) {
+      toast('🌾 欢迎回来！你不在的 ' + Math.round(away / 60000) + ' 分钟里，作物也在努力长大～');
+    }
+    save();
+  }
+
+  boot();
+
+  // 调试 / 自动化测试用只读钩子
+  window.__farm = {
+    getState: function(){ return state; },
+    renderCurrent: renderCurrent,
+    tick: tick
+  };
+})();
+</script>
+</body>
+</html>
