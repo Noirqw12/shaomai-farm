@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#7ec850">
-<title>烧麦农场 · 单机版</title>
+<title>烧麦农场 · 3D版</title>
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&display=swap">
 <style>
@@ -439,6 +439,44 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   .sky-chip{top:76px;}
 }
 
+
+/* ========== 3D 农场 ========== */
+.view-farm{background:#8ecf7a;}
+#farm3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0;cursor:grab;outline:none;}
+#farm3d:active{cursor:grabbing;}
+.farm-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 85% at 50% 42%,rgba(0,0,0,0) 56%,rgba(18,34,8,.30) 100%);}
+.plot-marks{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
+.pm{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform;}
+.pm-in{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer;white-space:nowrap;}
+.pm-plus{position:relative;display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:rgba(255,248,225,.86);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 2px 6px rgba(40,25,5,.38);font-size:14px;font-weight:900;color:#7a5a2a;animation:pmFloat 2.4s ease-in-out infinite;}
+.pm-plus .pm-ghost{width:19px;height:19px;display:flex;}
+.pm-plus .pm-ghost .cs{width:19px;height:19px;}
+.pm-plus .pm-plusic{position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;background:#5cb356;color:#fff;font-size:9px;line-height:14px;text-align:center;border:1.5px solid #fff;font-weight:900;}
+@keyframes pmFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+.pm-lock{display:flex;flex-direction:column;align-items:center;line-height:1.12;background:rgba(52,33,15,.66);border:1px solid rgba(255,229,180,.5);border-radius:8px;padding:1px 5px 2px;box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.pm-price{display:flex;align-items:center;gap:1px;font-size:8.5px;font-weight:900;color:#ffe3a0;letter-spacing:.1px;}
+.pm-price i{font-style:normal;font-size:8px;}
+.pm-lv{font-size:7px;font-weight:800;color:#e6d3b3;opacity:.92;}
+.pm-eta{background:rgba(48,30,10,.72);color:#fff8e6;font-size:9px;font-weight:800;padding:0 5px;border-radius:99px;border:1px solid rgba(255,240,200,.4);margin-bottom:1px;letter-spacing:.2px;}
+.pm-bar{width:38px;height:5px;background:rgba(40,24,8,.55);border-radius:99px;overflow:hidden;border:1px solid rgba(255,238,200,.5);}
+.pm-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c8ea6b,#65bf52);border-radius:99px;}
+.pm-haspest .pm-bar i{background:linear-gradient(90deg,#ffb48a,#ff7b54);}
+.pm-badge{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;box-shadow:0 1px 3px rgba(0,0,0,.4);margin-bottom:1px;}
+.pm-badge.pm-water{background:radial-gradient(circle at 35% 30%,#e8f6ff,#a9d8f5);border:1.5px solid #fff;}
+.pm-badge.pm-pest{background:radial-gradient(circle at 35% 30%,#ffe8dc,#ffb799);border:1.5px solid #fff;animation:pmWiggle .9s ease-in-out infinite;}
+@keyframes pmWiggle{0%,100%{transform:rotate(-10deg);}50%{transform:rotate(12deg) scale(1.12);}}
+.pm-ready-tag{background:linear-gradient(180deg,#fff9e3,#ffe6a0);border:1.5px solid #e9b94e;color:#8a5200;font-size:9.5px;font-weight:900;padding:0 6px;border-radius:99px;box-shadow:0 2px 0 rgba(120,70,10,.35),0 0 10px rgba(255,214,80,.55);animation:pmReady 1.5s ease-in-out infinite;}
+@keyframes pmReady{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-3px) scale(1.06);}}
+.view-farm > .field-sign{position:absolute;left:50%;top:114px;bottom:auto;transform:translateX(-50%);z-index:8;pointer-events:none;}
+.cam-hint{position:absolute;left:50%;bottom:206px;transform:translateX(-50%);z-index:7;background:rgba(40,28,10,.45);color:#fff6e0;font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;border:1px solid rgba(255,240,210,.3);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);white-space:nowrap;pointer-events:none;opacity:1;transition:opacity .7s;}
+.cam-hint.hide{opacity:0;}
+.farm3d-fail{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(180deg,#a8d68c,#6fa85d);color:#3c2e1d;font-weight:900;font-size:16px;text-align:center;padding:20px;}
+.farm3d-fail small{font-size:12px;font-weight:600;opacity:.8;}
+@media (max-height:720px){
+  .view-farm > .field-sign{top:102px;}
+  .cam-hint{bottom:190px;}
+}
+
 /* 标题字体 */
 .page-head h2,.m-title,.lu-title,.fs-title,.p-row b,.qbtn .q-tx{font-family:"ZCOOL KuaiLe",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;}
 </style>
@@ -465,47 +503,25 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   </header>
 
   <section class="view view-farm active" id="view-farm">
-    <div class="bg-layer"><img class="bg-img" alt="" draggable="false" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ft0MbygIXo4ZOxx7jHich4zGnCf"></div>
-    <div class="phase-tint"></div>
-    <div class="farm-stage">
-      <div class="scenery-fx" aria-hidden="true">
-        <div class="sky-bloom"></div>
-        <div class="sun-rays"></div>
-        <div class="cloud c1"></div>
-        <div class="cloud c2"></div>
-        <div class="twinkle" style="left:57%;top:44%;animation-delay:-.4s"></div>
-        <div class="twinkle" style="left:64%;top:47.5%;animation-delay:-1.6s"></div>
-        <div class="twinkle" style="left:72%;top:50.5%;animation-delay:-2.4s"></div>
-        <div class="twinkle" style="left:81%;top:53.5%;animation-delay:-1s"></div>
-        <div class="twinkle" style="left:60%;top:45.5%;animation-delay:-2.9s"></div>
-        <div class="butterfly b1"><i class="bw l"></i><i class="bw r"></i></div>
-        <div class="butterfly b2"><i class="bw l"></i><i class="bw r"></i></div>
-        <div class="fireflies"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="vignette"></div>
-        <div class="petal-layer" id="petalLayer"></div>
+    <canvas id="farm3d" aria-label="烧麦农场 3D 场景"></canvas>
+    <div class="farm-vignette" aria-hidden="true"></div>
+    <div class="plot-marks" id="plotMarks"></div>
+    <div class="sky-chip"><span id="skyInfo">☀️ 第1天 08:00</span></div>
+    <div class="field-sign"><span class="fs-title">🌾 我的小菜地</span><span class="fs-count" id="plotCount">4/16 块地</span></div>
+    <div class="side-fabs">
+      <button class="fab" data-action="settings" aria-label="设置"><span class="fab-ic">⚙️</span><span class="fab-tx">设置</span></button>
+      <button class="fab" id="btnSound" data-action="sound" aria-label="音效开关"><span class="fab-ic" id="soundIco">🔊</span><span class="fab-tx">音效</span></button>
+    </div>
+    <div class="cam-hint" id="camHint">🔄 拖动旋转农场 · 双指 / 滚轮缩放</div>
+    <div class="farm-bottom">
+      <div class="quickbar">
+        <button class="qbtn" data-action="waterall"><span class="q-ic">💧</span><span class="q-tx">一键浇水</span></button>
+        <button class="qbtn" data-action="fertpanel"><span class="q-ic">🌿</span><span class="qdot" id="fertDot">0</span><span class="q-tx">施肥</span></button>
+        <button class="qbtn" id="btnHarvestAll" data-action="harvestall"><span class="q-ic">🧺</span><span class="q-tx">一键收获</span></button>
+        <button class="qbtn" data-action="neighbor"><span class="q-ic">🏡</span><span class="qdot" id="neighborDot">3</span><span class="q-tx">邻居家</span></button>
       </div>
-      <div class="sky-chip"><span id="skyInfo">☀️ 第1天 08:00</span></div>
-      <div class="side-fabs">
-        <button class="fab" data-action="settings" aria-label="设置"><span class="fab-ic">⚙️</span><span class="fab-tx">设置</span></button>
-        <button class="fab" id="btnSound" data-action="sound" aria-label="音效开关"><span class="fab-ic" id="soundIco">🔊</span><span class="fab-tx">音效</span></button>
-      </div>
-      <div class="plot-zone">
-        <div class="plot-anchor">
-          <div class="field-sign"><span class="fs-title">🌾 我的小菜地</span><span class="fs-count" id="plotCount">4/16 块地</span></div>
-          <div class="plot-tilt" id="plotGrid"></div>
-          <div id="decorLayer"></div>
-        </div>
-      </div>
-      <div class="farm-bottom">
-        <div class="quickbar">
-          <button class="qbtn" data-action="waterall"><span class="q-ic">💧</span><span class="q-tx">一键浇水</span></button>
-          <button class="qbtn" data-action="fertpanel"><span class="q-ic">🌿</span><span class="qdot" id="fertDot">0</span><span class="q-tx">施肥</span></button>
-          <button class="qbtn" id="btnHarvestAll" data-action="harvestall"><span class="q-ic">🧺</span><span class="q-tx">一键收获</span></button>
-          <button class="qbtn" data-action="neighbor"><span class="q-ic">🏡</span><span class="qdot" id="neighborDot">3</span><span class="q-tx">邻居家</span></button>
-        </div>
-        <div class="seed-dock" id="seedDock"></div>
-        <div class="tip-line" id="tipLine">💡 点空地播种，成熟后点一下收获</div>
-      </div>
+      <div class="seed-dock" id="seedDock"></div>
+      <div class="tip-line" id="tipLine">💡 点空地播种，成熟后点一下收获</div>
     </div>
   </section>
 
@@ -527,7 +543,15 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 <div class="toast-wrap" id="toastWrap"></div>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 
-<script>
+<script type="module">
+/* Three.js 动态加载：主 CDN + 备用 CDN */
+let THREE = null;
+for (const u of [
+  'https://fastly.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.js'
+]) {
+  try { const m = await import(u); if (m && m.WebGLRenderer) { THREE = m; break; } } catch (e) {}
+}
 (function(){
   'use strict';
 
@@ -621,14 +645,11 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   const overlay = $('#overlay');
   const modal = $('#modal');
   const toastWrap = $('#toastWrap');
-  const plotGrid = $('#plotGrid');
   const seedDock = $('#seedDock');
   const skyInfo = $('#skyInfo');
   const tipLine = $('#tipLine');
   const plotCount = $('#plotCount');
   const neighborDot = $('#neighborDot');
-  const decorLayer = $('#decorLayer');
-  const petalLayer = $('#petalLayer');
 
   /* ================= 运行时变量 ================= */
   let state = null;
@@ -921,24 +942,21 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     return 3;
   }
 
-  /* ================= 农田渲染 ================= */
+/* ================= 农田渲染（DOM 浮标 + 3D 场景） ================= */
   function buildPlotGrid(){
-    plotGrid.innerHTML = '';
+    const wrap = document.getElementById('plotMarks');
+    if (!wrap) return;
+    wrap.innerHTML = '';
     plotEls = [];
-    // 按「离镜头从远到近」的顺序插入 DOM（r+c 越大越靠前），保证立牌/作物遮挡关系正确
-    const order = [];
-    for (let i = 0; i < 16; i++) order.push(i);
-    order.sort((a, b) => (((a % 4) + Math.floor(a / 4)) - ((b % 4) + Math.floor(b / 4))) || ((a % 4) - (b % 4)));
-    for (const i of order) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'plot';
-      b.dataset.action = 'plot';
-      b.dataset.i = i;
-      b.style.gridRow = String(Math.floor(i / 4) + 1);
-      b.style.gridColumn = String((i % 4) + 1);
-      plotGrid.appendChild(b);
-      plotEls[i] = b;
+    FARM.markers = [];
+    for (let i = 0; i < 16; i++) {
+      const m = document.createElement('div');
+      m.className = 'pm';
+      m.dataset.action = 'plot';
+      m.dataset.i = i;
+      wrap.appendChild(m);
+      plotEls[i] = m;
+      FARM.markers[i] = m;
     }
   }
 
@@ -954,56 +972,49 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 
   function applyPlotCell(i, p){
     const el = plotEls[i];
-    el.className = 'plot';
+    if (!el) return;
+    el.className = 'pm';
     if (p.locked) {
       const info = unlockInfo(i);
-      el.classList.add('locked');
-      el.innerHTML = '<div class="lockbox up"><div class="lockicon">🔒</div><div class="lockprice">🪙 ' + fmt(info.cost) + '</div><div class="locklv">Lv.' + info.lvl + ' 解锁</div></div>';
+      el.classList.add('pm-locked');
+      el.innerHTML = '<div class="pm-in"><div class="pm-lock"><span class="pm-price"><i>🔒</i>' + fmt(info.cost) + '</span><span class="pm-lv">Lv.' + info.lvl + '</span></div></div>';
       return;
     }
     if (!p.crop) {
-      el.classList.add('empty');
+      el.classList.add('pm-empty');
       const sid = state.selectedSeed;
       const hasSeed = sid && (state.seeds[sid] || 0) > 0;
-      const ghost = hasSeed ? csIcon(sid) : '<span class="gseed">🌱</span>';
-      el.innerHTML = '<div class="ghost up">' + ghost + '<span class="plus">＋</span></div>';
+      el.innerHTML = '<div class="pm-in"><div class="pm-plus">' + (hasSeed ? '<span class="pm-ghost">' + csIcon(sid) + '</span>' : '<span>🌱</span>') + '<span class="pm-plusic">＋</span></div></div>';
       return;
     }
-    const c = crop(p.crop);
     if (p.progress >= 1) {
-      el.classList.add('ready');
-      el.innerHTML = '<div class="ready-halo up"><i></i></div><div class="crop up mature">' + csIcon(c.id) + '</div><div class="ready-tag up">⭐ 可摘</div>';
+      el.classList.add('pm-ready');
+      el.innerHTML = '<div class="pm-in"><div class="pm-ready-tag">⭐ 可摘</div></div>';
       return;
     }
-    el.classList.add('growing');
-    if (p.watered) el.classList.add('watered');
-    if (p.pest) el.classList.add('has-pest');
-    const st = stageOf(p.progress);
-    let cropHTML;
-    if (st === 0) cropHTML = '<div class="crop up stage-0"><span class="sprout">🌱</span></div>';
-    else if (st === 1) cropHTML = '<div class="crop up stage-1"><span class="sprout">🌿</span></div>';
-    else cropHTML = '<div class="crop up stage-' + st + '">' + csIcon(c.id) + '</div>';
-    let html = '';
-    html += '<div class="eta up"></div>';
-    html += cropHTML;
-    if (p.watered) html += '<div class="badge water up">💧</div>';
-    if (p.pest) html += '<div class="badge pest up">🐛</div>';
-    html += '<div class="pbar"><i></i></div>';
-    el.innerHTML = html;
+    el.classList.add('pm-growing');
+    if (p.watered) el.classList.add('pm-watered');
+    if (p.pest) el.classList.add('pm-haspest');
+    el.innerHTML = '<div class="pm-in">' +
+      '<div class="pm-eta"></div>' +
+      (p.watered ? '<span class="pm-badge pm-water">💧</span>' : '') +
+      (p.pest ? '<span class="pm-badge pm-pest">🐛</span>' : '') +
+      '<div class="pm-bar"><i></i></div>' +
+    '</div>';
   }
 
   function updatePlotCell(i, now){
     const p = state.plots[i];
     const el = plotEls[i];
-    if (!el) return;
+    if (!el || !p) return;
     const sig = plotSig(p);
     if (el.dataset.sig !== sig) {
       el.dataset.sig = sig;
       applyPlotCell(i, p);
     }
     if (!p.locked && p.crop && p.progress < 1) {
-      const bar = el.querySelector('.pbar i');
-      const eta = el.querySelector('.eta');
+      const bar = el.querySelector('.pm-bar i');
+      const eta = el.querySelector('.pm-eta');
       if (bar) bar.style.width = Math.min(100, p.progress * 100) + '%';
       if (eta) {
         if (p.pest) {
@@ -1020,6 +1031,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     for (let i = 0; i < 16; i++) updatePlotCell(i, now);
     const unlocked = state.plots.filter(p => !p.locked).length;
     plotCount.textContent = unlocked + '/16 块地';
+    if (FARM.ready) syncPlotVisuals();
   }
 
   function renderDock(){
@@ -1046,9 +1058,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     seedDock.scrollLeft = sl;
   }
 
-  function renderDecor(){
-    decorLayer.innerHTML = state.decor.map(id => '<span class="decor" data-id="' + id + '">' + DECOR_MAP[id].emoji + '</span>').join('');
-  }
 
   function renderHUD(){
     $('#coinText').textContent = fmt(state.coins);
@@ -1089,6 +1098,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     const view = document.getElementById('view-' + tab);
     if (view) view.scrollTop = 0;
     renderCurrent();
+    if (tab === 'farm') onFarmShown();
   }
 
   function renderCurrent(){
@@ -2096,27 +2106,6 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     if (now - lastSaveAt > 5000) save();
   }
 
-  function spawnPetal(){
-    if (document.hidden || currentTab !== 'farm' || !petalLayer) return;
-    if (petalLayer.childElementCount > 14) return;
-    const p = document.createElement('i');
-    p.className = 'petal';
-    const fromRight = Math.random() < 0.62;
-    const x = fromRight ? (64 + Math.random() * 34) : (Math.random() * 22);
-    const y = fromRight ? (19 + Math.random() * 16) : (58 + Math.random() * 14);
-    p.style.left = x.toFixed(1) + '%';
-    p.style.top = y.toFixed(1) + '%';
-    const dur = 5.5 + Math.random() * 4;
-    const sc = 0.65 + Math.random() * 0.75;
-    p.style.width = p.style.height = (9 * sc).toFixed(1) + 'px';
-    p.style.setProperty('--dur', dur.toFixed(1) + 's');
-    p.style.setProperty('--dx', (-(60 + Math.random() * 170)).toFixed(0) + 'px');
-    p.style.setProperty('--dy', (190 + Math.random() * 320).toFixed(0) + 'px');
-    p.style.setProperty('--rot', Math.round(360 + Math.random() * 540) + 'deg');
-    petalLayer.appendChild(p);
-    setTimeout(() => p.remove(), dur * 1000 + 400);
-  }
-
   function rotateTip(){
     tipIdx = (tipIdx + 1) % TIPS.length;
     const el = document.getElementById('tipLine');
@@ -2127,6 +2116,1544 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
       el.style.opacity = '1';
     }, 200);
   }
+
+  /* ================= 3D 农场（Three.js） ================= */
+  const FARM = {
+    ready: false, failed: false,
+    canvas: null, renderer: null, scene: null, camera: null, barn: null,
+    W: 0, H: 0, animT: 0, lastFrame: 0, shown: false,
+    target: null, geo: null, colliders: [], markers: [],
+    plotGroups: [], plotSlots: [], plotBases: [], plotWorld: [], plotHalos: [], plotSigs: [],
+    matCache: {}, modelCache: {}, haloGeo: null, haloMat: null, sparkGeo: null, sparkMat: null,
+    slabGeo: null, goldSoilMat: null, darkSoilMat: null, furrowMat: null,
+    cam: { theta: -0.34, phi: 0.93, zoom: 1, tTheta: -0.34, tPhi: 0.93, tZoom: 1, baseR: 28 },
+    skyMat: null, skyKeys: [], sun: null, moon: null, hemi: null, ambient: null,
+    sunDisc: null, moonDisc: null, stars: null, waterMat: null, pondMat: null,
+    windowMats: [], lampMats: [], lampLights: [],
+    fireflies: null, fireflyGeo: null, fireflyData: [],
+    petals: null, petalData: [], dummy: null,
+    butterflies: [], ducks: [], clouds: [], smoke: [], smokeBase: null,
+    windmillBlades: null, dogTail: null, decorRoot: null, decorKey: '',
+    skyOut: null, tmpV: null, tmpC1: null, tmpC2: null, tmpC3: null,
+    raycaster: null, pointer: null, hintTo: 0
+  };
+
+  const SKY_KEYS = [
+    [0.0,  '#0a1738', '#223768', '#9fb8ff'],
+    [4.6,  '#12204a', '#3b3f72', '#a9b6ff'],
+    [5.8,  '#4a6db5', '#ffb27a', '#ffd2a0'],
+    [7.2,  '#4a9ceb', '#c8ecff', '#fff2d4'],
+    [12.0, '#3a90e8', '#b5e2ff', '#fff8e2'],
+    [16.5, '#4a95e2', '#d5ebff', '#ffeac6'],
+    [18.3, '#5a5fa8', '#ff9a68', '#ffb680'],
+    [19.8, '#1a2457', '#4a4075', '#9aa8e8'],
+    [21.5, '#0a1738', '#223768', '#9fb8ff'],
+    [24.0, '#0a1738', '#223768', '#9fb8ff']
+  ];
+
+  let _fseed = 20261229;
+  function srand(){ _fseed = (_fseed * 16807) % 2147483647; return (_fseed - 1) / 2147483646; }
+  function sr(a, b){ return a + srand() * (b - a); }
+  function fwClamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function smooth01(x){ x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+  function initFarm3D(){
+    const canvas = document.getElementById('farm3d');
+    if (!canvas) return;
+    FARM.canvas = canvas;
+    if (!THREE) { farm3dFail('3D 引擎加载失败，请检查网络后刷新'); return; }
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (e) { farm3dFail('当前浏览器不支持 WebGL'); return; }
+    FARM.renderer = renderer;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    FARM.scene = new THREE.Scene();
+    FARM.scene.fog = new THREE.Fog(0xcfe9ff, 46, 150);
+    FARM.camera = new THREE.PerspectiveCamera(36, 0.6, 0.5, 420);
+    FARM.target = new THREE.Vector3(0, 0.9, 0.2);
+    FARM.tmpV = new THREE.Vector3();
+    FARM.skyOut = { top: new THREE.Color(), bot: new THREE.Color(), light: new THREE.Color(), sunDir: new THREE.Vector3(), moonDir: new THREE.Vector3(), dayF: 1, nightF: 0 };
+    FARM.raycaster = new THREE.Raycaster();
+    FARM.pointer = new THREE.Vector2();
+    FARM.tmpC1 = new THREE.Color('#ffffff');
+    FARM.tmpC2 = new THREE.Color('#17527c');
+    FARM.tmpC3 = new THREE.Color('#57b6d8');
+
+    buildSky3D();
+    buildLights3D();
+    buildTerrain3D();
+    buildField3D();
+    buildScenery3D();
+    buildAtmosphere3D();
+    FARM.decorRoot = new THREE.Group();
+    FARM.scene.add(FARM.decorRoot);
+
+    bindFarm3DInput();
+    window.addEventListener('resize', function(){ if (currentTab === 'farm') resizeFarm3D(); });
+    window.addEventListener('orientationchange', function(){ setTimeout(function(){ if (currentTab === 'farm') resizeFarm3D(); }, 260); });
+
+    FARM.ready = true;
+    resizeFarm3D();
+    renderDecor();
+    syncPlotVisuals();
+    FARM.lastFrame = performance.now();
+    requestAnimationFrame(farm3dFrame);
+  }
+
+  function farm3dFail(msg){
+    FARM.failed = true;
+    const marks = document.getElementById('plotMarks');
+    if (marks) marks.style.display = 'none';
+    const box = document.querySelector('.view-farm');
+    if (!box) return;
+    const tip = document.createElement('div');
+    tip.className = 'farm3d-fail';
+    tip.innerHTML = '<div>🧊 3D 场景没有加载出来</div><small>' + (msg || '请刷新页面重试') + '</small>';
+    box.appendChild(tip);
+  }
+
+  function resizeFarm3D(){
+    if (!FARM.ready) return;
+    const rect = FARM.canvas.parentElement.getBoundingClientRect();
+    const W = Math.max(1, Math.round(rect.width)), H = Math.max(1, Math.round(rect.height));
+    if (W === FARM.W && H === FARM.H) return;
+    FARM.W = W; FARM.H = H;
+    FARM.renderer.setSize(W, H, false);
+    FARM.camera.aspect = W / H;
+    const vfov = FARM.camera.fov * Math.PI / 180;
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * (W / H));
+    const half = Math.min(vfov, hfov) / 2;
+    FARM.cam.baseR = 6.45 / Math.sin(half) * 0.975;
+    FARM.camera.setViewOffset(W, H, 0, Math.round(H * 0.052), W, H);
+    FARM.camera.updateProjectionMatrix();
+  }
+
+  function onFarmShown(){
+    if (!FARM.ready) return;
+    resizeFarm3D();
+    const c = FARM.cam;
+    if (!FARM.shown) {
+      FARM.shown = true;
+      c.theta = -0.95; c.phi = 1.1; c.zoom = 1.32;
+      c.tTheta = -0.34; c.tPhi = 0.93; c.tZoom = 1;
+    }
+    const hint = document.getElementById('camHint');
+    if (hint) {
+      hint.classList.remove('hide');
+      clearTimeout(FARM.hintTo);
+      FARM.hintTo = setTimeout(function(){ hint.classList.add('hide'); }, 5600);
+    }
+  }
+
+  function hideCamHint(){
+    const h = document.getElementById('camHint');
+    if (h) h.classList.add('hide');
+  }
+
+  function updateCamera3D(dt){
+    const c = FARM.cam;
+    const k1 = 1 - Math.exp(-dt * 6.2), k2 = 1 - Math.exp(-dt * 5.0);
+    c.theta += (c.tTheta - c.theta) * k1;
+    c.phi += (c.tPhi - c.phi) * k1;
+    c.zoom += (c.tZoom - c.zoom) * k2;
+    const r = c.baseR * c.zoom;
+    const sp = Math.sin(c.phi), cp = Math.cos(c.phi);
+    const T = FARM.target;
+    FARM.camera.position.set(T.x + r * sp * Math.sin(c.theta), T.y + r * cp, T.z + r * sp * Math.cos(c.theta));
+    FARM.camera.lookAt(T);
+  }
+
+  function farm3dFrame(now){
+    requestAnimationFrame(farm3dFrame);
+    if (!FARM.ready) return;
+    const dtRaw = (now - FARM.lastFrame) / 1000;
+    FARM.lastFrame = now;
+    if (currentTab !== 'farm' || document.hidden) return;
+    const dt = Math.min(0.05, Math.max(0.001, dtRaw || 0.016));
+    FARM.animT += dt;
+    updateCamera3D(dt);
+    updateWorld3D(dt);
+    syncPlotVisuals();
+    updateMarkers3D();
+    FARM.renderer.render(FARM.scene, FARM.camera);
+  }
+
+  function makeCanvasTex(w, h, draw){
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    return t;
+  }
+  function glowTexture(){
+    return makeCanvasTex(64, 64, function(x){
+      const gr = x.createRadialGradient(32, 32, 2, 32, 32, 30);
+      gr.addColorStop(0, 'rgba(255,255,255,1)');
+      gr.addColorStop(0.35, 'rgba(255,255,255,.55)');
+      gr.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    });
+  }
+
+  /* ---------- 天空 / 光照 ---------- */
+  function buildSky3D(){
+    FARM.skyKeys = SKY_KEYS.map(function(k){ return { h: k[0], top: new THREE.Color(k[1]), bot: new THREE.Color(k[2]), light: new THREE.Color(k[3]) }; });
+    const mat = new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false,
+      uniforms: { cTop: { value: new THREE.Color('#4a9ceb') }, cBot: { value: new THREE.Color('#c8ecff') } },
+      vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: [
+        'uniform vec3 cTop; uniform vec3 cBot; varying vec3 vDir;',
+        'void main(){',
+        '  vec3 d = normalize(vDir);',
+        '  float h = clamp(d.y, -1.0, 1.0);',
+        '  float t = pow(clamp(h, 0.0, 1.0), 0.52);',
+        '  vec3 col = mix(cBot, cTop, t);',
+        '  if (h < 0.0) col = mix(cBot, cBot * 0.62, clamp(-h * 2.6, 0.0, 1.0));',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+    FARM.skyMat = mat;
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(230, 24, 16), mat);
+    sky.frustumCulled = false;
+    FARM.scene.add(sky);
+
+    FARM.sunDisc = new THREE.Mesh(new THREE.CircleGeometry(8.5, 36), new THREE.MeshBasicMaterial({ color: '#fff3c4', transparent: true, opacity: 0.95, fog: false, depthWrite: false }));
+    FARM.scene.add(FARM.sunDisc);
+    FARM.moonDisc = new THREE.Mesh(new THREE.CircleGeometry(6.2, 32), new THREE.MeshBasicMaterial({ color: '#eef3ff', transparent: true, opacity: 0, fog: false, depthWrite: false }));
+    FARM.scene.add(FARM.moonDisc);
+
+    const N = 320, pos = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const a = srand() * Math.PI * 2, y = 0.08 + srand() * 0.88, rr = Math.sqrt(Math.max(0, 1 - y * y));
+      pos[i * 3] = Math.cos(a) * rr * 212;
+      pos[i * 3 + 1] = y * 212;
+      pos[i * 3 + 2] = Math.sin(a) * rr * 212;
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const sm = new THREE.PointsMaterial({ color: '#ffffff', size: 2.1, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false, fog: false });
+    FARM.stars = new THREE.Points(sg, sm);
+    FARM.stars.visible = false;
+    FARM.stars.frustumCulled = false;
+    FARM.scene.add(FARM.stars);
+  }
+
+  function buildLights3D(){
+    FARM.hemi = new THREE.HemisphereLight('#cfe8ff', '#7c9a5b', 1.0);
+    FARM.scene.add(FARM.hemi);
+    FARM.ambient = new THREE.AmbientLight('#ffffff', 0.16);
+    FARM.scene.add(FARM.ambient);
+
+    const sun = new THREE.DirectionalLight('#fff2d0', 2.1);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = -13; sun.shadow.camera.right = 13;
+    sun.shadow.camera.top = 13; sun.shadow.camera.bottom = -13;
+    sun.shadow.camera.near = 2; sun.shadow.camera.far = 72;
+    sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.035;
+    FARM.scene.add(sun);
+    FARM.scene.add(sun.target);
+    FARM.sun = sun;
+
+    const moon = new THREE.DirectionalLight('#9fb7ff', 0);
+    FARM.scene.add(moon);
+    FARM.moon = moon;
+  }
+
+  function skyAt3D(h, out){
+    const K = FARM.skyKeys;
+    let i = 0;
+    while (i < K.length - 2 && h >= K[i + 1].h) i++;
+    const a = K[i], b = K[i + 1];
+    const t = Math.max(0, Math.min(1, (h - a.h) / Math.max(0.0001, b.h - a.h)));
+    out.top.copy(a.top).lerp(b.top, t);
+    out.bot.copy(a.bot).lerp(b.bot, t);
+    out.light.copy(a.light).lerp(b.light, t);
+
+    const ang = (h - 6) / 12 * Math.PI;
+    const se = Math.sin(ang);
+    out.sunDir.set(Math.cos(ang) * 0.72, Math.max(0.08, se), 0.66).normalize();
+    out.dayF = smooth01((se + 0.20) / 0.52);
+    const an = ((((h - 18) % 24) + 24) % 24) / 12 * Math.PI;
+    out.moonDir.set(Math.cos(an) * 0.55, Math.max(0.22, Math.sin(an)), 0.62).normalize();
+    out.nightF = 1 - out.dayF;
+    return out;
+  }
+
+  /* ---------- 地形 / 水面 ---------- */
+  function grassTexture(){
+    return makeCanvasTex(256, 256, function(x){
+      x.fillStyle = '#7cbb5b'; x.fillRect(0, 0, 256, 256);
+      const cols = ['#6ea94f', '#8cc966', '#75b356', '#93d06f', '#68a44c', '#86c25f'];
+      for (let i = 0; i < 240; i++) {
+        x.fillStyle = cols[i % cols.length]; x.globalAlpha = 0.32 + srand() * 0.3;
+        const px = srand() * 256, py = srand() * 256, r = 6 + srand() * 26;
+        x.beginPath(); x.ellipse(px, py, r, r * 0.55, srand() * 3.14, 0, 6.3); x.fill();
+      }
+      x.globalAlpha = 1;
+      for (let i = 0; i < 1500; i++) {
+        x.fillStyle = srand() < 0.5 ? 'rgba(60,110,45,.42)' : 'rgba(170,225,130,.48)';
+        x.fillRect(srand() * 256, srand() * 256, 1.5, 3 + srand() * 3);
+      }
+    });
+  }
+  function soilTexture(kind){
+    return makeCanvasTex(256, 256, function(x){
+      if (kind === 'gold') {
+        x.fillStyle = '#d99c55'; x.fillRect(0, 0, 256, 256);
+        const cs = ['rgba(244,186,108,.35)', 'rgba(188,120,58,.3)', 'rgba(255,208,138,.28)', 'rgba(160,96,42,.22)'];
+        for (let i = 0; i < 220; i++) { x.fillStyle = cs[i % 4]; const r = 5 + srand() * 20; x.beginPath(); x.ellipse(srand() * 256, srand() * 256, r, r * 0.55, srand() * 3, 0, 6.3); x.fill(); }
+        for (let i = 0; i < 800; i++) { x.fillStyle = srand() < 0.55 ? 'rgba(122,72,30,.4)' : 'rgba(255,224,168,.45)'; const s = 1 + srand() * 2.4; x.fillRect(srand() * 256, srand() * 256, s, s); }
+      } else {
+        x.fillStyle = '#5e4a37'; x.fillRect(0, 0, 256, 256);
+        const cs = ['rgba(78,60,42,.5)', 'rgba(108,86,62,.4)', 'rgba(46,34,22,.45)', 'rgba(126,104,78,.3)'];
+        for (let i = 0; i < 200; i++) { x.fillStyle = cs[i % 4]; const r = 6 + srand() * 18; x.beginPath(); x.ellipse(srand() * 256, srand() * 256, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
+        for (let i = 0; i < 400; i++) { x.fillStyle = srand() < 0.5 ? 'rgba(30,22,14,.5)' : 'rgba(150,128,100,.35)'; const s = 1 + srand() * 2; x.fillRect(srand() * 256, srand() * 256, s, s); }
+      }
+    });
+  }
+  function dirtTexture(){
+    return makeCanvasTex(256, 128, function(x){
+      x.fillStyle = '#8a5f3d'; x.fillRect(0, 0, 256, 128);
+      const cs = ['#7a5234', '#9a6c48', '#6d472c', '#946a45'];
+      for (let i = 0; i < 160; i++) { x.fillStyle = cs[i % 4]; const px = srand() * 256, py = srand() * 128, r = 8 + srand() * 22; x.beginPath(); x.ellipse(px, py, r, r * 0.5, 0, 0, 6.3); x.fill(); }
+    });
+  }
+
+  function buildTerrain3D(){
+    const scene = FARM.scene;
+    const gtex = grassTexture(); gtex.repeat.set(6, 6);
+    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, roughness: 0.96, metalness: 0 });
+    const grass = new THREE.Mesh(new THREE.CircleGeometry(12.4, 64), grassMat);
+    grass.rotation.x = -Math.PI / 2; grass.position.y = 0; grass.receiveShadow = true;
+    scene.add(grass);
+
+    const sand = new THREE.Mesh(new THREE.CircleGeometry(13.15, 64), new THREE.MeshStandardMaterial({ color: '#e8d29c', roughness: 1 }));
+    sand.rotation.x = -Math.PI / 2; sand.position.y = -0.12; sand.receiveShadow = true;
+    scene.add(sand);
+
+    const dtex = dirtTexture(); dtex.repeat.set(6, 1);
+    const side = new THREE.Mesh(new THREE.CylinderGeometry(12.4, 10.9, 1.5, 64, 1, true), new THREE.MeshStandardMaterial({ color: '#ffffff', map: dtex, roughness: 1 }));
+    side.position.y = -0.86; scene.add(side);
+
+    const waterMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uT: { value: 0 },
+        uDeep: { value: new THREE.Color('#1c5a86') },
+        uShallow: { value: new THREE.Color('#57b6d8') },
+        uSky: { value: new THREE.Color('#bfe6ff') },
+        uSunDir: { value: new THREE.Vector3(0.3, 0.8, 0.5) },
+        uSunCol: { value: new THREE.Color('#fff2d0') }
+      },
+      vertexShader: 'varying vec3 vW; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+      fragmentShader: [
+        'uniform float uT; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uSky; uniform vec3 uSunDir; uniform vec3 uSunCol;',
+        'varying vec3 vW;',
+        'void main(){',
+        '  vec3 d = normalize(vW - cameraPosition);',
+        '  float w1 = sin(vW.x * 0.32 + uT * 0.85) * 0.5 + 0.5;',
+        '  float w2 = sin(vW.z * 0.46 - uT * 1.05 + w1 * 2.2) * 0.5 + 0.5;',
+        '  float w3 = sin((vW.x + vW.z) * 0.18 + uT * 0.5) * 0.5 + 0.5;',
+        '  vec3 col = mix(uDeep, uShallow, clamp(0.25 + w1 * 0.3 + w2 * 0.3 + w3 * 0.15, 0.0, 1.0));',
+        '  col = mix(col, uSky, 0.22);',
+        '  float band = smoothstep(0.70, 0.96, w2 * 0.6 + w1 * 0.4);',
+        '  col += uSunCol * band * 0.16;',
+        '  vec3 rf = reflect(d, vec3(0.0, 1.0, 0.0));',
+        '  float glint = pow(max(dot(rf, normalize(uSunDir)), 0.0), 36.0);',
+        '  col += uSunCol * glint * 0.85;',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '  #include <tonemapping_fragment>',
+        '  #include <colorspace_fragment>',
+        '}'
+      ].join('\n')
+    });
+    FARM.waterMat = waterMat;
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(320, 320), waterMat);
+    water.rotation.x = -Math.PI / 2; water.position.y = -1.08;
+    scene.add(water);
+
+    const hillMats = [
+      new THREE.MeshStandardMaterial({ color: '#9ccf9f', roughness: 1, flatShading: true, fog: false }),
+      new THREE.MeshStandardMaterial({ color: '#8bc394', roughness: 1, flatShading: true, fog: false }),
+      new THREE.MeshStandardMaterial({ color: '#a9d8a8', roughness: 1, flatShading: true, fog: false })
+    ];
+    const hills = [[-46, -50, 14, 8], [-22, -58, 17, 12], [2, -64, 19, 14], [26, -56, 15, 11], [48, -50, 13, 8], [-60, -28, 12, 7], [60, -28, 12, 8], [-10, -76, 22, 16]];
+    hills.forEach(function(hh, k){
+      const m = new THREE.Mesh(new THREE.ConeGeometry(hh[2], hh[3], 6, 1), hillMats[k % 3]);
+      m.position.set(hh[0], hh[3] / 2 - 1.3, hh[1]);
+      m.rotation.y = sr(0, 3);
+      scene.add(m);
+    });
+  }
+
+
+  /* ---------- 农田地块 ---------- */
+  function makeSlabGeo(w, d, r, h, bevel){
+    const sh = new THREE.Shape();
+    const x0 = -w / 2, y0 = -d / 2;
+    sh.moveTo(x0 + r, y0);
+    sh.lineTo(x0 + w - r, y0); sh.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+    sh.lineTo(x0 + w, y0 + d - r); sh.quadraticCurveTo(x0 + w, y0 + d, x0 + w - r, y0 + d);
+    sh.lineTo(x0 + r, y0 + d); sh.quadraticCurveTo(x0, y0 + d, x0, y0 + d - r);
+    sh.lineTo(x0, y0 + r); sh.quadraticCurveTo(x0, y0, x0 + r, y0);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 5 });
+    g.rotateX(-Math.PI / 2);
+    g.translate(0, bevel, 0);
+    return g;
+  }
+
+  function fwMat(color, opt){
+    const key = color + (opt ? JSON.stringify(opt) : '');
+    let m = FARM.matCache[key];
+    if (!m) {
+      m = new THREE.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.78, metalness: 0 }, opt || {}));
+      FARM.matCache[key] = m;
+    }
+    return m;
+  }
+  function fwMesh(geoKey, mat, x, y, z, sx, sy, sz, rx, ry, rz, cast){
+    const m = new THREE.Mesh(FARM.geo[geoKey], mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.scale.set(sx == null ? 1 : sx, sy == null ? 1 : sy, sz == null ? 1 : sz);
+    m.rotation.set(rx || 0, ry || 0, rz || 0);
+    m.castShadow = cast !== false;
+    return m;
+  }
+
+  function buildField3D(){
+    const scene = FARM.scene;
+    FARM.geo = {
+      sph: new THREE.SphereGeometry(1, 14, 11),
+      sphLo: new THREE.SphereGeometry(1, 9, 7),
+      cone: new THREE.ConeGeometry(1, 1, 10),
+      cone4: new THREE.ConeGeometry(1, 1, 4),
+      cyl: new THREE.CylinderGeometry(1, 1, 1, 10),
+      box: new THREE.BoxGeometry(1, 1, 1),
+      caps: new THREE.CapsuleGeometry(1, 1, 4, 10),
+      circ: new THREE.CircleGeometry(1, 20),
+      plane: new THREE.PlaneGeometry(1, 1),
+      torus: new THREE.TorusGeometry(1, 0.12, 6, 20)
+    };
+
+    const goldTex = soilTexture('gold');
+    const darkTex = soilTexture('dark');
+    FARM.goldSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: goldTex, roughness: 0.94 });
+    FARM.darkSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: darkTex, roughness: 0.98 });
+    FARM.furrowMat = new THREE.MeshStandardMaterial({ color: '#e6ab60', roughness: 0.95 });
+
+    const slabGeo = makeSlabGeo(1.72, 1.72, 0.24, 0.25, 0.075);
+    FARM.slabGeo = slabGeo;
+    const furrowGeo = new THREE.CapsuleGeometry(0.085, 1.28, 3, 8);
+    furrowGeo.rotateZ(Math.PI / 2);
+
+    for (let i = 0; i < 16; i++) {
+      const r = Math.floor(i / 4), c = i % 4;
+      const px = (c - 1.5) * 1.92, pz = (r - 1.5) * 1.92;
+      FARM.plotWorld[i] = { x: px, z: pz };
+      const g = new THREE.Group(); g.position.set(px, 0, pz);
+
+      const gold = new THREE.Group();
+      const slab = new THREE.Mesh(slabGeo, FARM.goldSoilMat);
+      slab.castShadow = true; slab.receiveShadow = true; gold.add(slab);
+      [-0.44, 0, 0.44].forEach(function(fz){
+        const f = new THREE.Mesh(furrowGeo, FARM.furrowMat);
+        f.position.set(0, 0.40, fz); f.receiveShadow = true; gold.add(f);
+      });
+
+      const dark = new THREE.Group();
+      const dslab = new THREE.Mesh(slabGeo, FARM.darkSoilMat);
+      dslab.castShadow = true; dslab.receiveShadow = true; dark.add(dslab);
+      for (let k = 0; k < 3; k++) {
+        const rock = new THREE.Mesh(FARM.geo.sphLo, fwMat('#9b9484', { roughness: 0.95, flatShading: true }));
+        rock.position.set(sr(-0.45, 0.45), 0.46, sr(-0.45, 0.45));
+        rock.scale.set(sr(0.1, 0.17), sr(0.08, 0.13), sr(0.1, 0.16));
+        rock.castShadow = true; dark.add(rock);
+      }
+      for (let k = 0; k < 3; k++) {
+        const weed = new THREE.Mesh(FARM.geo.cone, fwMat('#4d7a3a'));
+        weed.position.set(sr(-0.5, 0.5), 0.54, sr(-0.5, 0.5));
+        weed.scale.set(0.09, 0.24, 0.09); weed.rotation.z = sr(-0.3, 0.3);
+        dark.add(weed);
+      }
+
+      const slot = new THREE.Group(); slot.position.y = 0.40;
+      const haloHolder = new THREE.Group();
+      g.add(gold); g.add(dark); g.add(slot); g.add(haloHolder);
+
+      const col = new THREE.Mesh(FARM.geo.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
+      col.scale.set(1.85, 1.6, 1.85); col.position.y = 0.85; col.userData.pi = i;
+      g.add(col); FARM.colliders.push(col);
+
+      scene.add(g);
+      FARM.plotGroups[i] = g; FARM.plotSlots[i] = slot;
+      FARM.plotBases[i] = { gold: gold, dark: dark };
+      FARM.plotHalos[i] = haloHolder; FARM.plotSigs[i] = '';
+    }
+
+    buildFence3D();
+
+    FARM.haloGeo = new THREE.RingGeometry(0.68, 0.82, 36);
+    FARM.haloMat = new THREE.MeshBasicMaterial({ color: '#ffe27a', transparent: true, opacity: 0.8, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
+    FARM.sparkGeo = new THREE.OctahedronGeometry(0.085, 0);
+    FARM.sparkMat = new THREE.MeshBasicMaterial({ color: '#fff3ae', transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+  }
+
+  function buildFence3D(){
+    const scene = FARM.scene;
+    const wood = fwMat('#b98a56', { roughness: 0.88 });
+    const woodD = fwMat('#9a6d3f', { roughness: 0.9 });
+    const grp = new THREE.Group();
+    const half = 5.05, H = 0.62;
+    const postGeo = new THREE.BoxGeometry(0.14, H, 0.14);
+    const railGeoX = new THREE.BoxGeometry(1.0, 0.085, 0.06);
+    const railGeoZ = new THREE.BoxGeometry(0.06, 0.085, 1.0);
+    const edges = [
+      { a: [-half, -half], b: [half, -half], gap: false },
+      { a: [-half, -half], b: [-half, half], gap: false },
+      { a: [half, -half], b: [half, half], gap: false },
+      { a: [-half, half], b: [half, half], gap: true }
+    ];
+    edges.forEach(function(e){
+      const dx = e.b[0] - e.a[0], dz = e.b[1] - e.a[1], len = Math.hypot(dx, dz);
+      const n = 10;
+      for (let k = 0; k <= n; k++) {
+        const t = k / n, x = e.a[0] + dx * t, z = e.a[1] + dz * t;
+        if (e.gap && Math.abs(x) < 0.92) continue;
+        const post = new THREE.Mesh(postGeo, k % 2 ? wood : woodD);
+        post.position.set(x, H / 2, z); post.castShadow = true; post.receiveShadow = true; grp.add(post);
+        const cap = new THREE.Mesh(FARM.geo.sphLo, woodD);
+        cap.position.set(x, H + 0.03, z); cap.scale.set(0.095, 0.065, 0.095); grp.add(cap);
+      }
+      for (let k = 0; k < n; k++) {
+        const t0 = k / n, t1 = (k + 1) / n;
+        const mx = e.a[0] + dx * (t0 + t1) / 2, mz = e.a[1] + dz * (t0 + t1) / 2;
+        if (e.gap && Math.abs(mx) < 0.98) continue;
+        const segLen = len / n + 0.06;
+        [0.24, 0.44].forEach(function(ry){
+          const rail = new THREE.Mesh(dx !== 0 ? railGeoX : railGeoZ, wood);
+          rail.position.set(mx, ry, mz);
+          rail.scale.set(dx !== 0 ? segLen : 1, 1, dx !== 0 ? 1 : segLen);
+          rail.receiveShadow = true;
+          grp.add(rail);
+        });
+      }
+    });
+    [-1.12, 1.12].forEach(function(gx){
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.25, 0.22), woodD);
+      p.position.set(gx, 1.12, half); p.castShadow = true; grp.add(p);
+      const s = new THREE.Mesh(FARM.geo.sphLo, wood);
+      s.position.set(gx, 2.3, half); s.scale.set(0.16, 0.12, 0.16); grp.add(s);
+    });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.2, 0.18), wood);
+    beam.position.set(0, 2.12, half); beam.castShadow = true; grp.add(beam);
+    const board = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.46, 0.1), fwMat('#7d5731', { roughness: 0.85 }));
+    board.position.set(0, 1.72, half + 0.02); board.castShadow = true; grp.add(board);
+    [-0.55, 0, 0.55].forEach(function(bx){
+      const knob = new THREE.Mesh(FARM.geo.sph, fwMat('#ffd76a', { roughness: 0.45, metalness: 0.25 }));
+      knob.position.set(bx, 1.72, half + 0.09); knob.scale.set(0.085, 0.085, 0.04); grp.add(knob);
+    });
+    scene.add(grp);
+  }
+
+  /* ---------- 16 种 3D 作物 ---------- */
+  const CROP_BUILDERS = {
+    carrot: function(g){
+      const orange = fwMat('#f08a24'), orange2 = fwMat('#ffa53d'), leaf = fwMat('#4fa64a'), leaf2 = fwMat('#6fc45f');
+      [[-0.26, 0.06, 0.95, 0], [0.24, -0.06, 0.88, 1], [0.0, 0.28, 0.78, 0]].forEach(function(p, k){
+        const s = p[2];
+        g.add(fwMesh('cone', p[3] ? orange2 : orange, p[0], 0.19 * s, p[1], 0.17 * s, 0.56 * s, 0.17 * s, Math.PI, 0, 0));
+        for (let j = 0; j < 3; j++) {
+          const a = j / 3 * Math.PI * 2 + k * 0.7;
+          g.add(fwMesh('cone', j % 2 ? leaf2 : leaf, p[0] + Math.cos(a) * 0.07, 0.62 * s, p[1] + Math.sin(a) * 0.07, 0.065, 0.46 * s, 0.05, Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55));
+        }
+      });
+    },
+    cabbage: function(g){
+      const outer = fwMat('#5fae48'), outer2 = fwMat('#74bd55'), inner = fwMat('#b9e27c'), core = fwMat('#e0f2a6');
+      g.add(fwMesh('sph', outer, 0, 0.24, 0, 0.5, 0.26, 0.5));
+      for (let k = 0; k < 6; k++) {
+        const a = k / 6 * Math.PI * 2;
+        g.add(fwMesh('sph', k % 2 ? outer2 : outer, Math.cos(a) * 0.36, 0.24, Math.sin(a) * 0.36, 0.3, 0.13, 0.22, 0, -a, 0.32));
+      }
+      g.add(fwMesh('sph', inner, 0, 0.46, 0, 0.34, 0.36, 0.34));
+      g.add(fwMesh('sph', core, 0, 0.57, 0, 0.21, 0.27, 0.21));
+    },
+    potato: function(g){
+      const b1 = fwMat('#b07a45'), b2 = fwMat('#c48c55'), b3 = fwMat('#9a683a'), leaf = fwMat('#54a84c');
+      g.add(fwMesh('sph', b1, -0.08, 0.16, 0.02, 0.36, 0.23, 0.32));
+      g.add(fwMesh('sph', b2, 0.28, 0.12, 0.2, 0.26, 0.18, 0.24));
+      g.add(fwMesh('sph', b3, -0.3, 0.1, -0.2, 0.24, 0.17, 0.22));
+      g.add(fwMesh('sph', b2, 0.16, 0.1, -0.26, 0.2, 0.15, 0.18));
+      [[-0.02, 0, 0.4], [-0.34, -0.14, 0.3]].forEach(function(p){
+        g.add(fwMesh('cyl', leaf, p[0], p[2] / 2 + 0.08, p[1], 0.02, p[2], 0.02));
+        g.add(fwMesh('sph', leaf, p[0] + 0.08, p[2] + 0.1, p[1], 0.13, 0.035, 0.08, 0, 0, 0.55));
+        g.add(fwMesh('sph', leaf, p[0] - 0.08, p[2] + 0.12, p[1], 0.13, 0.035, 0.08, 0, 0, -0.55));
+      });
+    },
+    tomato: function(g){
+      const stem = fwMat('#4f8f3a'), fol = fwMat('#3f8f3a'), fol2 = fwMat('#54a148'), red = fwMat('#e33b32'), red2 = fwMat('#ff5a4d');
+      g.add(fwMesh('cyl', stem, 0, 0.42, 0, 0.05, 0.85, 0.05));
+      g.add(fwMesh('sph', fol, 0, 0.5, 0, 0.36, 0.3, 0.36));
+      g.add(fwMesh('sph', fol2, 0.24, 0.44, 0.12, 0.24, 0.22, 0.24));
+      g.add(fwMesh('sph', fol, -0.24, 0.46, -0.1, 0.25, 0.22, 0.25));
+      g.add(fwMesh('sph', fol2, 0.02, 0.42, -0.25, 0.24, 0.2, 0.24));
+      [[0.22, 0.66, 0.22], [-0.24, 0.62, 0.16], [0.05, 0.82, -0.05], [-0.06, 0.56, -0.28], [0.3, 0.48, -0.12]].forEach(function(p, k){
+        g.add(fwMesh('sph', k % 2 ? red2 : red, p[0], p[1], p[2], 0.16, 0.15, 0.16));
+      });
+    },
+    eggplant: function(g){
+      const stem = fwMat('#4f8f3a'), fol = fwMat('#3f8a3c'), fol2 = fwMat('#55a04a'), ep = fwMat('#6f3a9e'), ep2 = fwMat('#8a4fc0'), cal = fwMat('#4f8f3a');
+      g.add(fwMesh('cyl', stem, 0, 0.5, 0, 0.055, 1.0, 0.055));
+      g.add(fwMesh('sph', fol, 0, 0.62, 0, 0.36, 0.3, 0.36));
+      g.add(fwMesh('sph', fol2, -0.24, 0.56, 0.1, 0.24, 0.2, 0.24));
+      g.add(fwMesh('sph', fol, 0.24, 0.58, -0.08, 0.24, 0.2, 0.24));
+      [[0.26, 0.46, 0.16, -0.25], [-0.22, 0.42, 0.2, 0.22], [0.02, 0.4, -0.26, 0.05], [0.36, 0.66, -0.04, -0.5]].forEach(function(p, k){
+        g.add(fwMesh('caps', k % 2 ? ep2 : ep, p[0], p[1], p[2], 0.15, 0.24, 0.15, 0, 0, p[3]));
+        g.add(fwMesh('cone', cal, p[0] + Math.sin(p[3]) * 0.16, p[1] + 0.2, p[2], 0.07, 0.1, 0.07));
+      });
+    },
+    corn: function(g){
+      const stalk = fwMat('#5e9e3f'), leaf = fwMat('#6cb54d'), leaf2 = fwMat('#7fc55c'), cob = fwMat('#ffcf3f'), cob2 = fwMat('#ffe066'), husk = fwMat('#8cbf5a'), tas = fwMat('#e8c85a');
+      [[-0.22, 1.32, 0], [0.24, 1.12, 1]].forEach(function(s){
+        const x = s[0], h = s[1], k = s[2];
+        g.add(fwMesh('cyl', stalk, x, h / 2, 0, 0.06, h, 0.06));
+        for (let j = 0; j < 4; j++) {
+          const a = j * 1.6 + k;
+          g.add(fwMesh('cone', j % 2 ? leaf2 : leaf, x + Math.cos(a) * 0.2, h * 0.52 + j * 0.08, Math.sin(a) * 0.2, 0.1, 0.85, 0.028, 0, -a, 0.95));
+        }
+        const cxx = x + (k ? -0.17 : 0.17);
+        g.add(fwMesh('caps', k ? cob2 : cob, cxx, h * 0.68, 0.05, 0.145, 0.2, 0.145, 0, 0, k ? 0.35 : -0.35));
+        g.add(fwMesh('cone', husk, cxx, h * 0.66, 0.05, 0.18, 0.36, 0.18, 0, 0, k ? 0.35 : -0.35));
+        g.add(fwMesh('cone', tas, x, h + 0.1, 0, 0.06, 0.26, 0.06));
+      });
+    },
+    strawberry: function(g){
+      const bush = fwMat('#479a46'), bush2 = fwMat('#5cb057'), berry = fwMat('#e63a46'), berry2 = fwMat('#ff5660'), wh = fwMat('#fff6e8'), yl = fwMat('#ffe066');
+      g.add(fwMesh('sph', bush, 0, 0.2, 0, 0.44, 0.18, 0.4));
+      g.add(fwMesh('sph', bush2, 0.2, 0.18, 0.16, 0.26, 0.13, 0.24));
+      g.add(fwMesh('sph', bush, -0.22, 0.18, -0.12, 0.26, 0.13, 0.24));
+      g.add(fwMesh('sph', bush2, 0.04, 0.18, -0.26, 0.24, 0.12, 0.22));
+      [[0.3, 0.14], [-0.28, 0.2], [0.14, 0.32], [-0.12, -0.3], [0.32, -0.2], [-0.34, -0.06], [0.02, 0.02]].forEach(function(p, k){
+        g.add(fwMesh('cone', k % 2 ? berry2 : berry, p[0], 0.24, p[1], 0.12, 0.22, 0.12, Math.PI, 0, 0));
+        g.add(fwMesh('sph', yl, p[0], 0.3, p[1], 0.035, 0.03, 0.035, 0, 0, 0, false));
+      });
+      for (let j = 0; j < 3; j++) {
+        const a = j * 2.1;
+        g.add(fwMesh('sph', wh, Math.cos(a) * 0.3, 0.4, Math.sin(a) * 0.3, 0.06, 0.035, 0.06, 0, 0, 0, false));
+      }
+    },
+    mushroom: function(g){
+      const capR = fwMat('#d9463a'), capR2 = fwMat('#e85c4d'), capB = fwMat('#b07a45'), stem = fwMat('#f4e4c4'), dot = fwMat('#fff8ec');
+      [[-0.24, 0.12, 0.95, 1], [0.24, -0.12, 0.82, 0], [0.02, 0.3, 0.68, 1]].forEach(function(m, k){
+        const x = m[0], z = m[1], s = m[2];
+        g.add(fwMesh('cyl', stem, x, 0.16 * s, z, 0.11 * s, 0.34 * s, 0.11 * s));
+        g.add(fwMesh('sph', m[3] ? (k === 2 ? capR2 : capR) : capB, x, 0.34 * s, z, 0.3 * s, 0.19 * s, 0.3 * s));
+        if (m[3]) {
+          [[0.1, 0.06], [-0.12, 0.04], [0.02, -0.1], [-0.05, 0.14]].forEach(function(d){
+            g.add(fwMesh('sph', dot, x + d[0] * s, 0.44 * s + 0.02, z + d[1] * s, 0.055 * s, 0.03 * s, 0.055 * s, 0, 0, 0, false));
+          });
+        }
+      });
+    },
+    grape: function(g){
+      const trunk = fwMat('#8a5a2f'), fol = fwMat('#4f9e44'), fol2 = fwMat('#66b455'), gr = fwMat('#6f42b0'), gr2 = fwMat('#8a5cc9');
+      g.add(fwMesh('cyl', trunk, 0, 0.5, 0, 0.075, 1.0, 0.075));
+      g.add(fwMesh('sph', fol, 0, 1.14, 0, 0.44, 0.3, 0.44));
+      g.add(fwMesh('sph', fol2, 0.28, 1.02, 0.12, 0.28, 0.22, 0.28));
+      g.add(fwMesh('sph', fol, -0.28, 1.04, -0.08, 0.28, 0.22, 0.28));
+      [[0.32, 0.86, 0.2], [-0.3, 0.8, -0.14]].forEach(function(b){
+        for (let row = 0; row < 4; row++) {
+          const n = 4 - row, y = b[1] - row * 0.13, rad = 0.035 + row * 0.075;
+          for (let j = 0; j < n; j++) {
+            const a = j / n * Math.PI * 2 + row * 0.6;
+            g.add(fwMesh('sph', (row + j) % 2 ? gr : gr2, b[0] + Math.cos(a) * rad, y, b[2] + Math.sin(a) * rad, 0.095, 0.095, 0.095));
+          }
+        }
+      });
+      g.add(fwMesh('sph', fol2, 0.42, 1.0, 0.24, 0.22, 0.04, 0.18, 0.3, 0.4, 0.3));
+    },
+    watermelon: function(g){
+      const tx = makeCanvasTex(128, 128, function(x){
+        x.fillStyle = '#4a9f46'; x.fillRect(0, 0, 128, 128);
+        x.fillStyle = '#2c7333';
+        for (let i = 0; i < 5; i++) x.fillRect(i * 26 + 2, 0, 11, 128);
+        x.fillStyle = 'rgba(150,215,110,.28)';
+        for (let i = 0; i < 5; i++) x.fillRect(i * 26 + 14, 0, 4, 128);
+      });
+      const mel = new THREE.MeshStandardMaterial({ map: tx, roughness: 0.55 });
+      const vine = fwMat('#4f9e44'), vine2 = fwMat('#66b455');
+      g.add(fwMesh('sph', mel, -0.2, 0.38, 0.12, 0.4, 0.36, 0.4));
+      g.add(fwMesh('sph', mel, 0.34, 0.27, 0.26, 0.28, 0.26, 0.28));
+      g.add(fwMesh('sph', vine, 0.28, 0.07, -0.2, 0.3, 0.05, 0.24, 0, 0.5, 0));
+      g.add(fwMesh('sph', vine2, -0.34, 0.07, -0.14, 0.28, 0.05, 0.22, 0, -0.4, 0));
+      g.add(fwMesh('sph', vine, -0.05, 0.08, -0.36, 0.26, 0.05, 0.2, 0, 0.9, 0));
+      g.add(fwMesh('cyl', vine2, -0.2, 0.72, 0.12, 0.03, 0.14, 0.03, 0, 0, 0.5));
+    },
+    peach: function(g){
+      const trunk = fwMat('#8a5a2f'), fol = fwMat('#6fb35a'), fol2 = fwMat('#86c56e'), pink = fwMat('#ff9e7d'), pink2 = fwMat('#ffb596');
+      g.add(fwMesh('cyl', trunk, 0, 0.45, 0, 0.09, 0.95, 0.09));
+      g.add(fwMesh('sph', fol, 0, 1.18, 0, 0.46, 0.36, 0.46));
+      g.add(fwMesh('sph', fol2, 0.32, 1.08, 0.16, 0.32, 0.26, 0.32));
+      g.add(fwMesh('sph', fol, -0.32, 1.1, -0.12, 0.32, 0.26, 0.32));
+      g.add(fwMesh('sph', fol2, 0.04, 1.02, -0.32, 0.3, 0.24, 0.3));
+      [[0.36, 0.94, 0.3], [-0.38, 0.9, 0.2], [0.12, 0.92, 0.42], [-0.1, 1.02, 0.44], [0.05, 0.82, -0.42], [-0.42, 1.02, -0.18]].forEach(function(p, k){
+        g.add(fwMesh('sph', k % 2 ? pink2 : pink, p[0], p[1], p[2], 0.15, 0.15, 0.15));
+      });
+    },
+    pineapple: function(g){
+      const bodyTex = makeCanvasTex(64, 64, function(x){
+        x.fillStyle = '#edb53e'; x.fillRect(0, 0, 64, 64);
+        x.strokeStyle = '#c48a20'; x.lineWidth = 3;
+        for (let i = -64; i < 128; i += 16) {
+          x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, 64); x.stroke();
+          x.beginPath(); x.moveTo(i + 64, 0); x.lineTo(i, 64); x.stroke();
+        }
+      });
+      const body = new THREE.MeshStandardMaterial({ map: bodyTex, roughness: 0.65 });
+      const crown = fwMat('#4fa54a'), crown2 = fwMat('#6ec261');
+      [[0, 0, 1], [0.28, -0.12, 0.78]].forEach(function(p){
+        const x = p[0], z = p[1], s = p[2];
+        g.add(fwMesh('caps', body, x, 0.42 * s, z, 0.21 * s, 0.3 * s, 0.21 * s));
+        for (let j = 0; j < 6; j++) {
+          const a = j / 6 * Math.PI * 2;
+          g.add(fwMesh('cone', j % 2 ? crown : crown2, x + Math.cos(a) * 0.1 * s, 0.8 * s, z + Math.sin(a) * 0.1 * s, 0.07 * s, 0.42 * s, 0.07 * s, Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55));
+        }
+        g.add(fwMesh('cone', crown, x, 0.86 * s, z, 0.08 * s, 0.5 * s, 0.08 * s));
+      });
+    },
+    cherry: function(g){
+      const trunk = fwMat('#7d5230'), fol = fwMat('#4a8f48'), fol2 = fwMat('#5fa35a'), ch = fwMat('#d62f3e'), ch2 = fwMat('#ff4a55'), st = fwMat('#5a7a3a');
+      g.add(fwMesh('cyl', trunk, 0, 0.48, 0, 0.085, 1.0, 0.085));
+      g.add(fwMesh('sph', fol, 0, 1.22, 0, 0.46, 0.36, 0.46));
+      g.add(fwMesh('sph', fol2, 0.32, 1.12, 0.14, 0.32, 0.27, 0.32));
+      g.add(fwMesh('sph', fol, -0.32, 1.14, -0.12, 0.32, 0.27, 0.32));
+      g.add(fwMesh('sph', fol2, 0.0, 1.06, -0.32, 0.3, 0.25, 0.3));
+      [[0.34, 0.86, 0.3], [-0.34, 0.84, 0.24], [0.1, 0.86, 0.4], [-0.08, 0.94, 0.44], [0.08, 0.8, -0.4], [-0.38, 0.98, -0.16], [0.4, 1.02, -0.1]].forEach(function(p, k){
+        g.add(fwMesh('cyl', st, p[0], p[1] + 0.1, p[2], 0.012, 0.2, 0.012, 0, 0, 0, false));
+        g.add(fwMesh('sph', k % 2 ? ch2 : ch, p[0], p[1], p[2], 0.095, 0.095, 0.095));
+      });
+    },
+    sunflower: function(g){
+      const stem = fwMat('#5a9e3e'), leaf = fwMat('#6cb54d'), petal = fwMat('#ffd23f'), petal2 = fwMat('#ffbf2e'), disc = fwMat('#6b4423'), disc2 = fwMat('#8a5a2f');
+      [[-0.22, 1.16, 0.95], [0.26, 1.02, 0.82]].forEach(function(s, k){
+        const x = s[0], h = s[1], sc = s[2];
+        g.add(fwMesh('cyl', stem, x, h / 2, 0, 0.05, h, 0.05));
+        g.add(fwMesh('sph', leaf, x + (k ? -0.14 : 0.14), h * 0.42, 0.02, 0.18, 0.035, 0.1, 0, 0, k ? 0.5 : -0.5));
+        g.add(fwMesh('sph', leaf, x + (k ? 0.12 : -0.12), h * 0.62, -0.02, 0.16, 0.035, 0.09, 0, 0, k ? -0.5 : 0.5));
+        const head = new THREE.Group();
+        head.position.set(x, h + 0.02, 0.06);
+        head.rotation.x = 0.86;
+        for (let j = 0; j < 11; j++) {
+          const a = j / 11 * Math.PI * 2;
+          head.add(fwMesh('sph', j % 2 ? petal : petal2, Math.cos(a) * 0.3 * sc, 0, Math.sin(a) * 0.3 * sc, 0.15 * sc, 0.04, 0.075 * sc, 0, -a, 0));
+        }
+        head.add(fwMesh('cyl', disc, 0, 0.02, 0, 0.19 * sc, 0.08, 0.19 * sc));
+        head.add(fwMesh('sph', disc2, 0, 0.06, 0, 0.13 * sc, 0.03, 0.13 * sc));
+        g.add(head);
+      });
+    },
+    pumpkin: function(g){
+      const pk = fwMat('#ef8a1f'), pk2 = fwMat('#ffa13a'), pk3 = fwMat('#d87513'), stemG = fwMat('#5a8a3e'), vine = fwMat('#4f9e44');
+      g.add(fwMesh('sph', pk, 0, 0.31, 0, 0.42, 0.32, 0.42));
+      g.add(fwMesh('sph', pk2, 0.33, 0.27, 0.05, 0.26, 0.25, 0.36));
+      g.add(fwMesh('sph', pk3, -0.33, 0.27, -0.04, 0.26, 0.25, 0.36));
+      g.add(fwMesh('sph', pk, 0.05, 0.26, 0.32, 0.34, 0.24, 0.24));
+      g.add(fwMesh('cone', stemG, 0, 0.7, 0, 0.07, 0.24, 0.07, 0.25, 0, 0.15));
+      g.add(fwMesh('sph', vine, 0.48, 0.08, -0.3, 0.28, 0.05, 0.24, 0, 0.6, 0));
+      g.add(fwMesh('sph', vine, -0.46, 0.08, 0.28, 0.26, 0.05, 0.22, 0, -0.5, 0));
+    },
+    rose: function(g){
+      const bush = fwMat('#3f8f3c'), bush2 = fwMat('#55a54c'), r1 = fwMat('#e0395e'), r2 = fwMat('#ff5b7d'), r3 = fwMat('#c72a4c'), leaf = fwMat('#55a54c');
+      g.add(fwMesh('sph', bush, 0, 0.32, 0, 0.4, 0.28, 0.4));
+      g.add(fwMesh('sph', bush2, 0.26, 0.28, 0.1, 0.26, 0.2, 0.26));
+      g.add(fwMesh('sph', bush, -0.26, 0.3, -0.06, 0.26, 0.2, 0.26));
+      g.add(fwMesh('sph', bush2, 0.02, 0.3, -0.28, 0.24, 0.18, 0.24));
+      [[0.24, 0.62, 0.16, 0], [-0.26, 0.58, 0.14, 1], [0.0, 0.76, -0.04, 0], [-0.08, 0.52, -0.28, 1], [0.34, 0.46, -0.1, 1], [-0.36, 0.44, -0.12, 0], [0.08, 0.5, 0.32, 0]].forEach(function(p, k){
+        const m = p[3] ? r2 : (k % 3 ? r1 : r3);
+        g.add(fwMesh('sph', m, p[0], p[1], p[2], 0.13, 0.11, 0.13));
+        g.add(fwMesh('sph', k % 2 ? r1 : r2, p[0], p[1] + 0.04, p[2], 0.07, 0.06, 0.07, 0, 0, 0, false));
+        g.add(fwMesh('cone', leaf, p[0] + 0.1, p[1] - 0.07, p[2], 0.06, 0.12, 0.06, 0, 0, -1.1, false));
+      });
+    }
+  };
+
+  function makeCropModel(id, kind){
+    const key = id + '|' + kind;
+    if (!FARM.modelCache[key]) {
+      const g = new THREE.Group();
+      (CROP_BUILDERS[id] || CROP_BUILDERS.carrot)(g);
+      if (kind === 'mid') g.scale.setScalar(0.56);
+      FARM.modelCache[key] = g;
+    }
+    return FARM.modelCache[key].clone(true);
+  }
+
+  function makeSproutModel(stage){
+    const key = 'sprout|' + stage;
+    if (!FARM.modelCache[key]) {
+      const g = new THREE.Group();
+      const st = fwMat('#5fae46'), lf = fwMat('#7fce5a'), lf2 = fwMat('#96da6c'), soil = fwMat('#6b4f36');
+      const mound = fwMesh('sph', soil, 0, 0.02, 0, 0.2, 0.07, 0.2); mound.castShadow = false; g.add(mound);
+      const h = stage === 0 ? 0.16 : 0.34;
+      g.add(fwMesh('cyl', st, 0, h / 2, 0, stage === 0 ? 0.022 : 0.03, h, stage === 0 ? 0.022 : 0.03));
+      [-1, 1].forEach(function(s){
+        g.add(fwMesh('sph', lf, s * 0.1, h + 0.01, 0, 0.13, 0.03, 0.075, 0, 0, s * 0.55));
+        if (stage === 1) g.add(fwMesh('sph', lf2, s * 0.05, h + 0.14, s * 0.04, 0.12, 0.03, 0.07, 0, s * 0.8, s * 0.5));
+      });
+      if (stage === 1) {
+        g.add(fwMesh('sph', lf2, 0, h + 0.05, 0.09, 0.11, 0.03, 0.07, 0, 1.2, 0.5));
+        g.add(fwMesh('sph', lf, 0, h + 0.04, -0.09, 0.11, 0.03, 0.07, 0, -1.2, -0.5));
+      }
+      FARM.modelCache[key] = g;
+    }
+    return FARM.modelCache[key].clone(true);
+  }
+
+  function makeHalo(){
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(FARM.haloGeo, FARM.haloMat);
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.55; g.add(ring);
+    const ring2 = new THREE.Mesh(FARM.haloGeo, FARM.haloMat);
+    ring2.rotation.x = -Math.PI / 2; ring2.position.y = 0.55; ring2.scale.setScalar(1.22); g.add(ring2);
+    for (let k = 0; k < 8; k++) {
+      const a = k / 8 * Math.PI * 2;
+      const sp = new THREE.Mesh(FARM.sparkGeo, FARM.sparkMat);
+      sp.position.set(Math.cos(a) * 0.95, 0.75 + Math.abs(Math.sin(a * 2)) * 0.35, Math.sin(a) * 0.95);
+      sp.scale.setScalar(k % 2 ? 0.8 : 1.15);
+      g.add(sp);
+    }
+    return g;
+  }
+
+  function plot3Sig(p){
+    if (p.locked) return 'L';
+    if (!p.crop) return 'E';
+    if (p.progress >= 1) return 'M|' + p.crop;
+    return 'G|' + p.crop + '|' + stageOf(p.progress);
+  }
+
+  function syncPlotVisuals(){
+    if (!FARM.ready || !state) return;
+    for (let i = 0; i < 16; i++) {
+      const p = state.plots[i];
+      if (!p) continue;
+      const sig = plot3Sig(p);
+      if (FARM.plotSigs[i] === sig) continue;
+      FARM.plotSigs[i] = sig;
+      const slot = FARM.plotSlots[i], halo = FARM.plotHalos[i];
+      while (slot.children.length) slot.remove(slot.children[0]);
+      while (halo.children.length) halo.remove(halo.children[0]);
+      const base = FARM.plotBases[i];
+      base.gold.visible = !p.locked;
+      base.dark.visible = !!p.locked;
+      if (!p.locked && p.crop) {
+        if (p.progress >= 1) {
+          slot.add(makeCropModel(p.crop, 'mature'));
+          halo.add(makeHalo());
+        } else {
+          const st = stageOf(p.progress);
+          if (st >= 2) slot.add(makeCropModel(p.crop, 'mid'));
+          else slot.add(makeSproutModel(st));
+        }
+      }
+    }
+  }
+
+  function updateMarkers3D(){
+    if (!FARM.ready || !state) return;
+    const cam = FARM.camera, W = FARM.W, H = FARM.H, v = FARM.tmpV;
+    for (let i = 0; i < 16; i++) {
+      const m = FARM.markers[i]; if (!m) continue;
+      const p = state.plots[i]; if (!p) continue;
+      const w = FARM.plotWorld[i];
+      let yo;
+      if (p.locked) yo = 0.88;
+      else if (!p.crop) yo = 0.72;
+      else if (p.progress >= 1) yo = 2.2;
+      else yo = 1.3;
+      v.set(w.x, yo, w.z).project(cam);
+      if (v.z > 1 || v.z < -1) { m.style.display = 'none'; continue; }
+      m.style.display = '';
+      const sx = (v.x * 0.5 + 0.5) * W;
+      const sy = (-v.y * 0.5 + 0.5) * H;
+      m.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0)';
+    }
+  }
+
+/* ---------- 场景建筑与装饰 ---------- */
+  function makeBarn3D(){
+    const g = new THREE.Group();
+    const cream = fwMat('#f7ecd3', { roughness: 0.85 }), wood = fwMat('#a9743f', { roughness: 0.85 }), woodD = fwMat('#7d5330', { roughness: 0.85 }), red = fwMat('#c94b3b', { roughness: 0.8 }), redD = fwMat('#a8382c', { roughness: 0.8 });
+    const winMat = new THREE.MeshStandardMaterial({ color: '#ffe9a8', emissive: '#ffc94d', emissiveIntensity: 0.12, roughness: 0.4 });
+    FARM.windowMats.push(winMat);
+
+    const base = fwMesh('box', cream, 0, 1.1, 0, 3.3, 2.2, 2.8); base.castShadow = true; base.receiveShadow = true; g.add(base);
+    g.add(fwMesh('box', woodD, 0, 0.13, 0, 3.46, 0.26, 2.96));
+    [[-1.65, -1.4], [1.65, -1.4], [-1.65, 1.4], [1.65, 1.4]].forEach(function(p){ g.add(fwMesh('box', woodD, p[0], 1.1, p[1], 0.18, 2.2, 0.18)); });
+    g.add(fwMesh('box', wood, 0, 1.72, 1.41, 3.3, 0.12, 0.06));
+
+    const sh = new THREE.Shape();
+    sh.moveTo(-1.58, 0); sh.lineTo(1.58, 0); sh.lineTo(0, 1.12); sh.closePath();
+    const roofGeo = new THREE.ExtrudeGeometry(sh, { depth: 3.7, bevelEnabled: false });
+    roofGeo.rotateY(Math.PI / 2); roofGeo.translate(-1.85, 2.2, 0);
+    const roof = new THREE.Mesh(roofGeo, red); roof.castShadow = true; roof.receiveShadow = true; g.add(roof);
+    g.add(fwMesh('box', redD, 0, 3.34, 0, 3.8, 0.12, 0.16));
+
+    g.add(fwMesh('box', fwMat('#b06a4a', { roughness: 0.95 }), -1.05, 3.0, -0.55, 0.42, 1.25, 0.42));
+    g.add(fwMesh('box', fwMat('#8f5238'), -1.05, 3.64, -0.55, 0.52, 0.12, 0.52));
+
+    g.add(fwMesh('box', woodD, 0, 0.66, 1.41, 0.74, 1.2, 0.08));
+    g.add(fwMesh('box', wood, 0, 0.66, 1.45, 0.56, 1.0, 0.03));
+    g.add(fwMesh('sph', fwMat('#ffd76a', { roughness: 0.4, metalness: 0.3 }), 0.18, 0.66, 1.48, 0.05, 0.05, 0.05));
+
+    [-1.05, 1.05].forEach(function(wx){
+      g.add(fwMesh('box', woodD, wx, 1.42, 1.40, 0.66, 0.66, 0.05));
+      g.add(fwMesh('box', winMat, wx, 1.42, 1.43, 0.52, 0.52, 0.06));
+      g.add(fwMesh('box', woodD, wx, 1.42, 1.465, 0.05, 0.52, 0.03));
+      g.add(fwMesh('box', woodD, wx, 1.42, 1.465, 0.52, 0.05, 0.03));
+    });
+    [[1.66, 1], [-1.66, -1]].forEach(function(sw){
+      g.add(fwMesh('box', woodD, sw[0], 1.42, 0.3, 0.05, 0.62, 0.62));
+      g.add(fwMesh('box', winMat, sw[0] + sw[1] * 0.025, 1.42, 0.3, 0.06, 0.48, 0.48));
+    });
+
+    [[-1.05, 1.5], [1.05, 1.5]].forEach(function(fb){
+      g.add(fwMesh('box', woodD, fb[0], 0.98, fb[1], 0.86, 0.16, 0.2));
+      [['#ff7b9c', -0.25], ['#ffd23f', 0], ['#b388ff', 0.25]].forEach(function(fl){
+        g.add(fwMesh('sph', fwMat(fl[0]), fb[0] + fl[1], 1.12, fb[1] + 0.02, 0.08, 0.08, 0.08, 0, 0, 0, false));
+      });
+    });
+
+    [[2.15, 0.42, 0.45], [2.15, 0.42, 1.4]].forEach(function(h){
+      g.add(fwMesh('cyl', fwMat('#e3c16a'), h[0], h[1], h[2], 0.4, 0.85, 0.4, 0, 0, Math.PI / 2));
+    });
+    return g;
+  }
+
+  function makeWindmill3D(){
+    const g = new THREE.Group();
+    const cream = fwMat('#f5ead2', { roughness: 0.9 }), red = fwMat('#c94b3b', { roughness: 0.8 }), wood = fwMat('#8a5a2f'), woodL = fwMat('#c89a63'), stone = fwMat('#b0a898', { roughness: 0.95 });
+    g.add(fwMesh('cyl', stone, 0, 0.16, 0, 1.0, 0.32, 1.0));
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.94, 3.3, 14), cream);
+    tower.position.y = 1.65; tower.castShadow = true; tower.receiveShadow = true; g.add(tower);
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.72, 0.86, 14), red);
+    roof.position.y = 3.72; roof.castShadow = true; g.add(roof);
+    g.add(fwMesh('box', wood, 0, 0.46, 0.86, 0.42, 0.62, 0.08));
+    const winMat = FARM.windowMats[0] || fwMat('#ffe9a8');
+    g.add(fwMesh('box', wood, 0, 2.05, 0.64, 0.34, 0.34, 0.06));
+    g.add(fwMesh('box', winMat, 0, 2.05, 0.67, 0.24, 0.24, 0.05));
+    const blades = new THREE.Group(); blades.position.set(0, 2.86, 0.72);
+    blades.add(fwMesh('sph', wood, 0, 0, 0, 0.16, 0.16, 0.12));
+    for (let k = 0; k < 4; k++) {
+      const arm = new THREE.Group(); arm.rotation.z = k * Math.PI / 2;
+      arm.add(fwMesh('box', wood, 0, 0.78, 0, 0.12, 1.5, 0.06));
+      arm.add(fwMesh('box', woodL, 0.2, 0.92, -0.01, 0.36, 1.02, 0.035));
+      [0.84, 1.14, 1.44].forEach(function(ry){ arm.add(fwMesh('box', wood, 0.2, ry, 0.0, 0.4, 0.07, 0.05)); });
+      blades.add(arm);
+    }
+    g.add(blades);
+    FARM.windmillBlades = blades;
+    return g;
+  }
+
+  function makeScarecrow3D(){
+    const g = new THREE.Group();
+    const wood = fwMat('#8a5a2f'), straw = fwMat('#e8c468'), cloth = fwMat('#d06a55'), cloth2 = fwMat('#5f7fb0'), skin = fwMat('#f2d8a6'), hat = fwMat('#c9a05a');
+    g.add(fwMesh('cyl', wood, 0, 0.86, 0, 0.065, 1.72, 0.065));
+    g.add(fwMesh('box', wood, 0, 1.32, 0, 1.3, 0.08, 0.08));
+    g.add(fwMesh('sph', skin, 0, 1.62, 0, 0.23, 0.23, 0.23));
+    g.add(fwMesh('cyl', hat, 0, 1.8, 0, 0.34, 0.045, 0.34));
+    g.add(fwMesh('cone', hat, 0, 1.95, 0, 0.22, 0.32, 0.22));
+    g.add(fwMesh('box', cloth, 0, 1.08, 0, 0.58, 0.52, 0.34));
+    g.add(fwMesh('box', cloth2, 0, 0.62, 0, 0.34, 0.46, 0.26));
+    [-0.66, 0.66].forEach(function(x){ g.add(fwMesh('cone', straw, x, 1.28, 0, 0.08, 0.2, 0.08, 0, 0, x > 0 ? -1.4 : 1.4)); });
+    [-0.17, 0.17].forEach(function(x){ g.add(fwMesh('sph', fwMat('#3c2e1d'), x, 1.65, 0.2, 0.03, 0.03, 0.02, 0, 0, 0, false)); });
+    return g;
+  }
+
+  function makeLamp3D(x, z, rotY){
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY || 0;
+    const iron = fwMat('#4a4038', { roughness: 0.6, metalness: 0.3 });
+    const lampMat = new THREE.MeshStandardMaterial({ color: '#fff0be', emissive: '#ffbe4a', emissiveIntensity: 0.15, roughness: 0.35 });
+    FARM.lampMats.push(lampMat);
+    g.add(fwMesh('cyl', iron, 0, 0.08, 0, 0.17, 0.16, 0.17));
+    g.add(fwMesh('cyl', iron, 0, 1.0, 0, 0.05, 1.9, 0.05));
+    g.add(fwMesh('box', iron, 0, 2.0, 0, 0.3, 0.38, 0.3));
+    g.add(fwMesh('box', lampMat, 0, 2.0, 0, 0.24, 0.3, 0.24));
+    g.add(fwMesh('cone4', iron, 0, 2.28, 0, 0.26, 0.22, 0.26));
+    g.add(fwMesh('sph', iron, 0, 2.42, 0, 0.06, 0.06, 0.06));
+    const pl = new THREE.PointLight('#ffc46a', 0, 11, 2);
+    pl.position.set(0, 2.0, 0); g.add(pl);
+    FARM.lampLights.push(pl);
+    return g;
+  }
+
+  function makePond3D(){
+    const g = new THREE.Group(); g.position.set(6.0, 0, 2.6);
+    const pondMat = new THREE.MeshStandardMaterial({ color: '#4aa8d2', roughness: 0.12, metalness: 0.2, emissive: '#1a5d86', emissiveIntensity: 0.2, transparent: true, opacity: 0.94 });
+    FARM.pondMat = pondMat;
+    const sandBase = new THREE.Mesh(new THREE.CircleGeometry(2.15, 26), fwMat('#e3d09a', { roughness: 1 }));
+    sandBase.rotation.x = -Math.PI / 2; sandBase.scale.set(1, 0.76, 1); sandBase.position.y = 0.015; sandBase.receiveShadow = true; g.add(sandBase);
+    const water = new THREE.Mesh(new THREE.CircleGeometry(1.86, 30), pondMat);
+    water.rotation.x = -Math.PI / 2; water.scale.set(1, 0.74, 1); water.position.y = 0.045; g.add(water);
+    for (let k = 0; k < 11; k++) {
+      const a = k / 11 * Math.PI * 2;
+      const r = new THREE.Mesh(FARM.geo.sphLo, fwMat(k % 2 ? '#bdb5a3' : '#a8a091', { roughness: 0.95, flatShading: true }));
+      r.position.set(Math.cos(a) * 1.98, 0.12, Math.sin(a) * 1.5);
+      r.scale.set(sr(0.22, 0.36), sr(0.15, 0.24), sr(0.2, 0.32));
+      r.rotation.y = sr(0, 3); r.castShadow = true; g.add(r);
+    }
+    [[-0.7, 0.3], [0.5, -0.5], [0.85, 0.45], [-0.3, -0.6]].forEach(function(p){
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.025, 12), fwMat('#4f9e44', { roughness: 0.7 }));
+      pad.position.set(p[0], 0.065, p[1]); g.add(pad);
+    });
+    return g;
+  }
+
+  function makeTree3D(kind){
+    const g = new THREE.Group();
+    const trunk = fwMat('#8a5a2f', { roughness: 0.92 });
+    if (kind === 'pine') {
+      g.add(fwMesh('cyl', trunk, 0, 0.7, 0, 0.2, 1.4, 0.2));
+      const g1 = fwMat('#3f7d46'), g2 = fwMat('#4a8c50'), g3 = fwMat('#569a58');
+      g.add(fwMesh('cone', g1, 0, 1.8, 0, 1.25, 1.6, 1.25));
+      g.add(fwMesh('cone', g2, 0, 2.65, 0, 1.0, 1.45, 1.0));
+      g.add(fwMesh('cone', g3, 0, 3.42, 0, 0.74, 1.25, 0.74));
+    } else {
+      const fol = fwMat(kind === 'cherry' ? '#f2a6c0' : (kind === 'apple' ? '#5d9f4b' : '#5a9a4a'), { roughness: 0.9 });
+      const fol2 = fwMat(kind === 'cherry' ? '#f7bfd3' : (kind === 'apple' ? '#6eb35a' : '#6cae58'), { roughness: 0.9 });
+      const folD = fwMat(kind === 'cherry' ? '#e58eae' : '#4d8a41', { roughness: 0.9 });
+      g.add(fwMesh('cyl', trunk, 0, 0.85, 0, 0.19, 1.7, 0.19));
+      g.add(fwMesh('sph', fol, 0, 2.2, 0, 1.05, 0.85, 1.05));
+      g.add(fwMesh('sph', fol2, 0.72, 2.02, 0.3, 0.72, 0.6, 0.72));
+      g.add(fwMesh('sph', folD, -0.72, 2.05, -0.25, 0.72, 0.6, 0.72));
+      g.add(fwMesh('sph', fol, 0.05, 1.92, -0.72, 0.68, 0.56, 0.68));
+      if (kind === 'apple') {
+        const ap = fwMat('#e33b32');
+        [[0.78, 1.85, 0.55], [-0.72, 1.78, 0.42], [0.2, 1.72, 0.9], [-0.28, 2.05, 0.88], [0.62, 2.1, -0.35], [-0.75, 2.15, -0.4]].forEach(function(p){
+          g.add(fwMesh('sph', ap, p[0], p[1], p[2], 0.16, 0.16, 0.16));
+        });
+      }
+    }
+    return g;
+  }
+
+  function addPaths3D(){
+    const stoneMat = fwMat('#e7d6a6', { roughness: 0.95 });
+    const stoneMat2 = fwMat('#dcc795', { roughness: 0.95 });
+    const routes = [
+      [[-0.95, 5.3], [-2.2, 6.3], [-4.4, 6.0], [-5.9, 3.6], [-6.2, 0.6], [-5.4, -1.8], [-4.4, -3.6]],
+      [[0.95, 5.3], [2.4, 5.7], [4.2, 5.1], [5.4, 4.0], [5.85, 3.75]]
+    ];
+    routes.forEach(function(pts){
+      const curve = new THREE.CatmullRomCurve3(pts.map(function(p){ return new THREE.Vector3(p[0], 0.02, p[1]); }));
+      const n = Math.max(4, Math.round(curve.getLength() / 0.8));
+      for (let k = 0; k <= n; k++) {
+        const pt = curve.getPointAt(k / n);
+        const st = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.06, 11), k % 2 ? stoneMat : stoneMat2);
+        st.position.set(pt.x + sr(-0.09, 0.09), 0.035, pt.z + sr(-0.09, 0.09));
+        st.scale.set(sr(0.85, 1.25), 1, sr(0.8, 1.15));
+        st.rotation.y = sr(0, 3);
+        st.receiveShadow = true;
+        FARM.scene.add(st);
+      }
+    });
+  }
+
+  function scatter3D(){
+    function blocked(x, z){
+      if (Math.abs(x) < 5.4 && Math.abs(z) < 5.4) return true;
+      if (Math.hypot(x + 5.7, z + 5.3) < 3.15) return true;
+      if (Math.hypot(x - 7.1, z + 6.1) < 2.6) return true;
+      if (Math.hypot((x - 6.0) / 2.5, (z - 2.6) / 2.0) < 1) return true;
+      if (Math.hypot(x + 5.9, z - 4.9) < 1.35) return true;
+      if (Math.hypot(x - 4.5, z - 5.85) < 1.15) return true;
+      if (Math.hypot(x, z) > 11.55) return true;
+      return false;
+    }
+    const dummy = new THREE.Object3D();
+    const tuftGeo = new THREE.ConeGeometry(0.09, 0.42, 5);
+    const tuftMat = fwMat('#63ad4f', { roughness: 0.95 });
+    const N = 230;
+    const tufts = new THREE.InstancedMesh(tuftGeo, tuftMat, N);
+    let placed = 0, guard = 0;
+    while (placed < N && guard++ < 1600) {
+      const x = sr(-11.4, 11.4), z = sr(-11.4, 11.4);
+      if (blocked(x, z)) continue;
+      dummy.position.set(x, 0.17, z);
+      dummy.scale.set(sr(0.7, 1.3), sr(0.7, 1.35), sr(0.7, 1.3));
+      dummy.rotation.set(sr(-0.18, 0.18), sr(0, 3), sr(-0.18, 0.18));
+      dummy.updateMatrix();
+      tufts.setMatrixAt(placed++, dummy.matrix);
+    }
+    tufts.count = placed;
+    FARM.scene.add(tufts);
+
+    const fCols = ['#ff8aa4', '#ffd35c', '#ffffff', '#c39bff', '#ff9e6b', '#8ec5ff'];
+    const FN = 170;
+    const stems = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.018, 0.022, 0.3, 5), fwMat('#579a44', { roughness: 0.9 }), FN);
+    const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 7, 6), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.7 }), FN);
+    const col = new THREE.Color();
+    placed = 0; guard = 0;
+    while (placed < FN && guard++ < 2000) {
+      const x = sr(-11.2, 11.2), z = sr(-11.2, 11.2);
+      if (blocked(x, z)) continue;
+      const hs = sr(0.8, 1.3);
+      dummy.position.set(x, 0.15 * hs, z); dummy.scale.set(1, hs, 1); dummy.rotation.set(0, 0, sr(-0.15, 0.15)); dummy.updateMatrix();
+      stems.setMatrixAt(placed, dummy.matrix);
+      dummy.position.set(x, 0.3 * hs + 0.04, z); dummy.scale.setScalar(sr(0.8, 1.25)); dummy.rotation.set(0, 0, 0); dummy.updateMatrix();
+      heads.setMatrixAt(placed, dummy.matrix);
+      heads.setColorAt(placed, col.set(fCols[placed % fCols.length]));
+      placed++;
+    }
+    stems.count = placed; heads.count = placed;
+    if (heads.instanceColor) heads.instanceColor.needsUpdate = true;
+    FARM.scene.add(stems); FARM.scene.add(heads);
+
+    const bushSpots = [[-9.9, 2.4, 1.1], [9.8, 0.1, 1.0], [3.1, -9.7, 1.0], [-3.7, -9.5, 0.9], [9.6, -2.4, 0.95], [-9.4, -1.2, 1.05], [1.2, -10.1, 0.85], [8.2, 6.3, 0.9], [-8.0, 7.2, 0.9], [10.3, 4.4, 0.9], [-10.4, 5.2, 0.85], [6.4, -9.4, 0.9], [-9.2, 6.9, 0.85]];
+    bushSpots.forEach(function(b, k){
+      const bg = new THREE.Group(); bg.position.set(b[0], 0, b[1]);
+      const m1 = fwMat(k % 2 ? '#5a9e4a' : '#67ad52', { roughness: 0.95 });
+      const m2 = fwMat('#78bb5f', { roughness: 0.95 });
+      bg.add(fwMesh('sph', m1, 0, 0.34, 0, 0.55 * b[2], 0.42 * b[2], 0.55 * b[2]));
+      bg.add(fwMesh('sph', m2, 0.32 * b[2], 0.3 * b[2], 0.14, 0.36 * b[2], 0.3 * b[2], 0.36 * b[2]));
+      bg.add(fwMesh('sph', m1, -0.3 * b[2], 0.26 * b[2], -0.12, 0.34 * b[2], 0.28 * b[2], 0.34 * b[2]));
+      FARM.scene.add(bg);
+    });
+
+    [[-7.6, 5.9, 0.5], [7.9, 6.1, 0.42], [-2.9, 8.2, 0.36], [2.2, 8.4, 0.3], [9.3, -4.6, 0.5], [-9.6, -4.2, 0.45], [10.6, -6.2, 0.5], [-10.8, 0.4, 0.42], [4.4, 9.6, 0.4], [-4.6, 9.5, 0.38], [10.9, 2.4, 0.42], [-10.5, -6.6, 0.45]].forEach(function(r, k){
+      const rock = new THREE.Mesh(FARM.geo.sphLo, fwMat(k % 2 ? '#b5ad9c' : '#9f9787', { roughness: 0.95, flatShading: true }));
+      rock.position.set(r[0], r[2] * 0.45, r[1]);
+      rock.scale.set(r[2], r[2] * 0.62, r[2] * 0.85);
+      rock.rotation.y = sr(0, 3); rock.castShadow = true;
+      FARM.scene.add(rock);
+    });
+  }
+
+  function buildScenery3D(){
+    const scene = FARM.scene;
+    const barn = makeBarn3D(); barn.position.set(-5.7, 0, -5.3); barn.rotation.y = 0.42; scene.add(barn); FARM.barn = barn;
+    const wm = makeWindmill3D(); wm.position.set(7.1, 0, -6.1); wm.rotation.y = -0.86; scene.add(wm);
+    const sc = makeScarecrow3D(); sc.position.set(-5.75, 0, 0.9); sc.rotation.y = 1.35; scene.add(sc);
+    scene.add(makeLamp3D(-5.5, 5.3, 0.4));
+    scene.add(makeLamp3D(5.5, 5.3, -0.4));
+    scene.add(makePond3D());
+
+    const baseDuck = makeDuck3D('#ffffff', 1.05);
+    scene.add(baseDuck);
+    FARM.ducks.push({ extra: false, cx: 6.0, cz: 2.6, rx: 1.0, rz: 0.72, sp: 0.26, angle: 0.3, g: baseDuck });
+
+    const trees = [
+      ['pine', -10.3, -3.4, 1.15], ['pine', -9.3, -7.6, 1.05], ['pine', 10.2, -3.2, 1.08], ['pine', 3.5, -10.2, 0.95], ['pine', -1.4, -10.6, 0.9], ['pine', 10.6, -0.6, 0.9], ['pine', -7.4, -9.6, 1.0], ['pine', 8.8, -8.2, 0.95],
+      ['round', -10.0, 1.2, 1.0], ['round', 2.2, -9.6, 0.95], ['round', -4.8, -9.4, 0.92], ['round', 6.2, -10.0, 0.9],
+      ['apple', 5.0, -9.7, 0.95], ['apple', -9.3, 7.4, 0.78], ['apple', 10.6, 6.0, 0.8],
+      ['cherry', -0.4, -10.1, 0.98], ['cherry', 9.6, 0.7, 0.92], ['round', 8.3, 7.4, 0.8], ['round', -10.8, 3.9, 0.88], ['cherry', -10.6, -1.6, 0.85]
+    ];
+    trees.forEach(function(t){
+      const tr = makeTree3D(t[0]); tr.position.set(t[1], 0, t[2]); tr.scale.setScalar(t[3]); tr.rotation.y = sr(0, 3); scene.add(tr);
+    });
+    addPaths3D();
+    scatter3D();
+  }
+
+  function makeFlowerBed3D(x, z){
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    const wood = fwMat('#a9743f'), soil = fwMat('#6b4f36');
+    g.add(fwMesh('box', wood, 0, 0.16, 0, 1.8, 0.32, 0.8));
+    g.add(fwMesh('box', soil, 0, 0.26, 0, 1.62, 0.18, 0.62));
+    const cols = ['#ff6f91', '#ffd23f', '#b388ff', '#ff8a5c', '#ffffff'];
+    for (let k = 0; k < 12; k++) {
+      const fx = -0.66 + (k % 6) * 0.264 + sr(-0.04, 0.04), fz = (k < 6 ? -0.16 : 0.16) + sr(-0.05, 0.05);
+      g.add(fwMesh('cyl', fwMat('#4f9e44'), fx, 0.42, fz, 0.022, 0.3, 0.022, 0, 0, 0, false));
+      g.add(fwMesh('sph', fwMat(cols[k % 5]), fx, 0.58, fz, 0.095, 0.07, 0.095, 0, 0, 0, false));
+      g.add(fwMesh('sph', fwMat('#ffe066'), fx, 0.6, fz + 0.02, 0.04, 0.035, 0.04, 0, 0, 0, false));
+    }
+    return g;
+  }
+
+  function makeDog3D(){
+    const g = new THREE.Group(); g.position.set(4.5, 0, 5.85); g.rotation.y = -0.45;
+    const fur = fwMat('#b07a45'), furL = fwMat('#e8cba0'), dark = fwMat('#3a2a1c'), red = fwMat('#d94a3d');
+    g.add(fwMesh('sph', fur, 0, 0.36, 0, 0.26, 0.24, 0.4));
+    g.add(fwMesh('sph', furL, 0, 0.3, 0.0, 0.2, 0.15, 0.28));
+    g.add(fwMesh('sph', fur, 0, 0.62, 0.34, 0.22, 0.21, 0.22));
+    g.add(fwMesh('sph', furL, 0, 0.56, 0.5, 0.11, 0.09, 0.13));
+    g.add(fwMesh('sph', dark, 0, 0.58, 0.62, 0.05, 0.045, 0.05));
+    [-1, 1].forEach(function(s){
+      g.add(fwMesh('cone', fur, s * 0.16, 0.82, 0.3, 0.075, 0.2, 0.06, 0.15, 0, s * -0.35));
+      g.add(fwMesh('sph', dark, s * 0.09, 0.68, 0.52, 0.028, 0.028, 0.02, 0, 0, 0, false));
+    });
+    [[0.15, 0.13], [-0.15, 0.13], [0.15, -0.13], [-0.15, -0.13]].forEach(function(l){
+      g.add(fwMesh('cyl', fur, l[0], 0.13, l[1], 0.055, 0.26, 0.055));
+    });
+    g.add(fwMesh('cyl', furL, 0, 0.14, 0.33, 0.05, 0.12, 0.05));
+    g.add(fwMesh('torus', red, 0, 0.5, 0.24, 0.16, 0.16, 0.16, Math.PI / 2, 0, 0));
+    const tail = new THREE.Group(); tail.position.set(0, 0.48, -0.38);
+    tail.add(fwMesh('cyl', fur, 0, 0.14, 0, 0.055, 0.32, 0.055, -0.5, 0, 0));
+    g.add(tail); FARM.dogTail = tail;
+    return g;
+  }
+
+  function makeReeds3D(x, z){
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    const reed = fwMat('#5a9e46'), reed2 = fwMat('#73b85a'), top = fwMat('#8a5a36');
+    for (let k = 0; k < 7; k++) {
+      const rx = sr(-0.45, 0.45), rz = sr(-0.35, 0.35), h = sr(0.9, 1.5);
+      g.add(fwMesh('cyl', k % 2 ? reed : reed2, rx, h / 2, rz, 0.03, h, 0.03, sr(-0.12, 0.12), 0, sr(-0.12, 0.12)));
+      g.add(fwMesh('caps', top, rx, h + 0.1, rz, 0.055, 0.12, 0.055));
+    }
+    return g;
+  }
+
+  function makeBigCherry3D(x, z){
+    const g = makeTree3D('cherry'); g.position.set(x, 0, z); g.scale.setScalar(1.45); return g;
+  }
+
+  function makeDuck3D(color, s){
+    const g = new THREE.Group();
+    const white = fwMat(color || '#ffffff', { roughness: 0.6 });
+    const beak = fwMat('#ff9c2e'), dark = fwMat('#2e2a26');
+    g.add(fwMesh('sph', white, 0, 0.14, 0, 0.32, 0.22, 0.24));
+    g.add(fwMesh('cyl', white, 0, 0.24, 0.13, 0.08, 0.16, 0.08));
+    g.add(fwMesh('sph', white, 0, 0.34, 0.16, 0.17, 0.17, 0.17));
+    g.add(fwMesh('cone', beak, 0, 0.32, 0.34, 0.06, 0.16, 0.05, Math.PI / 2, 0, 0));
+    g.add(fwMesh('cone', white, 0, 0.22, -0.26, 0.1, 0.24, 0.1, -1.0, 0, 0));
+    [-1, 1].forEach(function(sd){ g.add(fwMesh('sph', dark, sd * 0.09, 0.37, 0.27, 0.025, 0.025, 0.025, 0, 0, 0, false)); });
+    g.scale.setScalar(s || 1);
+    return g;
+  }
+/* ---------- 氛围：云 / 蝴蝶 / 花瓣 / 萤火虫 / 炊烟 ---------- */
+  function buildAtmosphere3D(){
+    const scene = FARM.scene;
+
+    const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0, emissive: '#ffffff', emissiveIntensity: 0.12, transparent: true, opacity: 0.94 });
+    for (let k = 0; k < 6; k++) {
+      const cg = new THREE.Group();
+      const n = 3 + (k % 2);
+      for (let j = 0; j < n; j++) {
+        cg.add(fwMesh('sph', cloudMat, j * 1.5 - n * 0.7 + sr(-0.3, 0.3), sr(-0.25, 0.25), sr(-0.5, 0.5), sr(1.3, 2.0), sr(0.75, 1.05), sr(1.0, 1.5), 0, 0, 0, false));
+      }
+      const ang = k / 6 * Math.PI * 2 + 0.5;
+      const rad = sr(66, 96);
+      cg.position.set(Math.cos(ang) * rad, sr(2.5, 7.5), Math.sin(ang) * rad - 6);
+      cg.scale.setScalar(sr(1.15, 1.9));
+      FARM.clouds.push({ g: cg, sp: sr(0.25, 0.6), ph: sr(0, 6) });
+      scene.add(cg);
+    }
+
+    const bfCols = ['#ffd24a', '#8ec5ff', '#ffb3d1'];
+    [[-3.2, 3.9, 1.3, 0.5], [3.6, 2.2, 1.5, 0.34], [-0.5, -4.2, 1.4, 0.42], [2.6, 4.6, 1.2, 0.36]].forEach(function(b, k){
+      const g = new THREE.Group();
+      const wm = new THREE.MeshStandardMaterial({ color: bfCols[k % 3], roughness: 0.6, side: THREE.DoubleSide, emissive: bfCols[k % 3], emissiveIntensity: 0.25 });
+      const body = fwMesh('caps', fwMat('#4a3a28'), 0, 0, 0, 0.035, 0.06, 0.035, Math.PI / 2, 0, 0);
+      g.add(body);
+      const wingGeo = new THREE.PlaneGeometry(0.3, 0.24);
+      const pivotL = new THREE.Group(); const wl = new THREE.Mesh(wingGeo, wm); wl.rotation.x = -Math.PI / 2; wl.position.x = -0.15; pivotL.add(wl); g.add(pivotL);
+      const pivotR = new THREE.Group(); const wr = new THREE.Mesh(wingGeo, wm); wr.rotation.x = -Math.PI / 2; wr.position.x = 0.15; pivotR.add(wr); g.add(pivotR);
+      g.scale.setScalar(1.35);
+      FARM.butterflies.push({ g: g, wl: pivotL, wr: pivotR, cx: b[0], cz: b[1], r: b[2], sp: b[3], ph: k * 1.7, h: 1.5 + (k % 2) * 0.4 });
+      scene.add(g);
+    });
+
+    const PN = 72;
+    FARM.petals = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.14, 0.09), new THREE.MeshBasicMaterial({ color: '#ffc6d9', side: THREE.DoubleSide, transparent: true, opacity: 0.92 }), PN);
+    FARM.petals.frustumCulled = false;
+    FARM.petalData = [];
+    for (let k = 0; k < PN; k++) {
+      FARM.petalData.push({ x: sr(-11.5, 11.5), y: sr(0.2, 9), z: sr(-10, 8), vy: sr(0.35, 0.75), ph: sr(0, 6), rot: sr(0, 6), rs: sr(-2, 2), sx: sr(0.4, 0.8) });
+    }
+    scene.add(FARM.petals);
+    FARM.dummy = new THREE.Object3D();
+
+    const FN2 = 40;
+    const fpos = new Float32Array(FN2 * 3);
+    FARM.fireflyData = [];
+    for (let k = 0; k < FN2; k++) {
+      const d = { x: sr(-8.5, 8.5), y: sr(0.5, 2.8), z: sr(-7, 7), s: sr(0.7, 1.8), p: sr(0, 6) };
+      if (Math.abs(d.x) < 4.8 && Math.abs(d.z) < 4.6) d.y += 0.9;
+      FARM.fireflyData.push(d);
+      fpos[k * 3] = d.x; fpos[k * 3 + 1] = d.y; fpos[k * 3 + 2] = d.z;
+    }
+    const fg = new THREE.BufferGeometry();
+    fg.setAttribute('position', new THREE.BufferAttribute(fpos, 3));
+    FARM.fireflyGeo = fg;
+    const fm = new THREE.PointsMaterial({ color: '#fff1a0', size: 0.42, map: glowTexture(), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+    FARM.fireflies = new THREE.Points(fg, fm);
+    FARM.fireflies.visible = false;
+    FARM.fireflies.frustumCulled = false;
+    scene.add(FARM.fireflies);
+
+    FARM.barn.updateMatrixWorld(true);
+    FARM.smokeBase = new THREE.Vector3(-1.05, 3.74, -0.55).applyMatrix4(FARM.barn.matrixWorld);
+    const smokeTex = glowTexture();
+    for (let k = 0; k < 9; k++) {
+      const sm = new THREE.SpriteMaterial({ map: smokeTex, color: '#ffffff', transparent: true, opacity: 0, depthWrite: false });
+      const sp = new THREE.Sprite(sm);
+      FARM.smoke.push({ sp: sp, ph: k / 9 });
+      scene.add(sp);
+    }
+  }
+
+  /* ---------- 每帧世界更新（昼夜 / 水波 / 生物） ---------- */
+  function updateWorld3D(dt){
+    const t = FARM.animT;
+    const now = Date.now();
+    const gm = 480 + (now - state.epoch) / 500;
+    const h = (((gm / 60) % 24) + 24) % 24;
+    const sky = skyAt3D(h, FARM.skyOut);
+
+    FARM.skyMat.uniforms.cTop.value.copy(sky.top);
+    FARM.skyMat.uniforms.cBot.value.copy(sky.bot);
+    FARM.scene.fog.color.copy(sky.bot).lerp(sky.top, 0.22);
+
+    FARM.sun.position.set(sky.sunDir.x * 26, Math.max(1.5, sky.sunDir.y * 26), sky.sunDir.z * 26 + 2);
+    FARM.sun.intensity = 2.15 * sky.dayF;
+    FARM.sun.color.copy(sky.light);
+    FARM.sun.visible = sky.dayF > 0.02;
+
+    FARM.moon.position.set(sky.moonDir.x * 24, Math.max(3, sky.moonDir.y * 24), sky.moonDir.z * 24);
+    FARM.moon.intensity = 0.62 * sky.nightF;
+    FARM.moon.visible = sky.nightF > 0.02;
+
+    FARM.hemi.color.copy(sky.top).lerp(FARM.tmpC1, 0.35);
+    FARM.hemi.groundColor.set('#7c9a5b').lerp(new THREE.Color('#2c3a55'), sky.nightF);
+    FARM.hemi.intensity = 0.32 + 0.85 * sky.dayF;
+    FARM.ambient.intensity = 0.10 + 0.10 * sky.dayF;
+
+    FARM.sunDisc.position.copy(sky.sunDir).multiplyScalar(186);
+    FARM.sunDisc.lookAt(0, 0, 0);
+    FARM.sunDisc.visible = sky.dayF > 0.02;
+    FARM.sunDisc.material.color.copy(sky.light).lerp(FARM.tmpC1, 0.45);
+    FARM.sunDisc.material.opacity = 0.55 + 0.4 * sky.dayF;
+
+    FARM.moonDisc.position.copy(sky.moonDir).multiplyScalar(186);
+    FARM.moonDisc.lookAt(0, 0, 0);
+    FARM.moonDisc.visible = sky.nightF > 0.06;
+    FARM.moonDisc.material.opacity = sky.nightF * 0.95;
+
+    FARM.stars.visible = sky.nightF > 0.06;
+    FARM.stars.material.opacity = Math.min(0.95, sky.nightF * 1.15);
+
+    const wu = FARM.waterMat.uniforms;
+    wu.uT.value = t;
+    wu.uDeep.value.copy(sky.top).lerp(FARM.tmpC2, 0.55).multiplyScalar(0.85);
+    wu.uShallow.value.copy(sky.bot).lerp(FARM.tmpC3, 0.35).multiplyScalar(0.92);
+    wu.uSky.value.copy(sky.bot).lerp(sky.top, 0.4);
+    wu.uSunCol.value.copy(sky.light).multiplyScalar(sky.dayF * 1.0 + 0.15);
+    wu.uSunDir.value.copy(sky.sunDir);
+
+    FARM.windowMats.forEach(function(m){ m.emissiveIntensity = 0.10 + sky.nightF * 1.9; });
+    FARM.lampMats.forEach(function(m){ m.emissiveIntensity = 0.10 + sky.nightF * 2.2; });
+    FARM.lampLights.forEach(function(l){ l.intensity = sky.nightF * 26; });
+
+    const ffPos = FARM.fireflyGeo.attributes.position;
+    for (let k = 0; k < FARM.fireflyData.length; k++) {
+      const d = FARM.fireflyData[k];
+      ffPos.array[k * 3] = d.x + Math.sin(t * d.s + d.p) * 0.9;
+      ffPos.array[k * 3 + 1] = d.y + Math.sin(t * d.s * 1.3 + d.p * 2) * 0.35;
+      ffPos.array[k * 3 + 2] = d.z + Math.cos(t * d.s * 0.8 + d.p) * 0.9;
+    }
+    ffPos.needsUpdate = true;
+    FARM.fireflies.visible = sky.nightF > 0.06;
+    FARM.fireflies.material.opacity = Math.max(0, sky.nightF * 1.05 - 0.08);
+
+    FARM.butterflies.forEach(function(b){
+      const on = sky.dayF > 0.15;
+      b.g.visible = on;
+      if (!on) return;
+      b.g.position.set(b.cx + Math.sin(t * b.sp + b.ph) * b.r, b.h + Math.sin(t * b.sp * 2.3 + b.ph) * 0.35, b.cz + Math.cos(t * b.sp * 1.4 + b.ph) * b.r * 0.8);
+      const f = 0.15 + 0.75 * Math.abs(Math.sin(t * 14 + b.ph));
+      b.wl.rotation.z = -f;
+      b.wr.rotation.z = f;
+    });
+
+    const dummy = FARM.dummy;
+    for (let k = 0; k < FARM.petalData.length; k++) {
+      const p = FARM.petalData[k];
+      p.y -= p.vy * dt;
+      if (p.y < 0.06) { p.y = sr(7.5, 10); p.x = sr(-11.5, 11.5); p.z = sr(-10, 8); }
+      dummy.position.set(p.x + Math.sin(t * 0.9 + p.ph) * 0.8, p.y, p.z + Math.cos(t * 0.7 + p.ph) * 0.4);
+      dummy.rotation.set(t * p.rs + p.rot, t * 0.7 + p.ph, Math.sin(t + p.ph) * 0.8);
+      dummy.scale.setScalar(p.sx);
+      dummy.updateMatrix();
+      FARM.petals.setMatrixAt(k, dummy.matrix);
+    }
+    FARM.petals.instanceMatrix.needsUpdate = true;
+
+    FARM.clouds.forEach(function(c){
+      c.g.position.x += c.sp * dt;
+      if (c.g.position.x > 112) c.g.position.x = -112;
+      c.g.position.y += Math.sin(t * 0.2 + c.ph) * 0.002;
+    });
+
+    if (FARM.windmillBlades) FARM.windmillBlades.rotation.z -= dt * (0.55 + 0.25 * sky.dayF);
+
+    const sb = FARM.smokeBase;
+    if (sb) {
+      FARM.smoke.forEach(function(s){
+        const p = ((t * 0.15 + s.ph) % 1);
+        s.sp.position.set(sb.x + Math.sin(t * 0.8 + s.ph * 9) * 0.2 + p * 0.7, sb.y + p * 3.0, sb.z + p * 0.2);
+        s.sp.scale.setScalar(0.35 + p * 1.35);
+        s.sp.material.opacity = Math.pow(1 - p, 1.5) * 0.5 * (0.5 + 0.5 * sky.dayF);
+      });
+    }
+
+    FARM.ducks.forEach(function(d){
+      d.angle += dt * d.sp;
+      if (!d.g) return;
+      d.g.position.set(d.cx + Math.cos(d.angle) * d.rx, 0.08 + Math.sin(d.angle * 3) * 0.015, d.cz + Math.sin(d.angle) * d.rz);
+      d.g.rotation.y = Math.atan2(-Math.sin(d.angle) * d.rx, Math.cos(d.angle) * d.rz);
+      d.g.rotation.z = Math.sin(d.angle * 2) * 0.05;
+    });
+
+    if (FARM.dogTail) FARM.dogTail.rotation.z = Math.sin(t * 9) * 0.5;
+
+    if (FARM.pondMat) FARM.pondMat.emissiveIntensity = 0.16 + 0.1 * Math.sin(t * 1.2);
+
+    for (let i = 0; i < 16; i++) {
+      const slot = FARM.plotSlots[i], halo = FARM.plotHalos[i];
+      if (!slot) continue;
+      const p = state.plots[i];
+      if (!p || p.locked || !p.crop) continue;
+      const ready = p.progress >= 1;
+      slot.rotation.z = Math.sin(t * 1.5 + i * 1.7) * (ready ? 0.04 : 0.025);
+      slot.position.y = 0.40 + (ready ? Math.abs(Math.sin(t * 2.1 + i)) * 0.05 : 0);
+      if (halo && halo.children.length) {
+        halo.rotation.y += dt * 1.5;
+        const s = 1 + Math.sin(t * 3 + i) * 0.07;
+        halo.scale.set(s, 1, s);
+      }
+    }
+  }
+
+  /* ---------- 装扮（3D） ---------- */
+  function renderDecor(){
+    if (!FARM.ready || !state) return;
+    const key = (state.decor || []).join(',');
+    if (FARM.decorKey === key) return;
+    FARM.decorKey = key;
+    while (FARM.decorRoot.children.length) FARM.decorRoot.remove(FARM.decorRoot.children[0]);
+    FARM.ducks = FARM.ducks.filter(function(d){ return !d.extra; });
+    FARM.dogTail = null;
+    const has = function(id){ return state.decor.indexOf(id) >= 0; };
+    if (has('flowers')) FARM.decorRoot.add(makeFlowerBed3D(-5.9, 4.9));
+    if (has('dog')) FARM.decorRoot.add(makeDog3D());
+    if (has('pond')) {
+      FARM.decorRoot.add(makeReeds3D(7.5, 1.15));
+      const d1 = makeDuck3D('#f7f2e0', 0.9);
+      FARM.decorRoot.add(d1);
+      FARM.ducks.push({ extra: true, cx: 6.0, cz: 2.6, rx: 0.72, rz: 0.5, sp: -0.34, angle: 1.2, g: d1 });
+    }
+    if (has('tree')) FARM.decorRoot.add(makeBigCherry3D(-6.35, -1.3));
+  }
+
+  /* ---------- 交互：旋转 / 缩放 / 点地块 ---------- */
+  function bindFarm3DInput(){
+    const cv = FARM.canvas;
+    const c = FARM.cam;
+    const ptrs = new Map();
+    let dragStart = null, pinchDist = 0, pinchZoom = 1;
+
+    cv.addEventListener('pointerdown', function(e){
+      try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 1) {
+        dragStart = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 };
+      } else if (ptrs.size === 2) {
+        const vals = Array.from(ptrs.values());
+        pinchDist = Math.hypot(vals[0].x - vals[1].x, vals[0].y - vals[1].y);
+        pinchZoom = c.tZoom;
+        dragStart = null;
+      }
+    });
+    cv.addEventListener('pointermove', function(e){
+      const p = ptrs.get(e.pointerId);
+      if (!p) {
+        if (e.pointerType === 'mouse') {
+          cv.style.cursor = hitFarmPlot(e.clientX, e.clientY) >= 0 ? 'pointer' : 'grab';
+        }
+        return;
+      }
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      if (ptrs.size === 1 && dragStart) {
+        dragStart.moved += Math.abs(dx) + Math.abs(dy);
+        c.tTheta = fwClamp(c.tTheta - dx * 0.0062, -1.15, 1.15);
+        c.tPhi = fwClamp(c.tPhi - dy * 0.0052, 0.62, 1.2);
+        if (dragStart.moved > 7) hideCamHint();
+      } else if (ptrs.size === 2 && pinchDist > 0) {
+        const vals = Array.from(ptrs.values());
+        const d = Math.hypot(vals[0].x - vals[1].x, vals[0].y - vals[1].y);
+        c.tZoom = fwClamp(pinchZoom * pinchDist / Math.max(24, d), 0.62, 1.34);
+        hideCamHint();
+      }
+    });
+    const onUp = function(e){
+      const ds = dragStart;
+      ptrs.delete(e.pointerId);
+      if (ptrs.size < 2) pinchDist = 0;
+      if (ptrs.size === 0) {
+        dragStart = null;
+        if (ds && ds.moved <= 7 && performance.now() - ds.t < 480) {
+          const pi = hitFarmPlot(e.clientX, e.clientY);
+          if (pi >= 0) { sfx('pop'); onPlot(pi); }
+        }
+      }
+    };
+    cv.addEventListener('pointerup', onUp);
+    cv.addEventListener('pointercancel', function(e){ ptrs.delete(e.pointerId); dragStart = null; pinchDist = 0; });
+    cv.addEventListener('wheel', function(e){
+      e.preventDefault();
+      c.tZoom = fwClamp(c.tZoom * (1 + e.deltaY * 0.0011), 0.62, 1.34);
+      hideCamHint();
+    }, { passive: false });
+    cv.addEventListener('dblclick', function(){
+      c.tTheta = -0.34; c.tPhi = 0.93; c.tZoom = 1;
+    });
+  }
+
+  function hitFarmPlot(cx, cy){
+    if (!FARM.ready) return -1;
+    const rect = FARM.canvas.getBoundingClientRect();
+    if (cx < rect.left || cx > rect.right || cy < rect.top || cy > rect.bottom) return -1;
+    const cam = FARM.camera, v = FARM.tmpV;
+    const proj = function(wx, wy, wz, out){
+      v.set(wx, wy, wz).project(cam);
+      out[0] = (v.x * 0.5 + 0.5) * rect.width;
+      out[1] = (-v.y * 0.5 + 0.5) * rect.height;
+    };
+    const p0 = [0, 0], p1 = [0, 0], p4 = [0, 0];
+    proj(FARM.plotWorld[0].x, 0.4, FARM.plotWorld[0].z, p0);
+    proj(FARM.plotWorld[1].x, 0.4, FARM.plotWorld[1].z, p1);
+    proj(FARM.plotWorld[4].x, 0.4, FARM.plotWorld[4].z, p4);
+    const cell = Math.max(14, (Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) + Math.hypot(p4[0] - p0[0], p4[1] - p0[1])) / 2);
+    const px = cx - rect.left, py = cy - rect.top;
+    let best = -1, bestD = cell * 0.74;
+    const tmp = [0, 0];
+    for (let i = 0; i < 16; i++) {
+      const p = state.plots[i], w = FARM.plotWorld[i];
+      let lift = 0.42;
+      if (p && !p.locked && p.crop) lift = p.progress >= 1 ? 1.05 : 0.78;
+      proj(w.x, lift, w.z, tmp);
+      const d = Math.hypot(px - tmp[0], py - tmp[1]);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
 
   /* ================= 启动 ================= */
   function boot(){
@@ -2147,13 +3674,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     ensureNeighbor(now);
 
     buildPlotGrid();
+    initFarm3D();
     bindEvents();
     switchTab('farm');
     tick();
     setInterval(tick, 250);
     setInterval(rotateTip, 6500);
-    setInterval(spawnPetal, 720);
-    [300, 800, 1300].forEach(ms => setTimeout(spawnPetal, ms));
     tipLine.textContent = TIPS[0];
 
     if (!state.guideSeen) {
@@ -2170,7 +3696,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
   window.__farm = {
     getState: function(){ return state; },
     renderCurrent: renderCurrent,
-    tick: tick
+    tick: tick,
+    three: THREE,
+    FARM: FARM
   };
 })();
 </script>
