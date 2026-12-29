@@ -485,7 +485,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 
 /* ========== 3D 农场 ========== */
 .view-farm{background:#8ecf7a;}
-#farm3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0;cursor:grab;outline:none;}
+#farm3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0;cursor:grab;outline:none;filter:saturate(.9) contrast(.965);}
 #farm3d:active{cursor:grabbing;}
 .farm-vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 85% at 50% 42%,rgba(0,0,0,0) 56%,rgba(18,34,8,.30) 100%);}
 .plot-marks{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;}
@@ -2341,11 +2341,11 @@ for (const u of [
   const SKY_KEYS = [
     [0.0,  '#0a1738', '#223768', '#9fb8ff'],
     [4.6,  '#12204a', '#3b3f72', '#a9b6ff'],
-    [5.8,  '#4a6db5', '#ffb27a', '#ffd2a0'],
-    [7.2,  '#4a9ceb', '#c8ecff', '#fff2d4'],
-    [12.0, '#3a90e8', '#b5e2ff', '#fff8e2'],
-    [16.5, '#4a95e2', '#d5ebff', '#ffeac6'],
-    [18.3, '#5a5fa8', '#ff9a68', '#ffb680'],
+    [5.8,  '#5a70a8', '#f0aa86', '#ffd2a8'],
+    [7.2,  '#6394c8', '#e3ecf0', '#fbf2de'],
+    [12.0, '#6a9bc9', '#dde8ec', '#fcf4e2'],
+    [16.5, '#7096be', '#ece4d4', '#f9e2c2'],
+    [18.3, '#6e6ba0', '#eda986', '#f9bd94'],
     [19.8, '#1a2457', '#4a4075', '#9aa8e8'],
     [21.5, '#0a1738', '#223768', '#9fb8ff'],
     [24.0, '#0a1738', '#223768', '#9fb8ff']
@@ -2370,7 +2370,7 @@ for (const u of [
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -2635,21 +2635,21 @@ for (const u of [
   /* ---------- 地形 / 水面 ---------- */
   function grassTexture(){
     return makeCanvasTex(512, 512, function(x){
-      x.fillStyle = '#7fbe5c'; x.fillRect(0, 0, 512, 512);
-      const cols = ['#6fa94f', '#93d06b', '#78b558', '#a0d878', '#699f4a', '#8cc864', '#b3de7e'];
-      for (let i = 0; i < 260; i++) {
-        x.fillStyle = cols[i % cols.length]; x.globalAlpha = 0.24 + srand() * 0.3;
-        const px = srand() * 512, py = srand() * 512, r = 14 + srand() * 54;
+      x.fillStyle = '#8bbf72'; x.fillRect(0, 0, 512, 512);
+      const cols = ['#7fae68', '#9ac57e', '#88b672', '#a6cd8b', '#7ba766', '#94bf7c', '#afd193'];
+      for (let i = 0; i < 230; i++) {
+        x.fillStyle = cols[i % cols.length]; x.globalAlpha = 0.12 + srand() * 0.16;
+        const px = srand() * 512, py = srand() * 512, r = 18 + srand() * 60;
         x.beginPath(); x.ellipse(px, py, r, r * 0.55, srand() * 3.14, 0, 6.3); x.fill();
       }
       x.globalAlpha = 1;
-      for (let i = 0; i < 5200; i++) {
-        x.fillStyle = srand() < 0.5 ? 'rgba(52,104,40,.44)' : 'rgba(186,236,140,.5)';
-        x.fillRect(srand() * 512, srand() * 512, 1.6, 4 + srand() * 6);
+      for (let i = 0; i < 3600; i++) {
+        x.fillStyle = srand() < 0.5 ? 'rgba(62,100,50,.20)' : 'rgba(202,230,170,.22)';
+        x.fillRect(srand() * 512, srand() * 512, 1.6, 4 + srand() * 5);
       }
-      for (let i = 0; i < 46; i++) {
-        x.fillStyle = srand() < 0.5 ? 'rgba(255,246,170,.6)' : 'rgba(255,255,255,.55)';
-        x.beginPath(); x.arc(srand() * 512, srand() * 512, 1.4 + srand() * 1.5, 0, 6.3); x.fill();
+      for (let i = 0; i < 22; i++) {
+        x.fillStyle = srand() < 0.5 ? 'rgba(255,248,206,.34)' : 'rgba(255,255,255,.30)';
+        x.beginPath(); x.arc(srand() * 512, srand() * 512, 1.6 + srand() * 1.4, 0, 6.3); x.fill();
       }
     });
   }
@@ -2694,7 +2694,7 @@ for (const u of [
   function buildTerrain3D(){
     const scene = FARM.scene;
     const gtex = grassTexture(); gtex.repeat.set(78, 78);
-    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, bumpMap: gtex, bumpScale: 0.4, roughness: 0.96, metalness: 0, vertexColors: true });
+    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, bumpMap: gtex, bumpScale: 0.14, roughness: 0.97, metalness: 0, vertexColors: true });
 
     /* 一整片连绵的草原：近处平坦，往外缓缓隆起成草坡，一直铺进雾里（不再是浮在水上的圆盘小岛） */
     const geo = new THREE.PlaneGeometry(320, 320, 140, 140);
@@ -2713,7 +2713,7 @@ for (const u of [
       /* 山坡明暗：山谷压深、山脊提亮，再加一点大块草色斑驳，让远处的坡有立体感 */
       const patch = 0.5 + 0.32 * Math.sin(vx * 0.31 + 1.1) * Math.sin(vz * 0.27 + 0.5) + 0.18 * Math.sin((vx + vz) * 0.17 + 2.2);
       const lift = Math.min(1, Math.max(0, (hh - 0.6) / 6.2));
-      const k1 = 0.72 + 0.34 * lift + 0.16 * (patch - 0.5);
+      const k1 = 0.80 + 0.24 * lift + 0.12 * (patch - 0.5);
       tc.setRGB(k1, k1, k1 * 0.99).lerp(cFar, f * 0.8);
       col[i * 3] = tc.r; col[i * 3 + 1] = tc.g; col[i * 3 + 2] = tc.b;
     }
@@ -2809,72 +2809,77 @@ for (const u of [
     if (FARM.tex) return;
     const T = {};
     T.wood = makeCanvasTex(128, 128, function(x){
-      x.fillStyle = '#efe4cf'; x.fillRect(0, 0, 128, 128);
-      for (let i = 0; i < 46; i++) {
+      x.fillStyle = '#ece2d2'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 40; i++) {
         const px = srand() * 128;
-        x.strokeStyle = srand() < 0.5 ? 'rgba(112,74,38,.22)' : 'rgba(255,248,232,.38)';
-        x.lineWidth = 0.8 + srand() * 1.8;
+        x.strokeStyle = srand() < 0.5 ? 'rgba(110,80,50,.13)' : 'rgba(255,250,240,.22)';
+        x.lineWidth = 1 + srand() * 2.2;
         x.beginPath(); x.moveTo(px + sr(-3, 3), 0); x.bezierCurveTo(px + sr(-8, 8), 42, px + sr(-8, 8), 86, px + sr(-4, 4), 128); x.stroke();
       }
-      for (let k = 0; k < 4; k++) {
-        x.strokeStyle = 'rgba(100,64,32,.3)'; x.lineWidth = 1.2;
+      for (let k = 0; k < 3; k++) {
+        x.strokeStyle = 'rgba(104,74,44,.16)'; x.lineWidth = 1.4;
         x.beginPath(); x.ellipse(srand() * 128, srand() * 128, 3 + srand() * 3.5, 1.8 + srand() * 2, srand() * 3, 0, 6.3); x.stroke();
       }
     });
     T.roof = makeCanvasTex(128, 128, function(x){
-      x.fillStyle = '#f6e8e0'; x.fillRect(0, 0, 128, 128);
-      const rows = 8, cols = 8, rh = 128 / rows, cw = 128 / cols;
+      x.fillStyle = '#f2e7df'; x.fillRect(0, 0, 128, 128);
+      const rows = 6, cols = 6, rh = 128 / rows, cw = 128 / cols;
       for (let r = 0; r < rows; r++) {
         for (let c = -1; c <= cols; c++) {
           const x0 = c * cw + (r % 2) * cw * 0.5, y0 = r * rh;
           const gr = x.createLinearGradient(0, y0, 0, y0 + rh);
-          gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.66, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(84,36,26,.46)');
-          x.fillStyle = gr; x.fillRect(x0 + 0.8, y0, cw - 1.6, rh);
-          x.fillStyle = 'rgba(80,30,22,.42)'; x.fillRect(x0, y0 + rh - 1.6, cw, 1.6);
-          x.fillStyle = 'rgba(90,36,26,.3)'; x.fillRect(x0, y0, 1.5, rh);
+          gr.addColorStop(0, 'rgba(255,255,255,.30)'); gr.addColorStop(0.68, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(84,40,30,.26)');
+          x.fillStyle = gr; x.fillRect(x0 + 1, y0, cw - 2, rh);
+          x.fillStyle = 'rgba(80,34,26,.22)'; x.fillRect(x0, y0 + rh - 2, cw, 2);
         }
       }
     });
     T.plaster = makeCanvasTex(128, 128, function(x){
-      x.fillStyle = '#fbf6ec'; x.fillRect(0, 0, 128, 128);
-      for (let i = 0; i < 420; i++) { x.fillStyle = srand() < 0.5 ? 'rgba(150,128,96,.15)' : 'rgba(255,255,255,.3)'; const r = 1 + srand() * 5; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.7, 0, 0, 6.3); x.fill(); }
+      x.fillStyle = '#faf5ec'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 320; i++) { x.fillStyle = srand() < 0.5 ? 'rgba(150,130,100,.08)' : 'rgba(255,255,255,.16)'; const r = 2 + srand() * 6; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.7, 0, 0, 6.3); x.fill(); }
     });
     T.leaf = makeCanvasTex(128, 128, function(x){
-      x.fillStyle = '#f1f5ea'; x.fillRect(0, 0, 128, 128);
-      const cs = ['rgba(70,110,60,.34)', 'rgba(255,255,240,.52)', 'rgba(48,86,44,.3)', 'rgba(200,230,150,.42)'];
-      for (let i = 0; i < 240; i++) { x.fillStyle = cs[i % 4]; const r = 3 + srand() * 7; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.62, srand() * 3.1, 0, 6.3); x.fill(); }
+      x.fillStyle = '#edf2e8'; x.fillRect(0, 0, 128, 128);
+      const cs = ['rgba(70,104,64,.20)', 'rgba(255,255,244,.26)', 'rgba(52,84,50,.16)', 'rgba(206,228,170,.22)'];
+      for (let i = 0; i < 150; i++) {
+        x.fillStyle = cs[i % 4];
+        const px = srand() * 128, py = srand() * 128, r = 5 + srand() * 11;
+        const gr = x.createRadialGradient(px, py, 1, px, py, r);
+        gr.addColorStop(0, x.fillStyle); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        x.fillStyle = gr; x.beginPath(); x.ellipse(px, py, r, r * 0.7, srand() * 3, 0, 6.3); x.fill();
+      }
     });
     T.stone = makeCanvasTex(128, 128, function(x){
-      x.fillStyle = '#f3efe6'; x.fillRect(0, 0, 128, 128);
-      for (let i = 0; i < 160; i++) { x.fillStyle = srand() < 0.55 ? 'rgba(96,88,74,.22)' : 'rgba(255,255,250,.4)'; const r = 2 + srand() * 9; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
-      for (let i = 0; i < 24; i++) { x.strokeStyle = 'rgba(90,82,70,.28)'; x.lineWidth = 1; x.beginPath(); const px = srand() * 128, py = srand() * 128; x.moveTo(px, py); x.lineTo(px + sr(-16, 16), py + sr(-10, 10)); x.stroke(); }
+      x.fillStyle = '#f2eee6'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 120; i++) { x.fillStyle = srand() < 0.55 ? 'rgba(98,90,78,.13)' : 'rgba(255,255,250,.22)'; const r = 3 + srand() * 10; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
+      for (let i = 0; i < 16; i++) { x.strokeStyle = 'rgba(92,84,72,.15)'; x.lineWidth = 1; x.beginPath(); const px = srand() * 128, py = srand() * 128; x.moveTo(px, py); x.lineTo(px + sr(-14, 14), py + sr(-8, 8)); x.stroke(); }
     });
     T.fert = makeCanvasTex(128, 128, function(x){
-      x.fillStyle = '#4a392a'; x.fillRect(0, 0, 128, 128);
-      const cs = ['rgba(96,74,50,.5)', 'rgba(30,22,14,.55)', 'rgba(132,104,70,.35)', 'rgba(70,52,34,.5)'];
-      for (let i = 0; i < 160; i++) { x.fillStyle = cs[i % 4]; const r = 3 + srand() * 11; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
-      for (let i = 0; i < 110; i++) { x.fillStyle = srand() < 0.5 ? 'rgba(196,166,110,.5)' : 'rgba(20,14,8,.6)'; const sz = 1 + srand() * 2; x.fillRect(srand() * 128, srand() * 128, sz, sz); }
+      x.fillStyle = '#4d3e30'; x.fillRect(0, 0, 128, 128);
+      const cs = ['rgba(96,78,58,.32)', 'rgba(34,26,18,.34)', 'rgba(128,104,76,.24)', 'rgba(72,56,40,.32)'];
+      for (let i = 0; i < 130; i++) { x.fillStyle = cs[i % 4]; const r = 4 + srand() * 12; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
+      for (let i = 0; i < 60; i++) { x.fillStyle = srand() < 0.5 ? 'rgba(186,160,112,.3)' : 'rgba(24,18,12,.35)'; const sz = 1 + srand() * 1.6; x.fillRect(srand() * 128, srand() * 128, sz, sz); }
     });
     T.ice = makeCanvasTex(128, 128, function(x){
       x.fillStyle = '#eefcfb'; x.fillRect(0, 0, 128, 128);
-      for (let i = 0; i < 26; i++) {
-        const px = srand() * 128, py = srand() * 128, r = 14 + srand() * 28;
-        x.fillStyle = srand() < 0.5 ? 'rgba(120,214,236,.3)' : 'rgba(255,255,255,.55)';
+      for (let i = 0; i < 20; i++) {
+        const px = srand() * 128, py = srand() * 128, r = 14 + srand() * 26;
+        x.fillStyle = srand() < 0.5 ? 'rgba(120,214,236,.22)' : 'rgba(255,255,255,.4)';
         x.beginPath(); x.moveTo(px, py - r); x.lineTo(px + r * 0.78, py); x.lineTo(px, py + r); x.lineTo(px - r * 0.78, py); x.closePath(); x.fill();
       }
     });
     FARM.tex = T;
     FARM.surfMap = {
-      '#b98a56': ['wood', 0.28], '#9a6d3f': ['wood', 0.28], '#a9743f': ['wood', 0.28], '#7d5330': ['wood', 0.28],
-      '#8a5a2f': ['wood', 0.3], '#c89a63': ['wood', 0.26], '#b07a45': ['wood', 0.28], '#8a5a36': ['wood', 0.26], '#6d4d2e': ['wood', 0.28],
-      '#c94b3b': ['roof', 0.34], '#a8382c': ['roof', 0.3],
-      '#f7ecd3': ['plaster', 0.22], '#f5ead2': ['plaster', 0.22],
-      '#3f7d46': ['leaf', 0.42], '#4a8c50': ['leaf', 0.42], '#569a58': ['leaf', 0.42],
-      '#5a9a4a': ['leaf', 0.4], '#6cae58': ['leaf', 0.4], '#4d8a41': ['leaf', 0.4], '#5d9f4b': ['leaf', 0.4], '#6eb35a': ['leaf', 0.4],
-      '#5a9e4a': ['leaf', 0.4], '#67ad52': ['leaf', 0.4], '#78bb5f': ['leaf', 0.4],
-      '#f2a6c0': ['leaf', 0.36], '#f7bfd3': ['leaf', 0.36], '#e58eae': ['leaf', 0.36],
-      '#bdb5a3': ['stone', 0.3], '#a8a091': ['stone', 0.3], '#b5ad9c': ['stone', 0.3], '#9f9787': ['stone', 0.3],
-      '#e7d6a6': ['stone', 0.26], '#dcc795': ['stone', 0.26], '#b0a898': ['stone', 0.28]
+      '#b98a56': ['wood', 0.16], '#9a6d3f': ['wood', 0.16], '#a9743f': ['wood', 0.16], '#7d5330': ['wood', 0.16],
+      '#8a5a2f': ['wood', 0.18], '#c89a63': ['wood', 0.15], '#b07a45': ['wood', 0.16], '#8a5a36': ['wood', 0.15], '#6d4d2e': ['wood', 0.16],
+      '#c94b3b': ['roof', 0.18], '#a8382c': ['roof', 0.16],
+      '#f7ecd3': ['plaster', 0.1], '#f5ead2': ['plaster', 0.1],
+      '#3f7d46': ['leaf', 0.2], '#4a8c50': ['leaf', 0.2], '#569a58': ['leaf', 0.2],
+      '#5a9a4a': ['leaf', 0.2], '#6cae58': ['leaf', 0.2], '#4d8a41': ['leaf', 0.2], '#5d9f4b': ['leaf', 0.2], '#6eb35a': ['leaf', 0.2],
+      '#5a9e4a': ['leaf', 0.2], '#67ad52': ['leaf', 0.2], '#78bb5f': ['leaf', 0.2],
+      '#f2a6c0': ['leaf', 0.18], '#f7bfd3': ['leaf', 0.18], '#e58eae': ['leaf', 0.18],
+      '#bdb5a3': ['stone', 0.16], '#a8a091': ['stone', 0.16], '#b5ad9c': ['stone', 0.16], '#9f9787': ['stone', 0.16],
+      '#e7d6a6': ['stone', 0.12], '#dcc795': ['stone', 0.12], '#b0a898': ['stone', 0.14]
     };
   }
 
@@ -2894,12 +2899,29 @@ for (const u of [
   }
   function addBlob(x, z, rx, rz){ const m = blobMesh(rx, rz); m.position.x = x; m.position.z = z; FARM.scene.add(m); return m; }
 
+  /* 统一色调：把高饱和的卡通色压成更柔和的绘本色（只作用于场景材质） */
+  const STYLE_MAP = {
+    '#3f7d46': '#4d7354', '#4a8c50': '#5b8160', '#569a58': '#6c916d', '#63a862': '#7da27c',
+    '#5a9a4a': '#6a8f5e', '#6cae58': '#7da26d', '#4d8a41': '#57794f', '#7dbd66': '#90b07f',
+    '#5a9e4a': '#719160', '#67ad52': '#7f9e6f', '#78bb5f': '#90ad7e', '#5d9f4b': '#709060', '#6eb35a': '#82a173',
+    '#4f9e44': '#6a8f5e', '#4f8f3a': '#5f7f52', '#55a54c': '#6a8a5e', '#6cb54d': '#82a26e', '#66b455': '#7b9c67', '#73b85a': '#86a673',
+    '#63ad4f': '#7d9c70', '#579a44': '#6c8c5e', '#4fa844': '#67875a', '#58b34c': '#719168',
+    '#f2a6c0': '#e7b2c0', '#f7bfd3': '#eec6d2', '#e58eae': '#d8a1b1', '#fbd3e0': '#f3d7de', '#ffe4ef': '#f7ecf0', '#ffd7e6': '#f2d9e2',
+    '#c94b3b': '#b25a4a', '#a8382c': '#93463c', '#b06a4a': '#a2705c', '#8f5238': '#7f5a4c',
+    '#8a5a2f': '#7f5e45', '#a9743f': '#9c7b58', '#7d5330': '#6f553f', '#b07a45': '#a27f59', '#c89a63': '#b69470',
+    '#b98a56': '#ac8a65', '#9a6d3f': '#8a6e54', '#8a5a36': '#7d5d44', '#6d4d2e': '#624837',
+    '#f7ecd3': '#f0e4cd', '#f5ead2': '#ede0c8', '#fff8ec': '#f7f0e3', '#fff6e8': '#f5eee1',
+    '#e33b32': '#c94c42', '#bdb5a3': '#b7afa1', '#a8a091': '#a49c8f', '#b5ad9c': '#b1a99a', '#9f9787': '#979082',
+    '#e3d09a': '#dfcfa3', '#e7d6a6': '#e2d2a7', '#dcc795': '#d7c39a', '#e8d29c': '#e0cea2', '#e6ab60': '#dca76a'
+  };
   function fwMat(color, opt){
-    const key = color + (opt ? JSON.stringify(opt) : '');
+    const orig = String(color).toLowerCase();
+    const col = STYLE_MAP[orig] || color;
+    const key = col + (opt ? JSON.stringify(opt) : '');
     let m = FARM.matCache[key];
     if (!m) {
-      const o = Object.assign({ color: color, roughness: 0.78, metalness: 0 }, opt || {});
-      const d = (!opt && FARM.surfMap) ? FARM.surfMap[String(color).toLowerCase()] : null;
+      const o = Object.assign({ color: col, roughness: 0.84, metalness: 0 }, opt || {});
+      const d = (!opt && FARM.surfMap) ? FARM.surfMap[orig] : null;
       if (d && FARM.tex && FARM.tex[d[0]]) { o.map = FARM.tex[d[0]]; o.bumpMap = FARM.tex[d[0]]; o.bumpScale = d[1]; }
       m = new THREE.MeshStandardMaterial(o);
       FARM.matCache[key] = m;
@@ -2932,8 +2954,8 @@ for (const u of [
 
     const goldTex = soilTexture('gold');
     const darkTex = soilTexture('dark');
-    FARM.goldSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: goldTex, bumpMap: goldTex, bumpScale: 0.32, roughness: 0.94 });
-    FARM.darkSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: darkTex, bumpMap: darkTex, bumpScale: 0.32, roughness: 0.98 });
+    FARM.goldSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: goldTex, bumpMap: goldTex, bumpScale: 0.18, roughness: 0.95 });
+    FARM.darkSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: darkTex, bumpMap: darkTex, bumpScale: 0.18, roughness: 0.98 });
     FARM.furrowMat = new THREE.MeshStandardMaterial({ color: '#e6ab60', roughness: 0.95 });
 
     const slabGeo = makeSlabGeo(1.72, 1.72, 0.24, 0.25, 0.075);
@@ -3544,7 +3566,7 @@ for (const u of [
 
   function makePond3D(){
     const g = new THREE.Group(); g.position.set(6.0, 0, 2.6);
-    const pondMat = new THREE.MeshStandardMaterial({ color: '#4aa8d2', roughness: 0.12, metalness: 0.2, emissive: '#1a5d86', emissiveIntensity: 0.2, transparent: true, opacity: 0.94 });
+    const pondMat = new THREE.MeshStandardMaterial({ color: '#63a3b6', roughness: 0.16, metalness: 0.15, emissive: '#1c586c', emissiveIntensity: 0.18, transparent: true, opacity: 0.94 });
     FARM.pondMat = pondMat;
     const sandBase = new THREE.Mesh(new THREE.CircleGeometry(2.15, 26), fwMat('#e3d09a', { roughness: 1 }));
     sandBase.rotation.x = -Math.PI / 2; sandBase.scale.set(1, 0.76, 1); sandBase.position.y = 0.015; sandBase.receiveShadow = true; g.add(sandBase);
@@ -3664,8 +3686,8 @@ for (const u of [
     tufts.count = placed;
     FARM.scene.add(tufts);
 
-    const fCols = ['#ff8aa4', '#ffd35c', '#ffffff', '#c39bff', '#ff9e6b', '#8ec5ff'];
-    const FN = 170;
+    const fCols = ['#eda4b2', '#efd394', '#f6f2e7', '#c7b5e0', '#eeb594', '#a9c6dd'];
+    const FN = 116;
     const stems = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.018, 0.022, 0.3, 5), fwMat('#579a44', { roughness: 0.9 }), FN);
     const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 7, 6), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.7 }), FN);
     const col = new THREE.Color();
@@ -3963,7 +3985,7 @@ for (const u of [
     if (FARM.ridgeMat) FARM.ridgeMat.color.setRGB(1, 1, 1).lerp(FARM.ridgeNight, sky.nightF);
 
     FARM.sun.position.set(sky.sunDir.x * 26, Math.max(1.5, sky.sunDir.y * 26), sky.sunDir.z * 26 + 2);
-    FARM.sun.intensity = 2.15 * sky.dayF;
+    FARM.sun.intensity = 1.9 * sky.dayF;
     FARM.sun.color.copy(sky.light);
     FARM.sun.visible = sky.dayF > 0.02;
 
@@ -3973,9 +3995,9 @@ for (const u of [
 
     FARM.hemi.color.copy(sky.top).lerp(FARM.tmpC1, 0.35);
     FARM.hemi.groundColor.set('#7c9a5b').lerp(new THREE.Color('#2c3a55'), sky.nightF);
-    FARM.hemi.intensity = 0.32 + 0.85 * sky.dayF;
-    FARM.ambient.intensity = 0.10 + 0.10 * sky.dayF;
-    if (FARM.fill) { FARM.fill.intensity = 0.46 * sky.dayF; FARM.fill.visible = sky.dayF > 0.02; }
+    FARM.hemi.intensity = 0.42 + 0.72 * sky.dayF;
+    FARM.ambient.intensity = 0.12 + 0.10 * sky.dayF;
+    if (FARM.fill) { FARM.fill.intensity = 0.34 * sky.dayF; FARM.fill.visible = sky.dayF > 0.02; }
 
     FARM.sunDisc.position.copy(sky.sunDir).multiplyScalar(186);
     FARM.sunDisc.lookAt(0, 0, 0);
