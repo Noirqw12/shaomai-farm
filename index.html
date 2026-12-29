@@ -536,6 +536,202 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .app[data-phase="night"] .sky-veil{opacity:.22;}
 .app[data-phase="dusk"] .sky-veil{filter:hue-rotate(-28deg) saturate(1.15);opacity:.8;}
 @media (prefers-reduced-motion: reduce){.sky-veil .vc{animation:none;}}
+
+/* ============================================================
+   田园手游皮肤：木质 + 藤蔓 + 暖奶油色
+   ============================================================ */
+:root{
+  --wd-hi:#f3cf9c; --wd-1:#dfa769; --wd-2:#c38a50; --wd-3:#a56b39; --wd-4:#7d4d24;
+  --wd-edge:#f9e3b8; --wd-line:#b47a44;
+  --cr-1:#fffbf1; --cr-2:#fdf3df; --cr-3:#f4e3c2; --cr-line:#e5ca97;
+  --lf-1:#96cf63; --lf-2:#63a94b; --lf-3:#3e7f37; --lf-bg:#e8f4d4;
+  --berry:#ef5a48;
+}
+/* ---------- 顶部 HUD：奶油木框名片 + 金币/钻石胶囊 ---------- */
+.hud{align-items:flex-start;gap:6px;padding:10px 10px 0;}
+.profile-card{position:relative;display:flex;align-items:center;gap:7px;padding:6px 14px 6px 55px;min-height:54px;border-radius:20px;
+  background:linear-gradient(180deg,var(--cr-1) 0%,var(--cr-2) 58%,var(--cr-3) 100%);
+  border:3px solid var(--wd-line);
+  box-shadow:0 3px 0 #72451f,0 6px 12px rgba(40,20,5,.28),inset 0 0 0 2px #fffaf0,inset 0 -3px 0 rgba(190,140,80,.25);
+  min-width:0;overflow:visible;}
+.profile-card::after{content:"🌿";position:absolute;right:-9px;top:-11px;font-size:15px;transform:rotate(32deg) scaleX(-1);filter:drop-shadow(0 1px 1px rgba(40,25,5,.3));pointer-events:none;}
+.avatar{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 34% 28%,#fff3b8 0%,#ffd35e 46%,#f0a733 78%,#d8861f 100%);
+  border:2.5px solid #fff8e4;
+  box-shadow:0 0 0 2.5px #c18a52,0 3px 6px rgba(60,30,5,.35),inset 0 -4px 6px rgba(170,95,10,.35);
+  font-size:23px;flex:none;}
+.avatar .av-sun{line-height:1;filter:drop-shadow(0 1px 1px rgba(120,60,0,.35));}
+.avatar .av-leaf{position:absolute;right:-5px;top:-5px;width:13px;height:13px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#a7dd75,#4f973f);border:1.5px solid #fff8e4;transform:rotate(-18deg);box-shadow:0 1px 2px rgba(30,60,15,.35);}
+.p-info{min-width:0;}
+.p-row{gap:4px;}
+.p-row b{font-size:14px;color:#5a3817;text-shadow:0 1px 0 #fff8e8;letter-spacing:.6px;}
+.lv-star{font-size:9.5px;font-weight:900;color:#fff8e8;background:linear-gradient(180deg,#e9a04c 0%,#c97a2c 100%);padding:1px 7px;border-radius:99px;border:1.5px solid #fff3d8;text-shadow:0 1px 0 rgba(110,55,5,.5);box-shadow:0 1.5px 0 rgba(120,64,16,.45);}
+.title-chip{font-size:9px;color:#3e7a36;background:var(--lf-bg);padding:1px 6px;border-radius:99px;font-weight:800;border:1px solid #d3e8b8;}
+.xp-wrap{gap:5px;margin-top:4px;}
+.xpbar{width:94px;height:13px;background:#eddab6;border-radius:99px;overflow:hidden;border:2px solid #fffaf0;box-shadow:inset 0 2px 3px rgba(110,68,26,.35),0 1px 0 rgba(120,75,30,.35);}
+.xpbar i{background:linear-gradient(180deg,#c4ee78 0%,#7cc957 55%,#56a847 100%);border-radius:99px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35);position:relative;}
+.xpbar i::after{content:"";position:absolute;inset:1px 3px auto 3px;height:3px;border-radius:99px;background:rgba(255,255,255,.45);}
+.xp-text{font-size:9.5px;color:#7a5226;font-weight:900;text-shadow:0 1px 0 #fff8e8;white-space:nowrap;}
+.res-col{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none;}
+.coin-pill,.dia-pill{display:flex;align-items:center;gap:5px;padding:3px 11px 3px 5px;border-radius:99px;font-weight:900;font-size:13px;line-height:1.25;
+  background:linear-gradient(180deg,#fffaf0 0%,#fae9c4 100%);
+  border:2.5px solid #bb8349;
+  box-shadow:0 2.5px 0 #7b4b21,0 4px 8px rgba(40,20,5,.22),inset 0 0 0 1.5px #fffaf0;
+  color:#7a4a12;white-space:nowrap;}
+.coin-pill{font-size:13px;}
+.coin-pill .coin-ico,.dia-pill .dia-ico{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;}
+.coin-pill .coin-ico{background:radial-gradient(circle at 35% 30%,#fff6c8,#ffd257 60%,#e29a22);box-shadow:inset 0 -2px 0 rgba(150,85,0,.35),0 1px 0 rgba(120,70,10,.35);}
+.dia-pill .dia-ico{background:radial-gradient(circle at 35% 30%,#e6f8ff,#9bd9f2 60%,#5ea9d6);box-shadow:inset 0 -2px 0 rgba(20,80,120,.35),0 1px 0 rgba(20,70,110,.35);}
+.dia-pill{color:#1f6a95;border-color:#7ca9c4;box-shadow:0 2.5px 0 #44728d,0 4px 8px rgba(20,50,70,.2),inset 0 0 0 1.5px #f7fcff;}
+.dia-pill.bump{animation:coinBump .4s ease-out;}
+
+/* ---------- 右上：圆形木牌（设置/音效） ---------- */
+.side-fabs{top:80px;right:8px;gap:7px;}
+.fab .fab-ic{position:relative;width:40px;height:40px;border-radius:50%;font-size:18px;
+  background:radial-gradient(circle at 50% 48%,#fff9e9 0 30%,#f6e4c1 38%,#d9a268 47%,#bd8248 70%,#9d6432 100%);
+  border:2.5px solid #f8e2b8;
+  box-shadow:0 3px 0 #6e4320,0 5px 9px rgba(40,20,5,.3),inset 0 2px 2px rgba(255,242,214,.5),inset 0 -4px 5px rgba(78,40,10,.35);}
+.fab .fab-ic::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1.5px dashed rgba(150,98,48,.32);pointer-events:none;}
+.fab .fab-tx{font-size:9.5px;font-weight:900;color:#613d18;background:linear-gradient(180deg,#fff7e6,#f1dcb3);border:1.5px solid #b9824a;border-radius:99px;padding:0 7px;margin-top:-5px;position:relative;z-index:1;text-shadow:none;box-shadow:0 1px 0 rgba(80,45,15,.35);}
+
+/* ---------- 右侧折叠入口：牧场/餐厅/宠物/装扮/好友 ---------- */
+.fun-rail{position:absolute;right:8px;top:204px;z-index:9;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.fun-btn{position:relative;display:flex;flex-direction:column;align-items:center;}
+.fun-btn .fun-ic{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1;
+  background:radial-gradient(circle at 34% 28%,#fff9e9 0 34%,#f6e4c1 42%,#dba469 52%,#b97e45 78%,#9a6231 100%);
+  border:2px solid #f8e2b8;
+  box-shadow:0 2.5px 0 #6e4320,0 4px 7px rgba(40,20,5,.26),inset 0 2px 2px rgba(255,242,214,.5),inset 0 -3px 4px rgba(78,40,10,.32);}
+.fun-btn:active .fun-ic{transform:translateY(2px);box-shadow:0 1px 0 #6e4320;}
+.fun-btn .fun-tx{margin-top:-4px;position:relative;z-index:1;font-size:9px;font-weight:900;color:#5f3c17;background:linear-gradient(180deg,#fff7e6,#f1dcb3);border:1.5px solid #bd8850;padding:0 5px;border-radius:99px;box-shadow:0 1px 0 rgba(80,45,15,.32);white-space:nowrap;}
+.fun-btn .new-tag{position:absolute;top:-4px;right:-5px;background:linear-gradient(180deg,#a7dd75,#5aa247);color:#fff;font-size:7.5px;font-weight:900;line-height:13px;padding:0 4px;border-radius:99px;border:1.5px solid #fff8e4;box-shadow:0 1px 2px rgba(30,60,15,.35);z-index:2;}
+.qdot.fdot{top:-3px;right:-3px;min-width:15px;height:15px;font-size:8px;line-height:12px;padding:0 3px;}
+
+/* ---------- 底部快捷操作：木牌圆盘 ---------- */
+.farm-bottom{padding:30px 10px 4px;background:linear-gradient(180deg,rgba(255,247,228,0) 0%,rgba(255,246,224,.42) 24%,rgba(255,245,222,.86) 56%,rgba(255,244,220,.97) 100%);}
+.quickbar{gap:5px;margin-bottom:7px;align-items:flex-end;}
+.qbtn{position:relative;}
+.qbtn .q-ic{width:44px;height:44px;border-radius:50%;font-size:20px;
+  background:radial-gradient(circle at 50% 50%,#fffaf0 0 36%,#f9e9c8 44%,#e2b177 53%,#c58c52 76%,#a06733 100%);
+  border:2.5px solid #f9e3b9;
+  box-shadow:0 3px 0 #6f4420,0 6px 10px rgba(45,22,4,.3),inset 0 2px 2px rgba(255,244,218,.55),inset 0 -4px 5px rgba(84,44,12,.32);}
+.qbtn .q-ic::after{content:"";position:absolute;inset:2.5px;border-radius:50%;border:1px dashed rgba(160,105,52,.3);pointer-events:none;}
+.qbtn:active .q-ic{transform:translateY(2px) scale(.97);box-shadow:0 1px 0 #6f4420;}
+.qbtn .q-tx{margin-top:-6px;font-size:10px;font-weight:900;color:#5e3b16;background:linear-gradient(180deg,#fff8e8 0%,#f4e0b9 100%);border:1.5px solid #bd864d;padding:1px 6px;border-radius:99px;box-shadow:0 1.5px 0 rgba(90,50,20,.35);white-space:nowrap;}
+.qdot{top:-3px;right:-1px;z-index:2;min-width:17px;height:17px;padding:0 4px;font-size:9px;line-height:14px;color:#fff;
+  background:radial-gradient(circle at 34% 28%,#ff9d82 0%,#f05743 58%,#cf3b2b 100%);
+  border:1.5px solid #fff5de;box-shadow:0 1.5px 3px rgba(120,20,10,.4),inset 0 1px 1px rgba(255,255,255,.45);}
+
+/* ---------- 种子栏：木牌 + 绿叶边框 ---------- */
+.seed-dock{position:relative;display:flex;gap:6px;overflow-x:auto;padding:10px 12px 9px;margin:0 2px 4px;border-radius:18px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 2px,rgba(0,0,0,.045) 2px 4px,rgba(0,0,0,0) 4px 25px,rgba(0,0,0,.05) 25px 27px,rgba(0,0,0,0) 27px 46px),
+    linear-gradient(180deg,#dba468 0%,#c1884d 46%,#a26836 100%);
+  border:2.5px solid #f7ddb0;
+  box-shadow:0 3px 0 rgba(84,47,18,.78),0 6px 12px rgba(40,20,5,.26),inset 0 2px 0 rgba(255,238,206,.5),inset 0 -3px 0 rgba(70,36,10,.42);}
+.seed-dock::before{content:"🌿";position:absolute;left:1px;top:-11px;font-size:15px;transform:rotate(-32deg);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgba(30,40,10,.35));}
+.seed-dock::after{content:"🍃";position:absolute;right:3px;top:-10px;font-size:13px;transform:rotate(22deg) scaleX(-1);pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1px rgba(30,40,10,.35));}
+.seed-chip{flex:none;position:relative;display:flex;align-items:center;gap:4px;padding:4px 8px 4px 5px;border-radius:12px;font-size:11.5px;font-weight:800;color:#5a3a18;white-space:nowrap;
+  background:linear-gradient(180deg,#fffaf0 0%,#f8e8c8 100%);
+  border:2px solid #e8cc98;
+  box-shadow:0 2px 0 rgba(80,46,16,.45),inset 0 1px 0 #fff;
+  transition:transform .12s,box-shadow .12s,background .12s;}
+.seed-chip.selected{background:linear-gradient(180deg,#f8ffec 0%,#ddf4c2 100%);border-color:#5fa347;transform:translateY(-2px);
+  box-shadow:0 0 0 2px #fff9e8,0 0 0 4px #79b95a,0 4px 0 rgba(45,90,30,.42),inset 0 1px 0 #fff;}
+.seed-chip.selected::after{content:"✓";position:absolute;top:-9px;right:-7px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;line-height:1;
+  background:radial-gradient(circle at 35% 28%,#b4e784,#4f9a3e);border:1.5px solid #fffaf0;box-shadow:0 1px 3px rgba(30,70,20,.45);}
+.seed-chip .sc-count{background:#f0dfbe;border-radius:99px;padding:1px 6px;font-size:10px;color:#8a6a3e;}
+.seed-chip.selected .sc-count{background:#c9e9ae;color:#2f7d3c;}
+.seed-chip.goshop{border:2px dashed rgba(255,238,202,.82);background:rgba(255,247,228,.14);color:#fff6e2;box-shadow:none;text-shadow:0 1px 1px rgba(70,40,10,.55);}
+.tip-line{width:fit-content;max-width:100%;margin:0 auto 3px;padding:3px 11px;border-radius:99px;background:rgba(255,249,235,.78);border:1px solid rgba(210,170,110,.55);font-size:10.5px;color:#6b4b26;font-weight:800;text-align:center;line-height:1.45;box-shadow:0 1px 3px rgba(80,50,15,.12);}
+
+/* ---------- 底部主导航：木质托盘 ---------- */
+.tabbar{position:relative;display:flex;flex:none;z-index:20;border-radius:20px 20px 0 0;padding:10px 6px calc(6px + env(safe-area-inset-bottom));
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 2px,rgba(0,0,0,.04) 2px 4px,rgba(0,0,0,0) 4px 22px,rgba(0,0,0,.055) 22px 24px,rgba(0,0,0,0) 24px 46px),
+    linear-gradient(180deg,#dfa76b 0%,#bf854c 36%,#9e6433 100%);
+  border-top:3.5px solid #f9e5bc;
+  box-shadow:0 -3px 0 rgba(92,52,18,.6),0 -10px 18px rgba(40,20,5,.26),inset 0 2px 0 rgba(255,238,206,.5),inset 0 -5px 9px rgba(70,36,10,.35);}
+.tabbar::before{content:"🌿";position:absolute;left:3px;top:-19px;font-size:17px;transform:rotate(-34deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(30,40,10,.35));}
+.tabbar::after{content:"🌿";position:absolute;right:3px;top:-19px;font-size:17px;transform:rotate(34deg) scaleX(-1);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(30,40,10,.35));}
+.tab{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 0 1px;font-size:10px;font-weight:900;color:#fbe9c8;letter-spacing:.4px;text-shadow:0 1px 1px rgba(70,38,10,.6);transition:color .15s,transform .15s;}
+.tab .ti{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;
+  background:radial-gradient(circle at 34% 28%,rgba(255,246,226,.36) 0%,rgba(255,240,210,.14) 55%,rgba(70,36,8,.22) 100%);
+  border:2px solid rgba(255,230,188,.62);
+  box-shadow:inset 0 2px 2px rgba(255,242,214,.3),0 2px 0 rgba(64,32,8,.42);
+  filter:none;opacity:.95;transition:transform .2s,box-shadow .2s,background .2s;}
+.tab.active{color:#fffaf0;}
+.tab.active .ti{background:radial-gradient(circle at 34% 28%,#fffdf4 0%,#fceccd 62%,#efd29c 100%);border-color:#fff8e4;transform:translateY(-7px) scale(1.1);
+  box-shadow:0 0 0 3px #77b357,0 0 0 5px #fff2cd,0 4px 0 rgba(60,35,10,.36),0 8px 12px rgba(40,20,5,.28);}
+.tab.active::after{content:"🌱";position:absolute;left:50%;top:-21px;transform:translateX(-50%) rotate(-10deg);font-size:13px;text-shadow:none;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(30,40,10,.35));}
+
+/* ---------- 通用页面：暖奶油纸 + 木框卡片 ---------- */
+.view:not(.view-farm){background:linear-gradient(180deg,#fbf3e2 0%,#f6ecd6 100%);}
+.page-head h2{color:#5a3a18;text-shadow:0 1px 0 #fff8e8;}
+.page-head p{color:#9a7f5a;}
+.seg{background:#efe0c2;border:2px solid #e2ca9c;box-shadow:inset 0 2px 3px rgba(120,78,30,.16);border-radius:16px;}
+.seg-btn{border-radius:12px;color:#8c6c42;}
+.seg-btn.active{background:linear-gradient(180deg,#fffbf1,#f9ead0);color:#a2620f;box-shadow:0 2px 0 rgba(120,70,20,.22);}
+.shop-row,.wh-top,.empty-box,.order-card,.album-progress,.stats-card{background:linear-gradient(180deg,#fffcf4 0%,#fcf3e1 100%);border:1.5px solid #ecd7ac;box-shadow:0 2px 0 rgba(150,105,50,.2),inset 0 1px 0 #fff;}
+.sr-icon,.wh-label,.oc-req,.st-grid>div,.act-btn,.fert-row{background:linear-gradient(180deg,#faf1dd,#f4e6c9);}
+.btn-primary{background:linear-gradient(180deg,#97d66c 0%,#62b250 52%,#499440 100%);border:2px solid #eaf8d4;box-shadow:0 4px 0 #2f7230,0 6px 10px rgba(30,70,20,.22);}
+.btn-ghost{background:linear-gradient(180deg,#f8eed9,#efdfc0);border:1.5px solid #e0c898;color:#72552f;}
+.oc-btn{background:linear-gradient(180deg,#8fd064 0%,#57a94a 55%,#428d3c 100%);border:2px solid #e8f7d2;box-shadow:0 3px 0 #2c7040;}
+.overlay{background:rgba(34,22,8,.52);}
+.modal{background:linear-gradient(180deg,#fffbf2 0%,#fbf1dd 100%);border-top:6px solid #cb9255;border-radius:28px 28px 0 0;box-shadow:inset 0 5px 0 #fff3d6,0 -10px 26px rgba(20,10,0,.25);}
+.m-title{color:#5a3a18;}
+.album-grid{gap:8px;}
+.album-card{background:linear-gradient(180deg,#f5ecd8,#efe2c6);border:1.5px solid #e6d3ab;}
+.album-card.found{background:linear-gradient(180deg,#fffdf6,#fcf4e2);border-color:#ecd7ac;box-shadow:0 2px 0 rgba(150,105,50,.18);}
+
+/* ---------- 新组件：成就/装扮概览/占位弹层/宠物/互助 ---------- */
+.album-prog-rows{display:flex;flex-direction:column;gap:7px;}
+.ap-row{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:#5a3a18;}
+.ap-row .ap-name{display:flex;align-items:center;gap:4px;min-width:66px;}
+.ap-row .ap-n{font-size:10px;color:#8a6e48;font-weight:800;min-width:44px;text-align:right;}
+.ap-row .bar{height:9px;background:#efe2c6;box-shadow:inset 0 1px 2px rgba(120,78,30,.22);}
+.ap-row .bar i.d1{background:linear-gradient(90deg,#ffe08a,#f2ab3d);}
+.ap-row .bar i.d2{background:linear-gradient(90deg,#a8e2f5,#5ea9d6);}
+.album-sec{display:flex;align-items:baseline;justify-content:space-between;margin:16px 4px 8px;}
+.album-sec b{font-size:14px;color:#5a3a18;letter-spacing:.4px;font-family:"ZCOOL KuaiLe",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+.album-sec span{font-size:10.5px;color:#9a7f5a;font-weight:800;}
+.album-card .ac-tag{font-size:9px;color:#a08a6a;margin-top:1px;}
+.album-card.found .ac-count{color:#2f7d3c;font-weight:800;}
+.farm-extra{display:flex;align-items:center;gap:8px;background:#f6ecd7;border:1.5px solid #e8d4aa;border-radius:14px;padding:8px 10px;margin:0 0 10px;}
+.farm-extra>div{flex:1;text-align:center;line-height:1.35;}
+.farm-extra span{display:block;font-size:9.5px;color:#9a7f5a;}
+.farm-extra b{font-size:12px;color:#4a3418;}
+.farm-extra .linkbtn{flex:none;white-space:nowrap;}
+.soon{text-align:center;}
+.soon-emoji{font-size:54px;line-height:1.15;filter:drop-shadow(0 4px 6px rgba(80,50,15,.25));animation:popIn .4s cubic-bezier(.2,1.6,.4,1);}
+.soon-ribbon{display:inline-block;font-size:11px;font-weight:900;color:#fff8e8;background:linear-gradient(180deg,#8ccb64,#5a9f47);padding:3px 12px;border-radius:99px;margin:2px 0 10px;border:1.5px solid #eaf8d4;box-shadow:0 2px 0 rgba(40,85,30,.4);}
+.soon-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 10px;}
+.soon-list span{font-size:11.5px;font-weight:800;color:#5a3a18;background:linear-gradient(180deg,#fffdf6,#f8ecd4);border:1.5px solid #e7d1a4;border-radius:99px;padding:5px 11px;box-shadow:0 1.5px 0 rgba(140,95,35,.2);}
+.m-hint{font-size:10.5px;color:#9a7f5a;margin:0 0 12px;line-height:1.6;}
+.pet-list{display:flex;flex-direction:column;gap:8px;margin-bottom:4px;}
+.pet-card{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,#fffdf6,#fbf2e0);border:1.5px solid #ecd7ac;border-radius:16px;padding:9px 10px;box-shadow:0 2px 0 rgba(150,105,50,.16);}
+.pet-card.locked{opacity:.82;}
+.pet-ava{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;flex:none;border:2px solid #fff6e2;box-shadow:inset 0 -3px 0 rgba(120,80,30,.12),0 1px 2px rgba(90,55,20,.18);}
+.pet-info{flex:1;min-width:0;}
+.pet-name{font-size:13px;font-weight:900;color:#4a3418;display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.pet-kind{font-size:9px;font-weight:800;color:#8a6a3e;background:#f1e3c4;padding:0 6px;border-radius:99px;}
+.pet-lv{font-size:9px;font-weight:900;color:#fff;background:linear-gradient(180deg,#f0a44f,#c97a2c);padding:0 6px;border-radius:99px;border:1px solid #fff3d8;}
+.pet-desc{font-size:10px;color:#96805e;line-height:1.45;margin-top:1px;}
+.pet-bar{height:7px;border-radius:99px;background:#efe2c6;overflow:hidden;margin-top:4px;box-shadow:inset 0 1px 2px rgba(120,78,30,.2);}
+.pet-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb0a0,#f26a62);border-radius:99px;}
+.pet-exp{font-size:9px;color:#a08a6a;margin-top:2px;font-weight:700;}
+.pet-btn{flex:none;font-size:10.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#f2b04e,#dd8a22);border:1.5px solid #fff0cf;border-radius:11px;padding:7px 8px;box-shadow:0 2px 0 #a96612;white-space:nowrap;}
+.pet-btn:active{transform:translateY(1px);box-shadow:0 1px 0 #a96612;}
+.pet-btn.adopt{background:linear-gradient(180deg,#8ccbe8,#5599c4);box-shadow:0 2px 0 #3a7399;color:#fff;}
+.pet-btn.off{background:#ece5d4;color:#a39a86;box-shadow:none;border-color:#e2d7bd;}
+.nb-help{width:100%;padding:10px 8px;border-radius:13px;font-size:12px;font-weight:900;color:#2f7d3c;background:linear-gradient(180deg,#f3fbe6,#def2c8);border:1.5px solid #b6dd94;box-shadow:0 2px 0 rgba(60,110,40,.25);margin:2px 0 10px;}
+.nb-help:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(60,110,40,.25);}
+.nb-help.done{color:#7e8f6c;background:#f0ecdf;border-color:#e0d6bd;box-shadow:none;}
+@media (max-height:720px){
+  .fun-rail{top:178px;gap:3px;}
+  .fun-btn .fun-ic{width:31px;height:31px;font-size:14px;}
+  .fun-btn .fun-tx{font-size:8.5px;}
+  .side-fabs{top:74px;gap:4px;}
+}
 </style>
 </head>
 <body>
@@ -543,7 +739,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 
   <header class="hud">
     <div class="profile-card">
-      <div class="avatar">🌻</div>
+      <div class="avatar"><span class="av-sun">🌻</span><i class="av-leaf"></i></div>
       <div class="p-info">
         <div class="p-row">
           <b>烧麦农场</b>
@@ -556,7 +752,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
         </div>
       </div>
     </div>
-    <div class="coin-pill"><span class="coin-ico">🪙</span><b id="coinText">150</b></div>
+    <div class="res-col">
+      <div class="coin-pill"><span class="coin-ico">🪙</span><b id="coinText">150</b></div>
+      <div class="dia-pill" id="diaPill"><span class="dia-ico">💎</span><b id="diaText">0</b></div>
+    </div>
   </header>
 
   <section class="view view-farm active" id="view-farm">
@@ -569,6 +768,13 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     <div class="side-fabs">
       <button class="fab" data-action="settings" aria-label="设置"><span class="fab-ic">⚙️</span><span class="fab-tx">设置</span></button>
       <button class="fab" id="btnSound" data-action="sound" aria-label="音效开关"><span class="fab-ic" id="soundIco">🔊</span><span class="fab-tx">音效</span></button>
+    </div>
+    <div class="fun-rail" aria-label="农场乐园">
+      <button class="fun-btn" data-action="sidefun" data-fun="ranch" aria-label="牧场"><span class="fun-ic">🐄</span><span class="fun-tx">牧场</span><span class="new-tag">新</span></button>
+      <button class="fun-btn" data-action="sidefun" data-fun="restaurant" aria-label="餐厅"><span class="fun-ic">🍳</span><span class="fun-tx">餐厅</span><span class="new-tag">新</span></button>
+      <button class="fun-btn" data-action="sidefun" data-fun="pets" aria-label="宠物"><span class="fun-ic">🐾</span><span class="fun-tx">宠物</span><span class="qdot fdot" id="petDot" style="display:none;">1</span></button>
+      <button class="fun-btn" data-action="sidefun" data-fun="decor" aria-label="装扮"><span class="fun-ic">🎀</span><span class="fun-tx">装扮</span></button>
+      <button class="fun-btn" data-action="sidefun" data-fun="friends" aria-label="好友"><span class="fun-ic">👋</span><span class="fun-tx">好友</span><span class="qdot fdot" id="funFriendDot" style="display:none;">8</span></button>
     </div>
     <div class="cam-hint" id="camHint">🔄 拖动旋转农场 · 双指 / 滚轮缩放</div>
     <div class="farm-bottom">
@@ -658,12 +864,33 @@ for (const u of [
 
   const DECORS = [
     { id:'flowers', name:'角落花坛', emoji:'🌷', price:300,  desc:'把农场点缀得更有生机' },
-    { id:'dog',     name:'看门小狗', emoji:'🐕', price:600,  desc:'忠实伙伴，守在农场边' },
+    { id:'kennel',  name:'小狗木屋', emoji:'🏠', price:800,  desc:'给小狗旺财搭一间遮风挡雨的小木屋' },
     { id:'pond',    name:'鸭子池塘', emoji:'🦆', price:900,  desc:'小鸭子嘎嘎叫，农场更有趣' },
-    { id:'tree',    name:'樱花树',   emoji:'🌸', price:1200, desc:'春天最美的风景' }
+    { id:'tree',    name:'樱花树',   emoji:'🌸', price:1200, desc:'春天最美的风景' },
+    { id:'fence',   name:'白木栅栏', emoji:'🪵', price:500,  desc:'农场西侧围一圈奶白尖头木栅栏，像绘本里的小院' },
+    { id:'bloom',   name:'缤纷花丛', emoji:'💐', price:600,  desc:'田边多一大簇彩色绣球花，蝴蝶最爱来' },
+    { id:'lamp',    name:'暖光路灯', emoji:'🏮', price:700,  desc:'夜里的农场多一盏暖黄色小路灯' },
+    { id:'bridge',  name:'小溪木桥', emoji:'🌉', price:1500, desc:'农场西南角多一条叮咚小溪和拱形小木桥' }
   ];
   const DECOR_MAP = {};
   DECORS.forEach(d => { DECOR_MAP[d.id] = d; });
+
+  /* 宠物：小狗旺财开局就住在农场，其他小伙伴用订单攒的钻石领养 */
+  const PETS = [
+    { id:'dog',    name:'旺财', kind:'小狗', emoji:'🐕', color:'#d9a05e', price:0,  desc:'农场看门犬，摸摸头会叼来零花钱，农场上直接点它也行' },
+    { id:'duck',   name:'嘎嘎', kind:'小鸭', emoji:'🦆', color:'#f2d264', price:3,  desc:'爱在池塘里划水的小黄鸭，嘎嘎叫得可响' },
+    { id:'cat',    name:'咪咪', kind:'小猫', emoji:'🐱', color:'#f2a35c', price:6,  desc:'慵懒的橘猫，喜欢趴在西边草地上晒太阳' },
+    { id:'rabbit', name:'团子', kind:'小兔', emoji:'🐰', color:'#f0e2d2', price:10, desc:'蹦蹦跳跳的奶白小兔，尾巴像棉花糖' }
+  ];
+  const PET_MAP = {};
+  PETS.forEach(p => { PET_MAP[p.id] = p; });
+  const PET_CD = 45000;
+  function petNeed(lv){ return 60 + lv * 30; }
+  function defaultPets(){
+    const o = {};
+    PETS.forEach(p => { o[p.id] = { owned: p.id === 'dog', lv: 1, exp: 0, lastPet: 0 }; });
+    return o;
+  }
 
   const TITLES = [[1,'见习农夫'],[3,'农场学徒'],[5,'勤劳园丁'],[7,'种植能手'],[10,'丰收达人'],[13,'金牌农夫'],[16,'农场大亨'],[20,'田园大师'],[24,'传奇庄主'],[28,'农场传奇']];
 
@@ -739,7 +966,11 @@ for (const u of [
     '💡 完成订单能拿金币和经验，别错过',
     '💡 离开以后，作物也会继续生长哦',
     '💡 Lv.5 解锁「管家」：自动浇水、自动收获、自动播种',
-    '💡 16 块地都开垦后，买拖拉机就能开垦农场南边的 8 块荒地'
+    '💡 16 块地都开垦后，买拖拉机就能开垦农场南边的 8 块荒地',
+    '💡 摸一摸小狗旺财，它会叼来零花钱：农场里直接点它，或点右侧「宠物」',
+    '💡 完成邻居订单能拿💎钻石，「宠物」里可以领养小鸭、小猫和小兔',
+    '💡 邻居家串门时还能帮 TA 浇水互助，拿经验和金币',
+    '💡 右侧「装扮」里能买栅栏、路灯、花丛、小桥，直接摆进 3D 农场'
   ];
 
   const MAX_LEVEL = 30;
@@ -784,6 +1015,10 @@ for (const u of [
   let tipIdx = 0;
   let audioCtx = null;
   let lastCoinShown = -1;
+  let lastDiaShown = -1;
+  let petsOpen = false;
+  let lastPetUi = 0;
+  let lastPetDotAt = 0;
   let lastAutoAt = 0;
   let lastFxSweep = 0;
 
@@ -795,6 +1030,7 @@ for (const u of [
       epoch: now,
       lastUpdate: now,
       coins: 150,
+      diamonds: 0,
       xp: 0,
       level: 1,
       seeds: { carrot: 4, cabbage: 2 },
@@ -804,9 +1040,10 @@ for (const u of [
       mach: { tractor: 0, sprinkler: 0, harvester: 0 },
       auto: { water: false, harvest: false, sow: false },
       decor: [],
+      pets: defaultPets(),
       orders: [],
       album: {},
-      stats: { planted: 0, harvested: 0, harvestedItems: 0, watered: 0, fertilized: 0, bugs: 0, stolen: 0, earned: 0, sold: 0 },
+      stats: { planted: 0, harvested: 0, harvestedItems: 0, watered: 0, fertilized: 0, bugs: 0, stolen: 0, helped: 0, petted: 0, earned: 0, sold: 0 },
       settings: { sound: true },
       selectedSeed: 'carrot',
       market: {},
@@ -849,7 +1086,20 @@ for (const u of [
     out.products = (s.products && typeof s.products === 'object') ? s.products : {};
     out.album = (s.album && typeof s.album === 'object') ? s.album : {};
     out.market = Object.assign({}, base.market, s.market || {});
-    out.decor = Array.isArray(s.decor) ? s.decor.filter(id => DECOR_MAP[id]) : [];
+    out.decor = Array.isArray(s.decor) ? s.decor.map(id => id === 'dog' ? 'kennel' : id).filter((id, i, a) => DECOR_MAP[id] && a.indexOf(id) === i) : [];
+    out.diamonds = (typeof s.diamonds === 'number' && isFinite(s.diamonds)) ? Math.max(0, Math.floor(s.diamonds)) : 0;
+    out.pets = defaultPets();
+    if (s.pets && typeof s.pets === 'object') {
+      PETS.forEach(function(p){
+        const v = s.pets[p.id];
+        if (v && typeof v === 'object') {
+          out.pets[p.id].owned = p.id === 'dog' ? true : !!v.owned;
+          out.pets[p.id].lv = Math.max(1, Math.round(v.lv || 1));
+          out.pets[p.id].exp = Math.max(0, Math.round(v.exp || 0));
+          out.pets[p.id].lastPet = (typeof v.lastPet === 'number') ? v.lastPet : 0;
+        }
+      });
+    }
     if (Array.isArray(s.plots) && s.plots.length >= BASE_PLOTS) {
       out.plots = s.plots.map(normalizePlot);
       while (out.plots.length < PLOT_TOTAL) out.plots.push({ locked: true });
@@ -862,7 +1112,15 @@ for (const u of [
     delete out.weather;   // 老存档里残留的天气字段，直接丢弃
     out.neighbors = (s.neighbors && typeof s.neighbors === 'object') ? s.neighbors : null;
     delete out.neighbor;  // 旧版单邻居字段
-    out.orders = (Array.isArray(s.orders) ? s.orders : []).map(o => (o && !FRIENDS.some(f => f.name === o.from)) ? Object.assign({}, o, { from: pickOne(FRIENDS).name }) : o);
+    out.orders = (Array.isArray(s.orders) ? s.orders : []).filter(o => o && Array.isArray(o.req) && o.req.length).map(function(o){
+      let od = o;
+      if (!FRIENDS.some(f => f.name === od.from)) od = Object.assign({}, od, { from: pickOne(FRIENDS).name });
+      if (typeof od.dia !== 'number') {
+        const rare = od.req.some(r => crop(r.crop) && crop(r.crop).lvl >= 14);
+        od = Object.assign({}, od, { dia: 1 + (rare ? 1 : 0) });
+      }
+      return od;
+    });
     if (typeof out.level !== 'number' || out.level < 1) out.level = 1;
     if (typeof out.xp !== 'number') out.xp = 0;
     if (typeof out.coins !== 'number') out.coins = 0;
@@ -1215,7 +1473,7 @@ for (const u of [
         '<span class="sc-count">×' + state.seeds[c.id] + '</span>' +
       '</button>'
     ).join('');
-    html += '<button class="seed-chip goshop" data-action="tab" data-tab="shop">＋ 买种子</button>';
+    html += '<button class="seed-chip goshop" data-action="tab" data-tab="shop">＋ 种子</button>';
     seedDock.innerHTML = html;
     seedDock.scrollLeft = sl;
   }
@@ -1228,6 +1486,16 @@ for (const u of [
       if (lastCoinShown >= 0) { cPill.classList.remove('bump'); void cPill.offsetWidth; cPill.classList.add('bump'); }
       lastCoinShown = state.coins;
     }
+    const dNum = state.diamonds || 0;
+    const dTxt = $('#diaText');
+    if (dTxt) dTxt.textContent = fmt(dNum);
+    const dPill = document.querySelector('.dia-pill');
+    if (dPill && lastDiaShown !== dNum) {
+      if (lastDiaShown >= 0 && dNum > lastDiaShown) { dPill.classList.remove('bump'); void dPill.offsetWidth; dPill.classList.add('bump'); }
+      lastDiaShown = dNum;
+    }
+    const pd = document.getElementById('petDot');
+    if (pd) pd.style.display = PETS.some(p => petReady(p.id)) ? 'flex' : 'none';
     $('#lvNum').textContent = state.level;
     $('#lvChip').textContent = titleOf(state.level);
     const need = xpNeed(state.level);
@@ -1246,10 +1514,16 @@ for (const u of [
   }
 
   function updateNeighborBadge(){
-    if (!neighborDot) return;
     const left = neighborLeftTotal();
-    neighborDot.style.display = left > 0 ? 'flex' : 'none';
-    neighborDot.textContent = left;
+    if (neighborDot) {
+      neighborDot.style.display = left > 0 ? 'flex' : 'none';
+      neighborDot.textContent = left;
+    }
+    const fd = document.getElementById('funFriendDot');
+    if (fd) {
+      fd.style.display = left > 0 ? 'flex' : 'none';
+      fd.textContent = left;
+    }
   }
 
   /* ================= 视图切换 ================= */
@@ -1420,18 +1694,25 @@ for (const u of [
     const value = req.reduce((s, r) => s + crop(r.crop).sell * r.n, 0);
     const coins = Math.max(30, Math.round(value * (1.35 + Math.random() * 0.25) / 5) * 5);
     const xp = Math.max(10, Math.round(req.reduce((s, r) => s + crop(r.crop).xp * r.n, 0) * 0.6 + 8));
+    const rare = req.some(r => crop(r.crop).lvl >= 12);
+    const dia = 1 + (rare ? 1 : 0) + (Math.random() < 0.35 ? 1 : 0);
     return {
       id: 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       from: pickOne(FRIENDS).name,
       req: req,
       coins: coins,
-      xp: xp
+      xp: xp,
+      dia: dia
     };
   }
 
+  const ORDER_SLOTS = 4;
   function ensureOrders(){
     if (!Array.isArray(state.orders)) state.orders = [];
-    while (state.orders.length < 3) state.orders.push(newOrder());
+    state.orders = state.orders.filter(o => o && Array.isArray(o.req) && o.req.length);
+    state.orders.forEach(function(o){ if (typeof o.dia !== 'number') o.dia = 1; });
+    while (state.orders.length < ORDER_SLOTS) state.orders.push(newOrder());
+    if (state.orders.length > ORDER_SLOTS + 2) state.orders = state.orders.slice(0, ORDER_SLOTS + 2);
   }
 
   function canDeliver(o){
@@ -1451,7 +1732,7 @@ for (const u of [
     }).join('');
     const of = friendByName(o.from);
     return '<div class="order-card">' +
-      '<div class="oc-top"><span class="oc-from"><span class="oc-ava"' + (of ? ' style="background:' + of.color + '"' : '') + '>' + (of ? of.emoji : '👤') + '</span><span class="oc-fname">' + o.from + '</span> 的订单</span><span class="oc-reward">🪙 ' + fmt(o.coins) + ' · ⭐ ' + o.xp + '</span></div>' +
+      '<div class="oc-top"><span class="oc-from"><span class="oc-ava"' + (of ? ' style="background:' + of.color + '"' : '') + '>' + (of ? of.emoji : '👤') + '</span><span class="oc-fname">' + o.from + '</span> 的订单</span><span class="oc-reward">🪙 ' + fmt(o.coins) + ' · 💎 ' + (o.dia || 1) + ' · ⭐ ' + o.xp + '</span></div>' +
       '<div class="oc-reqs">' + reqs + '</div>' +
       '<button class="oc-btn' + (ok ? '' : ' off') + '" data-action="deliver" data-id="' + o.id + '"' + (ok ? '' : ' disabled') + '>' + (ok ? '✅ 交付订单' : '还差一点货') + '</button>' +
     '</div>';
@@ -1461,7 +1742,7 @@ for (const u of [
     const view = document.getElementById('view-orders');
     const sc = view.scrollTop;
     view.innerHTML = '<div class="page">' +
-      '<div class="page-head"><h2>📋 订单板</h2><p>金导、黄总、OK、包子的收购订单，完成可赚金币和经验</p></div>' +
+      '<div class="page-head"><h2>📋 订单板</h2><p>金导、黄总、OK、包子的收购订单，完成可赚金币、💎钻石和经验</p></div>' +
       '<div class="card-list">' + state.orders.map(orderHTML).join('') + '</div>' +
       '<div class="page-note">💡 每完成一单，马上会来一单新的</div>' +
     '</div>';
@@ -1473,6 +1754,10 @@ for (const u of [
     const view = document.getElementById('view-album');
     const sc = view.scrollTop;
     const found = CROPS.filter(c => state.album[c.id] && state.album[c.id].count > 0).length;
+    const foundDecor = DECORS.filter(d => (state.decor || []).includes(d.id)).length;
+    const foundPets = PETS.filter(p => state.pets[p.id] && state.pets[p.id].owned).length;
+    const totalGot = found + foundDecor + foundPets;
+    const totalAll = CROPS.length + DECORS.length + PETS.length;
     const st = state.stats || {};
     const achs = [
       { emoji: '🌱', name: '初次丰收', ok: (st.harvested || 0) >= 1 },
@@ -1480,27 +1765,59 @@ for (const u of [
       { emoji: '💧', name: '勤劳园丁', ok: (st.watered || 0) >= 30 },
       { emoji: '🐛', name: '除虫专家', ok: (st.bugs || 0) >= 10 },
       { emoji: '🤫', name: '偷菜达人', ok: (st.stolen || 0) >= 10 },
+      { emoji: '💚', name: '中国好邻居', ok: (st.helped || 0) >= 3 },
+      { emoji: '🐾', name: '爱心主人', ok: (st.petted || 0) >= 5 },
       { emoji: '🧺', name: '收获百次', ok: (st.harvested || 0) >= 100 },
+      { emoji: '🎀', name: '装扮达人', ok: foundDecor >= 4 },
       { emoji: '🏆', name: '传奇庄主', ok: state.level >= 22 },
-      { emoji: '📖', name: '图鉴大师', ok: found >= CROPS.length }
+      { emoji: '💎', name: '钻石收藏', ok: (state.diamonds || 0) >= 10 },
+      { emoji: '📖', name: '图鉴大师', ok: totalGot >= totalAll }
     ];
+    const cropCards = CROPS.map(c => {
+      const a = state.album[c.id];
+      const f = a && a.count > 0;
+      return '<div class="album-card' + (f ? ' found' : '') + '">' +
+        '<div class="ac-emoji">' + csIcon(c.id) + '</div>' +
+        '<div class="ac-name">' + c.name + '</div>' +
+        '<div class="ac-count">' + (f ? '已收获 ×' + a.count : '未收获') + '</div>' +
+        '<div class="ac-tag">' + (f ? '已点亮' : 'Lv.' + c.lvl + ' 解锁') + '</div>' +
+      '</div>';
+    }).join('');
+    const decorCards = DECORS.map(d => {
+      const f = (state.decor || []).includes(d.id);
+      return '<div class="album-card' + (f ? ' found' : '') + '">' +
+        '<div class="ac-emoji">' + d.emoji + '</div>' +
+        '<div class="ac-name">' + d.name + '</div>' +
+        '<div class="ac-count">' + (f ? '已装扮' : '未解锁') + '</div>' +
+        '<div class="ac-tag">' + (f ? '3D 农场可见' : '🪙 ' + fmt(d.price)) + '</div>' +
+      '</div>';
+    }).join('');
+    const petCards = PETS.map(p => {
+      const ps = state.pets[p.id];
+      const f = ps && ps.owned;
+      return '<div class="album-card' + (f ? ' found' : '') + '">' +
+        '<div class="ac-emoji">' + p.emoji + '</div>' +
+        '<div class="ac-name">' + p.name + '</div>' +
+        '<div class="ac-count">' + (f ? '已领养 · Lv.' + ps.lv : '未领养') + '</div>' +
+        '<div class="ac-tag">' + (f ? p.kind + ' · 可抚摸' : '💎 ' + p.price + ' 领养') + '</div>' +
+      '</div>';
+    }).join('');
     view.innerHTML = '<div class="page">' +
-      '<div class="page-head"><h2>📖 作物图鉴</h2><p>收获过的作物会点亮图鉴，收集全部 16 种吧</p></div>' +
+      '<div class="page-head"><h2>📖 农场图鉴</h2><p>作物、装扮、宠物都能收集，全部点亮就是烧麦农场的活图鉴</p></div>' +
       '<div class="album-progress">' +
-        '<div class="ap-top"><span>图鉴收集</span><b>' + found + ' / ' + CROPS.length + '</b></div>' +
-        '<div class="bar"><i style="width:' + (found / CROPS.length * 100) + '%"></i></div>' +
+        '<div class="ap-top"><span>总收集进度</span><b>' + totalGot + ' / ' + totalAll + '</b></div>' +
+        '<div class="album-prog-rows">' +
+          '<div class="ap-row"><span class="ap-name">🌱 作物</span><div class="bar"><i style="width:' + (found / CROPS.length * 100) + '%"></i></div><span class="ap-n">' + found + '/' + CROPS.length + '</span></div>' +
+          '<div class="ap-row"><span class="ap-name">🎀 装扮</span><div class="bar"><i class="d1" style="width:' + (foundDecor / DECORS.length * 100) + '%"></i></div><span class="ap-n">' + foundDecor + '/' + DECORS.length + '</span></div>' +
+          '<div class="ap-row"><span class="ap-name">🐾 宠物</span><div class="bar"><i class="d2" style="width:' + (foundPets / PETS.length * 100) + '%"></i></div><span class="ap-n">' + foundPets + '/' + PETS.length + '</span></div>' +
+        '</div>' +
       '</div>' +
-      '<div class="album-grid">' +
-        CROPS.map(c => {
-          const a = state.album[c.id];
-          const f = a && a.count > 0;
-          return '<div class="album-card' + (f ? ' found' : '') + '">' +
-            '<div class="ac-emoji">' + csIcon(c.id) + '</div>' +
-            '<div class="ac-name">' + c.name + '</div>' +
-            '<div class="ac-count">' + (f ? '已收获 ×' + a.count : '未收获') + '</div>' +
-          '</div>';
-        }).join('') +
-      '</div>' +
+      '<div class="album-sec"><b>🌱 作物图鉴</b><span>收获过的作物会点亮</span></div>' +
+      '<div class="album-grid">' + cropCards + '</div>' +
+      '<div class="album-sec"><b>🎀 装扮图鉴</b><span>买下后自动摆进 3D 农场</span></div>' +
+      '<div class="album-grid">' + decorCards + '</div>' +
+      '<div class="album-sec"><b>🐾 宠物图鉴</b><span>订单赚 💎 领养更多小伙伴</span></div>' +
+      '<div class="album-grid">' + petCards + '</div>' +
       '<div class="stats-card">' +
         '<div class="st-title">🏅 我的农场数据</div>' +
         '<div class="st-grid">' +
@@ -1509,7 +1826,10 @@ for (const u of [
           '<div><span>累计浇水</span><b>' + (st.watered || 0) + ' 次</b></div>' +
           '<div><span>捉虫次数</span><b>' + (st.bugs || 0) + ' 次</b></div>' +
           '<div><span>偷菜个数</span><b>' + (st.stolen || 0) + ' 个</b></div>' +
+          '<div><span>互助次数</span><b>' + (st.helped || 0) + ' 次</b></div>' +
+          '<div><span>抚摸宠物</span><b>' + (st.petted || 0) + ' 次</b></div>' +
           '<div><span>累计收益</span><b>🪙 ' + fmt(st.earned || 0) + '</b></div>' +
+          '<div><span>钻石数量</span><b>💎 ' + fmt(state.diamonds || 0) + '</b></div>' +
         '</div>' +
       '</div>' +
       '<div class="st-title" style="margin:14px 4px 8px;">🎖️ 成就徽章</div>' +
@@ -1523,6 +1843,7 @@ for (const u of [
   /* ================= 弹窗 ================= */
   function openModal(html){
     neighborOpen = false;
+    petsOpen = false;
     modal.innerHTML = html;
     overlay.classList.add('open');
     modal.scrollTop = 0;
@@ -1532,6 +1853,7 @@ for (const u of [
     overlay.classList.remove('open');
     modal.innerHTML = '';
     neighborOpen = false;
+    petsOpen = false;
   }
 
   function openWelcome(){
@@ -1548,7 +1870,8 @@ for (const u of [
           '<li><b>🐛 捉虫</b>：有虫害时点一下，生长恢复正常速度</li>' +
           '<li><b>📋 订单</b>：金导、黄总、OK、包子的订单，赚金币和经验升级</li>' +
           '<li><b>🌾 土地升级</b>：点底部「土地」升级地块，长得更快、收成更多</li>' +
-          '<li><b>🏡 邻居家</b>：4 位邻居家每 5 分钟各能悄悄摘 2 个菜</li>' +
+          '<li><b>🏡 邻居家</b>：4 位邻居家每 5 分钟各能悄悄摘 2 个菜，还能帮 TA 浇水互助</li>' +
+          '<li><b>🐾 宠物</b>：点右侧「宠物」抚摸小狗拿零花钱，用订单钻石领养小猫、小鸭和小兔</li>' +
         '</ul>' +
         '<p class="wl-note">进度会自动保存在本机浏览器里，关掉下次再打开还在～</p>' +
         '<button class="btn-primary" data-action="guideok">开始种田！</button>' +
@@ -1573,6 +1896,11 @@ for (const u of [
           '<p><b>🚜 农机研发</b>：点底部「农机」花钱购买 / 研发：拖拉机负责开垦荒地，喷灌机每级全田生长 +4%，收割机每级每次收获产量 +1。</p>' +
           '<p><b>🪨 开垦荒地</b>：原来的 16 块地全部开垦后，农场南边出现 8 块荒地，拖拉机等级达标 + 金币就能逐块翻成良田，一共 24 块地。</p>' +
           '<p><b>🌾 土地升级</b>：点底部「土地」或地块面板里的升级按钮：黄土地 → 肥沃黑土（+20% 生长，+1 收成）→ 金穗灵田（+45%，+2）→ 钻石田（+80%，+3），收获和铲除后等级保留。</p>' +
+          '<p><b>💎 订单与钻石</b>：订单板 4 位邻居（金导、黄总、OK、包子）会在交付时给金币、钻石和经验，钻石可以在「宠物」里领养小鸭 / 小猫 / 小兔。</p>' +
+          '<p><b>🐾 宠物互动</b>：右侧「宠物」里抚摸小家伙（每只 45 秒一次）能拿金币和亲密度，升级还送 💎1；3D 农场里直接点小狗旺财也能摸。</p>' +
+          '<p><b>💚 邻居互助</b>：邻居家弹窗里除了偷菜，还能帮 TA 浇水（每次刷新一次，+⭐5 +🪙15）。</p>' +
+          '<p><b>🎀 装扮</b>：右侧「装扮」或商店装扮页可购买花坛、小狗木屋、鸭子池塘、樱花树、白木栅栏、缤纷花丛、暖光路灯和小溪木桥，买下后直接出现在 3D 农场。</p>' +
+          '<p><b>📖 图鉴</b>：图鉴里同时记录作物、装扮、宠物的收集进度。</p>' +
           '<p><b>🎁 兑换码</b>：在「设置 → 兑换码」输入兑换码领奖励，每个兑换码每个存档只能兑一次。</p>' +
         '</div>' +
         '<button class="btn-primary" data-action="closemodal">知道啦</button>' +
@@ -1629,7 +1957,7 @@ for (const u of [
         const c = pool[Math.floor(Math.random() * pool.length)];
         plots.push({ crop: c.id, taken: false });
       }
-      state.neighbors[f.id] = { plots: plots, left: NB_EACH, nextRefresh: now + 5 * 60 * 1000 };
+      state.neighbors[f.id] = { plots: plots, left: NB_EACH, helped: false, nextRefresh: now + 5 * 60 * 1000 };
     });
   }
 
@@ -1667,6 +1995,8 @@ for (const u of [
       '</div>' +
       '<div class="nb-grid">' + grid + '</div>' +
       '<div class="nb-foot">' + f.name + ' 家还能摘 <b>' + N.left + '</b> 个 · <span id="nbTimer">' + fmtTime(remain / 1000) + '</span> 后刷新</div>' +
+      '<button class="nb-help' + (N.helped ? ' done' : '') + '" data-action="helpnb" data-nb="' + f.id + '"' + (N.helped ? ' disabled' : '') + '>' +
+        (N.helped ? '💚 已经帮 ' + f.name + ' 浇过水啦，下次刷新后再来' : '💚 帮 ' + f.name + ' 浇浇水 · 互助 +⭐5 +🪙15') + '</button>' +
       '<button class="btn-ghost" data-action="closemodal" style="width:100%;">溜了溜了</button>';
   }
 
@@ -1704,6 +2034,188 @@ for (const u of [
     renderHUD();
     save();
     flushLevelUps();
+  }
+
+  function helpNeighbor(nbId){
+    ensureNeighbors(Date.now());
+    const f = FRIENDS.find(x => x.id === (nbId || nbActive)) || FRIENDS[0];
+    const N = state.neighbors[f.id];
+    if (!N || N.helped) return;
+    N.helped = true;
+    state.coins += 15;
+    state.stats.earned = (state.stats.earned || 0) + 15;
+    state.stats.helped = (state.stats.helped || 0) + 1;
+    addXp(5);
+    sfx('harvest');
+    toast('💚 帮 ' + f.name + ' 浇了水，获得 🪙15 · ⭐5');
+    refreshNeighborModal();
+    renderHUD();
+    save();
+    flushLevelUps();
+  }
+
+  /* ================= 宠物 & 右侧乐园 ================= */
+  function petReady(id){
+    const st = state && state.pets && state.pets[id];
+    return !!(st && st.owned && (Date.now() - (st.lastPet || 0)) >= PET_CD);
+  }
+
+  function petsHTML(){
+    const now = Date.now();
+    const cards = PETS.map(function(p){
+      const st = state.pets[p.id] || { owned: false, lv: 1, exp: 0, lastPet: 0 };
+      const need = petNeed(st.lv);
+      let action;
+      if (!st.owned) {
+        action = '<button class="pet-btn adopt" data-action="adoptpet" data-id="' + p.id + '">💎 ' + p.price + ' 领养</button>';
+      } else {
+        const left = Math.ceil((PET_CD - (now - (st.lastPet || 0))) / 1000);
+        if (left > 0) action = '<button class="pet-btn off" data-action="petpet" data-id="' + p.id + '" disabled>💤 ' + left + ' 秒</button>';
+        else action = '<button class="pet-btn" data-action="petpet" data-id="' + p.id + '">🤚 抚摸 +🪙</button>';
+      }
+      return '<div class="pet-card' + (st.owned ? '' : ' locked') + '">' +
+        '<div class="pet-ava" style="background:' + p.color + '33">' + p.emoji + '</div>' +
+        '<div class="pet-info">' +
+          '<div class="pet-name">' + p.name + ' <span class="pet-kind">' + p.kind + '</span>' + (st.owned ? ' <span class="pet-lv">Lv.' + st.lv + '</span>' : '') + '</div>' +
+          '<div class="pet-desc">' + p.desc + '</div>' +
+          (st.owned ? '<div class="pet-bar"><i style="width:' + Math.min(100, st.exp / need * 100) + '%"></i></div><div class="pet-exp">亲密度 ' + st.exp + ' / ' + need + ' · 升满送 💎1</div>' : '') +
+        '</div>' + action +
+      '</div>';
+    }).join('');
+    return '<h2 class="m-title">🐾 宠物乐园</h2>' +
+      '<p class="m-sub">摸摸小家伙会叼来零花钱，亲密度满了还会送 💎钻石；3D 农场里点小狗也能直接摸</p>' +
+      '<div class="pet-list">' + cards + '</div>' +
+      '<p class="m-hint" style="text-align:center;margin-top:8px;">当前钻石：💎 ' + fmt(state.diamonds || 0) + ' · 完成邻居订单可以赚钻石</p>' +
+      '<button class="btn-ghost" data-action="closemodal" style="width:100%;">回去看看它们</button>';
+  }
+
+  function openPetsModal(){
+    openModal('<div id="petWrap">' + petsHTML() + '</div>');
+    petsOpen = true;
+  }
+
+  function refreshPetsModal(){
+    if (!petsOpen) return;
+    const w = document.getElementById('petWrap');
+    if (w) w.innerHTML = petsHTML();
+  }
+
+  function petPet(id, fromScene, sx, sy){
+    const st = state.pets[id], meta = PET_MAP[id];
+    if (!st || !st.owned || !meta) return;
+    const now = Date.now();
+    const left = PET_CD - (now - (st.lastPet || 0));
+    if (left > 0) {
+      sfx('error');
+      toast('💤 ' + meta.name + ' 刚被摸过，' + Math.ceil(left / 1000) + ' 秒后再来摸摸它吧');
+      return;
+    }
+    st.lastPet = now;
+    const gain = 12 + st.lv * 6 + Math.floor(Math.random() * 9);
+    state.coins += gain;
+    state.stats.earned = (state.stats.earned || 0) + gain;
+    state.stats.petted = (state.stats.petted || 0) + 1;
+    st.exp += 12;
+    let up = false;
+    if (st.exp >= petNeed(st.lv)) {
+      st.exp -= petNeed(st.lv);
+      st.lv++;
+      up = true;
+      state.diamonds = (state.diamonds || 0) + 1;
+    }
+    sfx('coin');
+    const target = fromScene
+      ? { getBoundingClientRect: function(){ return { left: sx, top: sy, width: 0, height: 0 }; } }
+      : document.querySelector('.pet-btn[data-id="' + id + '"]');
+    floatAt(target, '+🪙 ' + gain + ' 💗', '#ffe08a');
+    burst(target, ['💗', '✨', meta.emoji, '💗', '🪙']);
+    toast('💗 摸了摸' + meta.kind + '「' + meta.name + '」：+🪙' + gain + ' · 亲密度 +12' + (up ? ' · 升到 Lv.' + st.lv + '，+💎1' : ''));
+    refreshPetsModal();
+    renderHUD();
+    save();
+    flushLevelUps();
+  }
+
+  function adoptPet(id){
+    const meta = PET_MAP[id];
+    if (!meta) return;
+    const st = state.pets[id];
+    if (!st || st.owned) return;
+    if ((state.diamonds || 0) < meta.price) {
+      sfx('error');
+      toast('钻石不够，还差 💎' + (meta.price - (state.diamonds || 0)) + '，完成邻居订单可以赚钻石');
+      return;
+    }
+    state.diamonds -= meta.price;
+    st.owned = true; st.lv = 1; st.exp = 0; st.lastPet = 0;
+    sfx('levelup');
+    toast('🎉 领养了' + meta.kind + '「' + meta.name + '」！它已经住进农场啦');
+    renderDecor();
+    refreshPetsModal();
+    renderHUD();
+    save();
+  }
+
+  function openDecorModal(){
+    const n = (state.decor || []).length;
+    const opened = state.plots.filter(p => p && !p.locked).length;
+    const rows = DECORS.map(function(d){
+      const owned = state.decor.includes(d.id);
+      return '<div class="shop-row' + (owned ? ' dim' : '') + '">' +
+        '<div class="sr-icon">' + d.emoji + '</div>' +
+        '<div class="sr-info"><div class="sr-name">' + d.name + '</div><div class="sr-meta">' + d.desc + '</div></div>' +
+        '<div class="sr-buy">' +
+          (owned ? '<div class="lock-note">已装扮</div>' : '<div class="sr-price">🪙 ' + fmt(d.price) + '</div><div class="sr-btns"><button data-action="buydecor" data-id="' + d.id + '">购买并摆上</button></div>') +
+        '</div>' +
+      '</div>';
+    }).join('');
+    openModal(
+      '<div id="decorSheet">' +
+        '<h2 class="m-title">🎀 农场装扮</h2>' +
+        '<p class="m-sub">栅栏、路灯、花丛、小桥买下后直接摆进 3D 农场 · 已装扮 ' + n + '/' + DECORS.length + '</p>' +
+        '<div class="farm-extra">' +
+          '<div><span>已开垦土地</span><b>' + opened + ' / ' + PLOT_TOTAL + ' 块</b></div>' +
+          '<div><span>已拥有装扮</span><b>' + n + ' / ' + DECORS.length + ' 件</b></div>' +
+          '<button class="linkbtn" data-action="gototab" data-tab="album">装扮图鉴</button>' +
+        '</div>' +
+        '<div class="card-list" style="max-height:44dvh;overflow:auto;margin-bottom:10px;">' + rows + '</div>' +
+        '<button class="btn-ghost" data-action="closemodal" style="width:100%;">完成</button>' +
+      '</div>'
+    );
+  }
+
+  function openPlaceholder(kind, emoji, title, desc, items, tip){
+    openModal(
+      '<div class="soon">' +
+        '<div class="soon-emoji">' + emoji + '</div>' +
+        '<h2 class="m-title">' + title + '</h2>' +
+        '<div class="soon-ribbon">🌱 正在搭建中 · 敬请期待</div>' +
+        '<p class="m-sub center">' + desc + '</p>' +
+        '<div class="soon-list">' + items.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
+        '<p class="m-hint">' + tip + '</p>' +
+        '<button class="btn-primary" data-action="closemodal">先回农场看看</button>' +
+      '</div>'
+    );
+  }
+
+  function openFun(kind){
+    if (kind === 'pets') { openPetsModal(); return; }
+    if (kind === 'decor') { openDecorModal(); return; }
+    if (kind === 'friends') { openNeighbor(); return; }
+    if (kind === 'ranch') {
+      openPlaceholder('ranch', '🐄', '牧场',
+        '木栏和草垛正在搭建，以后能在这里养奶牛挤奶、捡鸡蛋，产物还能拿去完成大订单。',
+        ['🥛 鲜牛奶', '🥚 土鸡蛋', '🧀 手工奶酪'],
+        '💡 牧场开放前，先多攒点金币和 💎钻石吧');
+      return;
+    }
+    if (kind === 'restaurant') {
+      openPlaceholder('restaurant', '🍳', '餐厅',
+        '灶台刚砌好、招牌刚挂上，以后可以把农场收获做成拿手菜，招待金导、黄总、OK 和包子。',
+        ['🥗 时蔬沙拉', '🥧 玫瑰派', '🍲 南瓜浓汤'],
+        '💡 餐厅开业后，用仓库里的作物就能做菜');
+      return;
+    }
   }
 
   /* ================= 农田操作 ================= */
@@ -2174,8 +2686,9 @@ for (const u of [
     state.coins -= d.price;
     state.decor.push(id);
     sfx('harvest');
-    toast('🌸 已装扮：' + d.name);
+    toast('🎀 已装扮：' + d.name + '，已经摆进农场啦');
     renderDecor(); renderCurrent(); save();
+    if (document.getElementById('decorSheet')) openDecorModal();
   }
 
   function sellProduct(id, n){
@@ -2225,10 +2738,12 @@ for (const u of [
     });
     state.coins += o.coins;
     state.stats.earned += o.coins;
+    const diaGain = o.dia || 0;
+    if (diaGain > 0) state.diamonds = (state.diamonds || 0) + diaGain;
     addXp(o.xp);
     state.orders[idx] = newOrder();
     sfx('coin');
-    toast('✅ 帮 ' + o.from + ' 搞定了！+🪙' + fmt(o.coins) + ' · +⭐' + o.xp);
+    toast('✅ 帮 ' + o.from + ' 搞定了！+🪙' + fmt(o.coins) + (diaGain ? ' · +💎' + diaGain : '') + ' · +⭐' + o.xp);
     renderCurrent(); save(); flushLevelUps();
   }
 
@@ -2328,6 +2843,12 @@ for (const u of [
       case 'buyseed': buySeed(el.dataset.id, +el.dataset.n); break;
       case 'buyitem': buyItem(el.dataset.id); break;
       case 'buydecor': buyDecor(el.dataset.id); break;
+      case 'sidefun': openFun(el.dataset.fun); break;
+      case 'petpet': petPet(el.dataset.id, false); break;
+      case 'adoptpet': adoptPet(el.dataset.id); break;
+      case 'openpets': openPetsModal(); break;
+      case 'helpnb': helpNeighbor(el.dataset.nb); break;
+      case 'gototab': closeModal(); switchTab(el.dataset.tab); break;
       case 'sell': sellProduct(el.dataset.id, el.dataset.n); break;
       case 'sellall': sellAll(); break;
       case 'deliver': deliverOrder(el.dataset.id); break;
@@ -2554,6 +3075,12 @@ for (const u of [
         hb.classList.toggle('ready-pulse', anyReady);
       }
     }
+    if (petsOpen && now - lastPetUi > 500) { lastPetUi = now; refreshPetsModal(); }
+    if (now - lastPetDotAt > 900) {
+      lastPetDotAt = now;
+      const pd = document.getElementById('petDot');
+      if (pd) pd.style.display = PETS.some(p => petReady(p.id)) ? 'flex' : 'none';
+    }
     renderSky(now);
     const nbT = document.getElementById('nbTimer');
     if (nbT && state.neighbors && state.neighbors[nbActive]) nbT.textContent = fmtTime((state.neighbors[nbActive].nextRefresh - now) / 1000);
@@ -2588,7 +3115,7 @@ for (const u of [
     fireflies: null, fireflyGeo: null, fireflyData: [],
     petals: null, petalData: [], dummy: null,
     butterflies: [], ducks: [], clouds: [], smoke: [], smokeBase: null,
-    windmillBlades: null, dogTail: null, decorRoot: null, decorKey: '',
+    windmillBlades: null, dogTail: null, decorRoot: null, decorKey: '', petSpots: [],
     composer: null, bloom: null, postTried: false, chickens: [], birds: [],
     skyOut: null, tmpV: null, tmpC1: null, tmpC2: null, tmpC3: null,
     raycaster: null, pointer: null, hintTo: 0
@@ -4153,8 +4680,8 @@ for (const u of [
     const mats = FARM.plotSoilMats[i]; if (!mats) return;
     let dark = 1, rough = 1;
     if (!p.locked) {
-      if (p.watered) { dark = 0.7; rough = 0.6; }
-      else if (p.crop) { dark = 0.86; rough = 0.84; }
+      if (p.watered) { dark = 0.8; rough = 0.62; }
+      else if (p.crop) { dark = 0.9; rough = 0.86; }
       else { dark = 0.98; rough = 1; }
       dark *= 0.94 + ((i * 37) % 11) * 0.012;
     }
@@ -4623,6 +5150,8 @@ for (const u of [
       if (Math.hypot(x, z) > 11.55) return true;
       if (x > -4.1 && x < 4.1 && z > 5.3 && z < 10.35) return true;
       if (Math.hypot(x - 5.15, z - 7.6) < 1.7) return true;
+      if (Math.hypot((x + 5.5) / 1.3, (z - 7.35) / 2.25) < 1) return true;
+      if (Math.hypot(x + 4.85, z - 1.25) < 1.15) return true;
       return false;
     }
     const dummy = new THREE.Object3D();
@@ -4871,6 +5400,142 @@ for (const u of [
     const tail = new THREE.Group(); tail.position.set(0, 0.48, -0.38);
     tail.add(fwMesh('cyl', fur, 0, 0.14, 0, 0.055, 0.32, 0.055, -0.5, 0, 0));
     g.add(tail); FARM.dogTail = tail;
+    return g;
+  }
+
+  /* ---------- 扩展装扮与宠物（3D） ---------- */
+  function makeKennel3D(x, z, rotY){
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY || 0;
+    g.add(blobMesh(0.72, 0.62));
+    const wall = fwMat('#d8a56b', { roughness: 0.85 }), wallL = fwMat('#f5e0bc', { roughness: 0.85 }), roofM = fwMat('#c9603e', { roughness: 0.8 }), dark = fwMat('#462c18', { roughness: 0.95 }), trim = fwMat('#fff3dc', { roughness: 0.8 });
+    g.add(fwMesh('box', wall, 0, 0.42, 0, 0.86, 0.56, 0.78));
+    g.add(fwMesh('box', wallL, 0, 0.44, 0, 0.9, 0.12, 0.82));
+    g.add(fwMesh('box', dark, 0, 0.32, 0.395, 0.34, 0.42, 0.06));
+    g.add(fwMesh('sph', dark, 0, 0.53, 0.395, 0.17, 0.17, 0.055));
+    g.add(fwMesh('box', trim, 0, 0.73, 0.4, 0.98, 0.07, 0.07));
+    g.add(fwMesh('box', roofM, -0.29, 0.89, 0, 0.6, 0.09, 1.02, 0, 0, 0.62));
+    g.add(fwMesh('box', roofM, 0.29, 0.89, 0, 0.6, 0.09, 1.02, 0, 0, -0.62));
+    g.add(fwMesh('box', trim, 0, 1.06, 0, 0.09, 0.08, 1.04));
+    g.add(fwMesh('sph', fwMat('#ffd76a', { roughness: 0.45, metalness: 0.2 }), 0, 0.99, 0.53, 0.08, 0.08, 0.04));
+    return g;
+  }
+
+  function makePicketFence3D(){
+    const g = new THREE.Group();
+    const white = fwMat('#fff7e8', { roughness: 0.78 }), cream = fwMat('#f2e2c6', { roughness: 0.82 });
+    function run(x0, z0, x1, z1, gapAt){
+      const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz), ang = Math.atan2(-dz, dx), n = Math.max(1, Math.round(len / 0.42));
+      for (let k = 0; k <= n; k++) {
+        const t = k / n, px = x0 + dx * t, pz = z0 + dz * t;
+        if (gapAt && Math.abs(px - gapAt) < 0.56) continue;
+        const p = new THREE.Group(); p.position.set(px, 0, pz); p.rotation.y = ang;
+        p.add(fwMesh('box', k % 2 ? white : cream, 0, 0.34, 0, 0.13, 0.56, 0.06));
+        p.add(fwMesh('cone4', white, 0, 0.68, 0, 0.095, 0.16, 0.05, 0, Math.PI / 4, 0, false));
+        g.add(p);
+        if (k < n) {
+          const mx = x0 + dx * (t + 0.5 / n), mz = z0 + dz * (t + 0.5 / n);
+          if (gapAt && Math.abs(mx - gapAt) < 0.64) continue;
+          const seg = new THREE.Group(); seg.position.set(mx, 0, mz); seg.rotation.y = ang;
+          [0.25, 0.45].forEach(function(ry){ seg.add(fwMesh('box', white, 0, ry, 0, len / n + 0.02, 0.07, 0.045)); });
+          g.add(seg);
+        }
+      }
+    }
+    run(-8.6, 1.0, -3.9, 1.0, -6.1);
+    run(-8.6, 1.0, -8.6, 4.6, 0);
+    return g;
+  }
+
+  function makeBloomBush3D(x, z){
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    g.add(blobMesh(0.85, 0.72));
+    const cols = ['#ff7da6', '#ffd24a', '#b085ff', '#ff925c', '#fff4f8', '#6fb4ff'];
+    for (let k = 0; k < 5; k++) {
+      const a = k * 1.26 + 0.4, rr = 0.26 + (k % 2) * 0.12;
+      const bx = Math.cos(a) * rr, bz = Math.sin(a) * rr * 0.8;
+      g.add(fwMesh('sph', fwMat('#5d9f47'), bx, 0.4, bz, 0.36, 0.3, 0.34));
+      g.add(fwMesh('sph', fwMat('#73b556'), bx + 0.07, 0.54, bz + 0.04, 0.24, 0.2, 0.22));
+      for (let j = 0; j < 5; j++) {
+        const pa = j * 1.2566 + k;
+        g.add(fwMesh('sph', fwMat(cols[(k + j) % cols.length]), bx + Math.cos(pa) * 0.16, 0.67 + (j % 2) * 0.06, bz + Math.sin(pa) * 0.14, 0.085, 0.07, 0.085, 0, 0, 0, false));
+      }
+      g.add(fwMesh('sph', fwMat('#ffe066'), bx, 0.7, bz, 0.055, 0.05, 0.055, 0, 0, 0, false));
+    }
+    return g;
+  }
+
+  function makeBridge3D(x, z, rotY){
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY || 0;
+    const wood = fwMat('#c08a52', { roughness: 0.85 }), woodD = fwMat('#96643a', { roughness: 0.9 }), woodL = fwMat('#e0b47e', { roughness: 0.82 });
+    const water = new THREE.MeshStandardMaterial({ color: '#7ecbd6', roughness: 0.22, metalness: 0.08, transparent: true, opacity: 0.86, emissive: '#2b6f78', emissiveIntensity: 0.18 });
+    const pts = [[0, -1.85], [0.05, -0.95], [0, 0], [-0.05, 0.95], [0, 1.85]];
+    pts.forEach(function(pt, k){
+      const m = new THREE.Mesh(new THREE.CircleGeometry(0.62, 22), water);
+      m.rotation.x = -Math.PI / 2; m.scale.set(0.95, 1.55, 1);
+      m.position.set(pt[0] + (k % 2 ? 0.15 : -0.12), 0.035, pt[1]);
+      m.renderOrder = 1; g.add(m);
+    });
+    const foam = fwMat('#eefafa', { roughness: 0.6 });
+    [[-0.36, -1.2], [0.38, -0.45], [-0.34, 0.5], [0.36, 1.25]].forEach(function(p){
+      g.add(fwMesh('sph', foam, p[0], 0.048, p[1], 0.24, 0.012, 0.05, 0, 0.5, 0, false));
+    });
+    [[-0.08, 0.3], [-0.02, 0.32], [0.05, 0.3], [0.1, 0.28]].forEach(function(d, k){
+      g.add(fwMesh('box', k === 2 ? woodD : wood, d[0], d[1], 0, 0.2, 0.085, 0.8, 0, 0, d[2]));
+    });
+    [-0.13, 0.13].forEach(function(dx, k){
+      g.add(fwMesh('box', k ? wood : woodD, dx, 0.335 + k * 0.004, 0, 0.22, 0.085, 0.82, 0, 0, k ? -0.06 : 0.06));
+    });
+    g.add(fwMesh('box', wood, -0.3, 0.24, 0, 0.26, 0.085, 0.82, 0, 0, 0.34));
+    g.add(fwMesh('box', wood, 0.3, 0.24, 0, 0.26, 0.085, 0.82, 0, 0, -0.34));
+    [-0.38, 0.38].forEach(function(rz){
+      [[-0.56, 0.24], [0, 0.35], [0.56, 0.24]].forEach(function(p){
+        g.add(fwMesh('box', woodD, p[0], p[1] + 0.15, rz, 0.075, 0.38, 0.075));
+        g.add(fwMesh('sph', woodL, p[0], p[1] + 0.35, rz, 0.06, 0.055, 0.06, 0, 0, 0, false));
+      });
+      g.add(fwMesh('box', woodL, -0.34, 0.34, rz, 0.62, 0.065, 0.055, 0, 0, 0.2));
+      g.add(fwMesh('box', woodL, 0.34, 0.34, rz, 0.62, 0.065, 0.055, 0, 0, -0.2));
+    });
+    return g;
+  }
+
+  function makeCat3D(){
+    const g = new THREE.Group();
+    g.add(blobMesh(0.38, 0.32));
+    const fur = fwMat('#e8964a'), furL = fwMat('#ffe9cf'), dark = fwMat('#3a2a1c'), pink = fwMat('#f59aa0');
+    g.add(fwMesh('sph', fur, 0, 0.3, 0, 0.2, 0.19, 0.32));
+    g.add(fwMesh('sph', furL, 0, 0.25, 0.04, 0.15, 0.12, 0.24));
+    g.add(fwMesh('sph', fur, 0, 0.56, 0.28, 0.19, 0.18, 0.19));
+    [-1, 1].forEach(function(s){
+      g.add(fwMesh('cone', fur, s * 0.12, 0.77, 0.27, 0.07, 0.16, 0.05, 0.1, 0, s * -0.25));
+      g.add(fwMesh('sph', dark, s * 0.075, 0.6, 0.44, 0.026, 0.028, 0.02, 0, 0, 0, false));
+    });
+    g.add(fwMesh('sph', pink, 0, 0.53, 0.455, 0.024, 0.02, 0.02, 0, 0, 0, false));
+    [[0.11, 0.1], [-0.11, 0.1], [0.11, -0.1], [-0.11, -0.1]].forEach(function(l){
+      g.add(fwMesh('cyl', furL, l[0], 0.1, l[1], 0.045, 0.2, 0.045));
+    });
+    const tail = new THREE.Group(); tail.position.set(0, 0.34, -0.32);
+    tail.add(fwMesh('cyl', fur, 0, 0.1, -0.08, 0.045, 0.3, 0.045, 1.0, 0, 0));
+    tail.add(fwMesh('sph', furL, 0, 0.26, -0.2, 0.055, 0.055, 0.055, 0, 0, 0, false));
+    g.add(tail);
+    return g;
+  }
+
+  function makeRabbit3D(){
+    const g = new THREE.Group();
+    g.add(blobMesh(0.36, 0.3));
+    const fur = fwMat('#fbf4ea'), pink = fwMat('#f7a8b0'), dark = fwMat('#3a2a1c');
+    g.add(fwMesh('sph', fur, 0, 0.26, 0, 0.2, 0.2, 0.24));
+    g.add(fwMesh('sph', fur, 0, 0.48, 0.2, 0.17, 0.16, 0.17));
+    [-1, 1].forEach(function(s){
+      g.add(fwMesh('sph', fur, s * 0.075, 0.78, 0.16, 0.05, 0.17, 0.035, 0.12, 0, s * -0.14));
+      g.add(fwMesh('sph', pink, s * 0.075, 0.79, 0.185, 0.028, 0.12, 0.02, 0.12, 0, s * -0.14, false));
+      g.add(fwMesh('sph', dark, s * 0.065, 0.52, 0.355, 0.022, 0.024, 0.018, 0, 0, 0, false));
+    });
+    g.add(fwMesh('sph', pink, 0, 0.46, 0.37, 0.022, 0.018, 0.02, 0, 0, 0, false));
+    [[0.1, 0.08], [-0.1, 0.08], [0.1, -0.1], [-0.1, -0.1]].forEach(function(l){
+      g.add(fwMesh('sph', fur, l[0], 0.09, l[1], 0.075, 0.07, 0.11));
+    });
+    g.add(fwMesh('sph', fur, 0, 0.32, -0.24, 0.075, 0.075, 0.075));
     return g;
   }
 
@@ -5209,15 +5874,19 @@ for (const u of [
   /* ---------- 装扮（3D） ---------- */
   function renderDecor(){
     if (!FARM.ready || !state) return;
-    const key = (state.decor || []).join(',');
+    const pets = state.pets || {};
+    const petKey = PETS.filter(p => pets[p.id] && pets[p.id].owned).map(p => p.id).join(',');
+    const key = (state.decor || []).join(',') + '|' + petKey;
     if (FARM.decorKey === key) return;
     FARM.decorKey = key;
     while (FARM.decorRoot.children.length) FARM.decorRoot.remove(FARM.decorRoot.children[0]);
     FARM.ducks = FARM.ducks.filter(function(d){ return !d.extra; });
     FARM.dogTail = null;
+    FARM.petSpots = [];
     const has = function(id){ return state.decor.indexOf(id) >= 0; };
+    /* 装扮摆件 */
     if (has('flowers')) FARM.decorRoot.add(makeFlowerBed3D(-5.9, 4.9));
-    if (has('dog')) FARM.decorRoot.add(makeDog3D());
+    if (has('kennel')) FARM.decorRoot.add(makeKennel3D(6.35, 6.35, -2.35));
     if (has('pond')) {
       FARM.decorRoot.add(makeReeds3D(7.5, 1.15));
       const d1 = makeDuck3D('#f7f2e0', 0.9);
@@ -5225,6 +5894,34 @@ for (const u of [
       FARM.ducks.push({ extra: true, cx: 6.15, cz: 2.65, rx: 0.52, rz: 0.32, sp: -0.34, angle: 1.2, g: d1 });
     }
     if (has('tree')) FARM.decorRoot.add(makeBigCherry3D(-6.35, -1.3));
+    if (has('fence')) FARM.decorRoot.add(makePicketFence3D());
+    if (has('bloom')) FARM.decorRoot.add(makeBloomBush3D(-4.8, 1.25));
+    if (has('lamp')) FARM.decorRoot.add(makeLamp3D(7.15, 5.05, -0.35));
+    if (has('bridge')) FARM.decorRoot.add(makeBridge3D(-5.5, 7.35, 0.55));
+    /* 宠物：小狗旺财默认住在农场，其余领养后出现 */
+    const own = function(id){ return !!(pets[id] && pets[id].owned); };
+    if (own('dog')) {
+      const dg = makeDog3D();
+      dg.position.set(4.5, 0, 5.85); dg.rotation.y = -0.45;
+      FARM.decorRoot.add(dg);
+      FARM.petSpots.push({ id: 'dog', x: 4.5, z: 5.85, y: 0.62, r: 34 });
+    }
+    if (own('cat')) {
+      const cg = makeCat3D(); cg.position.set(-4.25, 0, 3.85); cg.rotation.y = 0.85;
+      FARM.decorRoot.add(cg);
+      FARM.petSpots.push({ id: 'cat', x: -4.25, z: 3.85, y: 0.52, r: 30 });
+    }
+    if (own('rabbit')) {
+      const rg = makeRabbit3D(); rg.position.set(-6.85, 0, 2.3); rg.rotation.y = 0.5;
+      FARM.decorRoot.add(rg);
+      FARM.petSpots.push({ id: 'rabbit', x: -6.85, z: 2.3, y: 0.45, r: 30 });
+    }
+    if (own('duck')) {
+      const dk = makeDuck3D('#ffd65c', 0.82);
+      FARM.decorRoot.add(dk);
+      FARM.ducks.push({ extra: true, cx: 6.15, cz: 2.65, rx: 0.86, rz: 0.56, sp: 0.44, angle: 2.3, g: dk });
+      FARM.petSpots.push({ id: 'duck', x: 6.15, z: 2.65, y: 0.25, r: 34 });
+    }
   }
 
   /* ---------- 交互：旋转 / 缩放 / 点地块 ---------- */
@@ -5275,6 +5972,8 @@ for (const u of [
       if (ptrs.size === 0) {
         dragStart = null;
         if (ds && ds.moved <= 7 && performance.now() - ds.t < 480) {
+          const pid = hitPet(e.clientX, e.clientY);
+          if (pid) { sfx('pop'); petPet(pid, true, e.clientX, e.clientY); return; }
           const pi = hitFarmPlot(e.clientX, e.clientY);
           if (pi >= 0) { sfx('pop'); onPlot(pi); }
         }
@@ -5321,6 +6020,24 @@ for (const u of [
     return best;
   }
 
+
+  function hitPet(cx, cy){
+    if (!FARM.ready || !FARM.petSpots || !FARM.petSpots.length) return null;
+    const rect = FARM.canvas.getBoundingClientRect();
+    if (cx < rect.left || cx > rect.right || cy < rect.top || cy > rect.bottom) return null;
+    const cam = FARM.camera, v = FARM.tmpV;
+    let best = null, bestD = 1e9;
+    for (let k = 0; k < FARM.petSpots.length; k++) {
+      const sp = FARM.petSpots[k];
+      v.set(sp.x, sp.y || 0.5, sp.z).project(cam);
+      const px = rect.left + (v.x * 0.5 + 0.5) * rect.width;
+      const py = rect.top + (-v.y * 0.5 + 0.5) * rect.height;
+      const d = Math.hypot(cx - px, cy - py);
+      const lim = sp.r || 30;
+      if (d < lim && d < bestD) { bestD = d; best = sp; }
+    }
+    return best ? best.id : null;
+  }
 
   /* ================= 启动 ================= */
   function boot(){
