@@ -2975,6 +2975,7 @@ for (const u of [
       cone: new THREE.ConeGeometry(1, 1, 18),
       cone4: new THREE.ConeGeometry(1, 1, 4),
       cyl: new THREE.CylinderGeometry(1, 1, 1, 16),
+      cylT: new THREE.CylinderGeometry(0.6, 1, 1, 16),
       box: new THREE.BoxGeometry(1, 1, 1),
       caps: new THREE.CapsuleGeometry(1, 1, 5, 14),
       circ: new THREE.CircleGeometry(1, 28),
@@ -3487,46 +3488,84 @@ for (const u of [
   function makeBarn3D(){
     const g = new THREE.Group();
     const cream = fwMat('#f7ecd3', { roughness: 0.85 }), wood = fwMat('#a9743f', { roughness: 0.85 }), woodD = fwMat('#7d5330', { roughness: 0.85 }), red = fwMat('#c94b3b', { roughness: 0.8 }), redD = fwMat('#a8382c', { roughness: 0.8 });
+    const stone = fwMat('#b0a898', { roughness: 0.96 });
     const winMat = new THREE.MeshStandardMaterial({ color: '#ffe9a8', emissive: '#ffc94d', emissiveIntensity: 0.12, roughness: 0.4 });
     FARM.windowMats.push(winMat);
 
     const base = fwMesh('box', cream, 0, 1.1, 0, 3.3, 2.2, 2.8); base.castShadow = true; base.receiveShadow = true; g.add(base);
-    g.add(fwMesh('box', woodD, 0, 0.13, 0, 3.46, 0.26, 2.96));
-    [[-1.65, -1.4], [1.65, -1.4], [-1.65, 1.4], [1.65, 1.4]].forEach(function(p){ g.add(fwMesh('box', woodD, p[0], 1.1, p[1], 0.18, 2.2, 0.18)); });
-    g.add(fwMesh('box', wood, 0, 1.72, 1.41, 3.3, 0.12, 0.06));
+    /* 石砌地基 + 四角护角石 */
+    g.add(fwMesh('box', stone, 0, 0.11, 0, 3.5, 0.24, 3.0));
+    [[-1.64, -1.39], [1.64, -1.39], [-1.64, 1.39], [1.64, 1.39]].forEach(function(p){
+      g.add(fwMesh('box', stone, p[0], 0.52, p[1], 0.26, 0.56, 0.26));
+    });
+    g.add(fwMesh('box', woodD, 0, 0.97, 0, 3.42, 0.14, 2.92));
+    [[-1.65, -1.4], [1.65, -1.4], [-1.65, 1.4], [1.65, 1.4]].forEach(function(p){ g.add(fwMesh('box', woodD, p[0], 1.44, p[1], 0.18, 1.28, 0.18)); });
+    g.add(fwMesh('box', wood, 0, 2.16, 1.42, 3.4, 0.12, 0.08));
+    g.add(fwMesh('box', wood, 0, 2.16, -1.42, 3.4, 0.12, 0.08));
 
     const sh = new THREE.Shape();
     sh.moveTo(-1.58, 0); sh.lineTo(1.58, 0); sh.lineTo(0, 1.12); sh.closePath();
     const roofGeo = new THREE.ExtrudeGeometry(sh, { depth: 3.7, bevelEnabled: false });
     roofGeo.rotateY(Math.PI / 2); roofGeo.translate(-1.85, 2.2, 0);
     const roof = new THREE.Mesh(roofGeo, red); roof.castShadow = true; roof.receiveShadow = true; g.add(roof);
-    g.add(fwMesh('box', redD, 0, 3.34, 0, 3.8, 0.12, 0.16));
+    g.add(fwMesh('box', redD, 0, 3.34, 0, 3.84, 0.13, 0.18));
+    /* 山墙封檐板（人字形白边） */
+    const slope = Math.atan2(1.12, 1.58), slabLen = Math.hypot(1.58, 1.12) + 0.04;
+    [1.86, -1.86].forEach(function(zz){
+      g.add(fwMesh('box', cream, -0.79, 2.78, zz, slabLen, 0.14, 0.09, 0, 0, slope));
+      g.add(fwMesh('box', cream, 0.79, 2.78, zz, slabLen, 0.14, 0.09, 0, 0, -slope));
+    });
+    /* 山墙小圆窗（阁楼窗） */
+    g.add(fwMesh('cyl', woodD, 0, 2.68, 1.88, 0.3, 0.07, 0.3, Math.PI / 2, 0, 0));
+    g.add(fwMesh('cyl', winMat, 0, 2.68, 1.915, 0.21, 0.05, 0.21, Math.PI / 2, 0, 0));
+    g.add(fwMesh('box', woodD, 0, 2.68, 1.94, 0.42, 0.05, 0.03));
+    g.add(fwMesh('box', woodD, 0, 2.68, 1.94, 0.05, 0.42, 0.03));
 
+    /* 烟囱：砖色 + 石帽 */
     g.add(fwMesh('box', fwMat('#b06a4a', { roughness: 0.95 }), -1.05, 3.0, -0.55, 0.42, 1.25, 0.42));
-    g.add(fwMesh('box', fwMat('#8f5238'), -1.05, 3.64, -0.55, 0.52, 0.12, 0.52));
+    g.add(fwMesh('box', fwMat('#8f5238'), -1.05, 3.64, -0.55, 0.56, 0.14, 0.56));
+    g.add(fwMesh('box', stone, -1.05, 3.73, -0.55, 0.62, 0.08, 0.62));
 
+    /* 门：门框 + 木门 + 把手 + 石阶 + 门边小灯 */
     g.add(fwMesh('box', woodD, 0, 0.66, 1.41, 0.74, 1.2, 0.08));
     g.add(fwMesh('box', wood, 0, 0.66, 1.45, 0.56, 1.0, 0.03));
+    g.add(fwMesh('box', woodD, 0, 1.32, 1.43, 0.94, 0.1, 0.12));
     g.add(fwMesh('sph', fwMat('#ffd76a', { roughness: 0.4, metalness: 0.3 }), 0.18, 0.66, 1.48, 0.05, 0.05, 0.05));
+    g.add(fwMesh('box', stone, 0, 0.05, 1.62, 0.98, 0.1, 0.34));
+    const doorLamp = new THREE.MeshStandardMaterial({ color: '#fff0be', emissive: '#ffbe4a', emissiveIntensity: 0.12, roughness: 0.35 });
+    FARM.lampMats.push(doorLamp);
+    g.add(fwMesh('box', fwMat('#4a4038', { roughness: 0.6, metalness: 0.3 }), 0.36, 1.55, 1.43, 0.05, 0.05, 0.12));
+    g.add(fwMesh('box', fwMat('#4a4038', { roughness: 0.6, metalness: 0.3 }), 0.36, 1.5, 1.49, 0.13, 0.04, 0.13));
+    g.add(fwMesh('box', doorLamp, 0.36, 1.44, 1.49, 0.09, 0.14, 0.09));
+
     g.add(fwMesh('box', woodD, 0, 1.72, 1.42, 0.52, 0.46, 0.07));
     g.add(fwMesh('box', winMat, 0, 1.72, 1.455, 0.38, 0.32, 0.05));
     g.add(fwMesh('box', woodD, 0, 1.72, 1.48, 0.05, 0.32, 0.03));
+    g.add(fwMesh('box', woodD, 0, 1.72, 1.48, 0.38, 0.05, 0.03));
 
+    /* 前窗：窗框 + 十字窗棂 + 窗台 + 百叶窗板 */
     [-1.05, 1.05].forEach(function(wx){
       g.add(fwMesh('box', woodD, wx, 1.42, 1.40, 0.66, 0.66, 0.05));
       g.add(fwMesh('box', winMat, wx, 1.42, 1.43, 0.52, 0.52, 0.06));
       g.add(fwMesh('box', woodD, wx, 1.42, 1.465, 0.05, 0.52, 0.03));
       g.add(fwMesh('box', woodD, wx, 1.42, 1.465, 0.52, 0.05, 0.03));
+      g.add(fwMesh('box', wood, wx, 1.1, 1.45, 0.78, 0.06, 0.14));
+      [-0.415, 0.415].forEach(function(dx){
+        g.add(fwMesh('box', fwMat('#6f9a6a', { roughness: 0.9 }), wx + dx, 1.42, 1.43, 0.15, 0.6, 0.045));
+        [1.26, 1.42, 1.58].forEach(function(ly){ g.add(fwMesh('box', woodD, wx + dx, ly, 1.46, 0.11, 0.025, 0.02)); });
+      });
     });
     [[1.66, 1], [-1.66, -1]].forEach(function(sw){
       g.add(fwMesh('box', woodD, sw[0], 1.42, 0.3, 0.05, 0.62, 0.62));
       g.add(fwMesh('box', winMat, sw[0] + sw[1] * 0.025, 1.42, 0.3, 0.06, 0.48, 0.48));
     });
 
+    /* 窗下花箱 */
     [[-1.05, 1.5], [1.05, 1.5]].forEach(function(fb){
       g.add(fwMesh('box', woodD, fb[0], 0.98, fb[1], 0.86, 0.16, 0.2));
       [['#ff7b9c', -0.25], ['#ffd23f', 0], ['#b388ff', 0.25]].forEach(function(fl){
         g.add(fwMesh('sph', fwMat(fl[0]), fb[0] + fl[1], 1.12, fb[1] + 0.02, 0.08, 0.08, 0.08, 0, 0, 0, false));
+        g.add(fwMesh('cyl', fwMat('#4f9e44'), fb[0] + fl[1], 1.04, fb[1] + 0.02, 0.02, 0.12, 0.02, 0, 0, 0, false));
       });
     });
 
@@ -3538,23 +3577,49 @@ for (const u of [
 
   function makeWindmill3D(){
     const g = new THREE.Group();
-    const cream = fwMat('#f5ead2', { roughness: 0.9 }), red = fwMat('#c94b3b', { roughness: 0.8 }), wood = fwMat('#8a5a2f'), woodL = fwMat('#c89a63'), stone = fwMat('#b0a898', { roughness: 0.95 });
-    g.add(fwMesh('cyl', stone, 0, 0.16, 0, 1.0, 0.32, 1.0));
-    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.94, 3.3, 14), cream);
+    const cream = fwMat('#f5ead2', { roughness: 0.9 }), red = fwMat('#c94b3b', { roughness: 0.8 }), wood = fwMat('#8a5a2f'), woodD = fwMat('#7d5330'), woodL = fwMat('#c89a63'), stone = fwMat('#b0a898', { roughness: 0.95 });
+    /* 两级石座 */
+    g.add(fwMesh('cyl', stone, 0, 0.11, 0, 1.16, 0.22, 1.16));
+    g.add(fwMesh('cyl', stone, 0, 0.32, 0, 0.98, 0.2, 0.98));
+    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.92, 3.3, 22), cream);
     tower.position.y = 1.65; tower.castShadow = true; tower.receiveShadow = true; g.add(tower);
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.72, 0.86, 14), red);
-    roof.position.y = 3.72; roof.castShadow = true; g.add(roof);
-    g.add(fwMesh('box', wood, 0, 0.46, 0.86, 0.42, 0.62, 0.08));
+    /* 木腰线 + 一圈小回廊 */
+    g.add(fwMesh('cyl', wood, 0, 1.16, 0, 0.95, 0.09, 0.95));
+    g.add(fwMesh('cyl', wood, 0, 1.56, 0, 0.97, 0.09, 0.97));
+    g.add(fwMesh('torus', wood, 0, 1.78, 0, 1.0, 1.0, 0.5, Math.PI / 2, 0, 0));
+    for (let k = 0; k < 10; k++) {
+      const a = k / 10 * Math.PI * 2;
+      g.add(fwMesh('cyl', wood, Math.cos(a) * 0.97, 1.64, Math.sin(a) * 0.97, 0.03, 0.32, 0.03, 0, 0, 0, false));
+    }
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(0.74, 0.9, 22), red);
+    roof.position.y = 3.74; roof.castShadow = true; g.add(roof);
+    g.add(fwMesh('cyl', wood, 0, 4.28, 0, 0.045, 0.24, 0.045));
+    g.add(fwMesh('sph', fwMat('#ffd76a', { roughness: 0.4, metalness: 0.3 }), 0, 4.4, 0, 0.07, 0.07, 0.07));
+    /* 风向标 */
+    g.add(fwMesh('box', wood, 0, 4.52, 0.02, 0.46, 0.045, 0.03, 0, 0.5, 0));
+    g.add(fwMesh('cone4', wood, 0.27, 4.52, 0.1, 0.09, 0.16, 0.09, 0, 0.5, -Math.PI / 2));
+    g.add(fwMesh('box', wood, -0.2, 4.52, -0.08, 0.16, 0.12, 0.03, 0, 0.5, 0));
+    /* 门：门框 + 石阶 + 灯 */
+    g.add(fwMesh('box', woodD, 0, 0.66, 0.86, 0.5, 0.86, 0.07));
+    g.add(fwMesh('box', wood, 0, 0.66, 0.895, 0.36, 0.72, 0.03));
+    g.add(fwMesh('box', woodD, 0, 1.11, 0.87, 0.62, 0.08, 0.1));
+    g.add(fwMesh('box', stone, 0, 0.04, 1.12, 0.66, 0.08, 0.34));
     const winMat = FARM.windowMats[0] || fwMat('#ffe9a8');
-    g.add(fwMesh('box', wood, 0, 2.05, 0.64, 0.34, 0.34, 0.06));
-    g.add(fwMesh('box', winMat, 0, 2.05, 0.67, 0.24, 0.24, 0.05));
-    const blades = new THREE.Group(); blades.position.set(0, 2.86, 0.72);
-    blades.add(fwMesh('sph', wood, 0, 0, 0, 0.16, 0.16, 0.12));
+    g.add(fwMesh('box', woodD, 0, 2.06, 0.63, 0.42, 0.42, 0.07));
+    g.add(fwMesh('box', winMat, 0, 2.06, 0.665, 0.28, 0.28, 0.05));
+    g.add(fwMesh('box', woodD, 0, 2.06, 0.69, 0.04, 0.28, 0.03));
+    g.add(fwMesh('box', woodD, 0, 2.06, 0.69, 0.28, 0.04, 0.03));
+    g.add(fwMesh('box', wood, 0, 1.82, 0.66, 0.5, 0.05, 0.1));
+    /* 扇叶：长臂 + 帆布 + 木格栅 + 轮毂 */
+    const blades = new THREE.Group(); blades.position.set(0, 2.98, 0.84);
+    const hub = fwMesh('cyl', wood, 0, 0, -0.02, 0.2, 0.2, 0.2, Math.PI / 2, 0, 0); hub.castShadow = true; blades.add(hub);
+    blades.add(fwMesh('sph', fwMat('#ffd76a', { roughness: 0.4, metalness: 0.3 }), 0, 0, 0.1, 0.07, 0.07, 0.05));
     for (let k = 0; k < 4; k++) {
-      const arm = new THREE.Group(); arm.rotation.z = k * Math.PI / 2;
-      arm.add(fwMesh('box', wood, 0, 0.78, 0, 0.12, 1.5, 0.06));
-      arm.add(fwMesh('box', woodL, 0.2, 0.92, -0.01, 0.36, 1.02, 0.035));
-      [0.84, 1.14, 1.44].forEach(function(ry){ arm.add(fwMesh('box', wood, 0.2, ry, 0.0, 0.4, 0.07, 0.05)); });
+      const arm = new THREE.Group(); arm.rotation.z = k * Math.PI / 2 + 0.3;
+      arm.add(fwMesh('box', wood, 0, 0.92, 0, 0.11, 1.84, 0.06));
+      arm.add(fwMesh('box', woodL, 0.25, 1.05, -0.015, 0.46, 1.24, 0.035));
+      [0.5, 0.82, 1.14, 1.46].forEach(function(ry){ arm.add(fwMesh('box', wood, 0.25, ry, 0.005, 0.5, 0.055, 0.05)); });
+      arm.add(fwMesh('box', wood, 0.47, 1.05, 0.005, 0.05, 1.3, 0.05));
       blades.add(arm);
     }
     g.add(blades);
@@ -3569,10 +3634,24 @@ for (const u of [
     g.add(fwMesh('box', wood, 0, 1.32, 0, 1.3, 0.08, 0.08));
     g.add(fwMesh('sph', skin, 0, 1.62, 0, 0.23, 0.23, 0.23));
     g.add(fwMesh('cyl', hat, 0, 1.8, 0, 0.34, 0.045, 0.34));
+    g.add(fwMesh('cyl', wood, 0, 1.835, 0, 0.235, 0.05, 0.235));
     g.add(fwMesh('cone', hat, 0, 1.95, 0, 0.22, 0.32, 0.22));
     g.add(fwMesh('box', cloth, 0, 1.08, 0, 0.58, 0.52, 0.34));
     g.add(fwMesh('box', cloth2, 0, 0.62, 0, 0.34, 0.46, 0.26));
-    [-0.66, 0.66].forEach(function(x){ g.add(fwMesh('cone', straw, x, 1.28, 0, 0.08, 0.2, 0.08, 0, 0, x > 0 ? -1.4 : 1.4)); });
+    /* 围巾、麻绳腰带、纽扣、补丁 */
+    g.add(fwMesh('box', fwMat('#e0d3b4'), 0, 1.34, 0.06, 0.46, 0.12, 0.3));
+    g.add(fwMesh('box', fwMat('#e8c468'), 0.2, 1.24, 0.16, 0.12, 0.3, 0.08, 0, 0, 0.12));
+    g.add(fwMesh('cyl', straw, 0, 0.86, 0, 0.3, 0.05, 0.27));
+    [1.18, 1.07, 0.96].forEach(function(by){ g.add(fwMesh('sph', fwMat('#3c2e1d'), 0.09, by, 0.176, 0.03, 0.03, 0.02, 0, 0, 0, false)); });
+    g.add(fwMesh('box', straw, -0.13, 1.08, 0.176, 0.14, 0.14, 0.02, 0, 0, 0.3, false));
+    /* 草人手臂 + 草穗手指 */
+    [-0.66, 0.66].forEach(function(x){
+      g.add(fwMesh('cone', straw, x, 1.28, 0, 0.08, 0.2, 0.08, 0, 0, x > 0 ? -1.4 : 1.4));
+      const sgn = x > 0 ? 1 : -1;
+      [-0.07, 0, 0.07].forEach(function(o){
+        g.add(fwMesh('cyl', straw, x + sgn * 0.12, 1.34 + o, o * 0.6, 0.018, 0.14, 0.018, 0.3, 0, sgn * 1.1, false));
+      });
+    });
     [-0.17, 0.17].forEach(function(x){ g.add(fwMesh('sph', fwMat('#3c2e1d'), x, 1.65, 0.2, 0.03, 0.03, 0.02, 0, 0, 0, false)); });
     return g;
   }
@@ -3627,37 +3706,48 @@ for (const u of [
   function makeTree3D(kind){
     const g = new THREE.Group();
     const trunk = fwMat('#8a5a2f', { roughness: 0.92 });
-    g.add(fwMesh('cone', trunk, 0, 0.22, 0, 0.32, 0.44, 0.32));
+    const trunkD = fwMat('#7d5330', { roughness: 0.94 });
+    /* 根部外扩 + 锥形主干，不再是直筒 */
+    g.add(fwMesh('cone', trunkD, 0, 0.13, 0, 0.36, 0.3, 0.36));
     if (kind === 'pine') {
-      g.add(fwMesh('cyl', trunk, 0, 0.78, 0, 0.19, 1.5, 0.19));
-      const g1 = fwMat('#3f7d46'), g2 = fwMat('#4a8c50'), g3 = fwMat('#569a58'), g4 = fwMat('#63a862');
-      g.add(fwMesh('cone', g1, 0, 1.6, 0, 1.32, 1.5, 1.32));
-      g.add(fwMesh('cone', g2, 0.12, 2.28, 0.08, 1.05, 1.4, 1.05, 0, 0.5, 0));
-      g.add(fwMesh('cone', g3, -0.08, 2.92, -0.05, 0.82, 1.3, 0.82, 0, 1.1, 0));
-      g.add(fwMesh('cone', g4, 0.02, 3.52, 0.02, 0.56, 1.1, 0.56, 0, 1.7, 0));
+      g.add(fwMesh('cylT', trunk, 0, 0.85, 0, 0.2, 1.7, 0.2));
+      const tiers = [
+        [1.22, 1.34, 1.42, '#3f7d46'], [1.7, 1.76, 1.22, '#44854c'], [2.18, 2.16, 1.04, '#4a8c50'],
+        [2.62, 2.52, 0.88, '#569a58'], [3.02, 2.86, 0.72, '#5fa25f'], [3.4, 3.16, 0.56, '#63a862'], [3.72, 3.42, 0.4, '#6cab6a']
+      ];
+      tiers.forEach(function(L, i){
+        g.add(fwMesh('cone', fwMat(L[3], { roughness: 0.9 }), (i % 2 ? 0.05 : -0.04), L[1], (i % 3 - 1) * 0.035, L[2], L[0], L[2], 0, i * 0.8, 0));
+      });
     } else {
       const isC = kind === 'cherry', isA = kind === 'apple';
       const fol = fwMat(isC ? '#f2a6c0' : (isA ? '#5d9f4b' : '#5a9a4a'), { roughness: 0.9 });
       const fol2 = fwMat(isC ? '#f7bfd3' : (isA ? '#6eb35a' : '#6cae58'), { roughness: 0.9 });
-      const folD = fwMat(isC ? '#e58eae' : '#4d8a41', { roughness: 0.9 });
-      const fol3 = fwMat(isC ? '#fbd3e0' : (isA ? '#7cc267' : '#7dbd66'), { roughness: 0.9 });
-      g.add(fwMesh('cyl', trunk, 0, 0.95, 0, 0.18, 1.9, 0.18));
-      g.add(fwMesh('cyl', trunk, 0.28, 1.6, 0.1, 0.09, 0.7, 0.09, 0, 0, -0.7, false));
-      g.add(fwMesh('sph', folD, 0, 2.12, 0, 1.02, 0.86, 1.02));
-      g.add(fwMesh('sph', fol, 0, 2.38, 0, 0.92, 0.76, 0.92));
-      g.add(fwMesh('sph', fol2, 0.78, 2.12, 0.32, 0.66, 0.56, 0.66));
-      g.add(fwMesh('sph', fol2, -0.76, 2.16, -0.28, 0.68, 0.58, 0.68));
-      g.add(fwMesh('sph', fol, 0.06, 1.98, -0.76, 0.66, 0.54, 0.66));
-      g.add(fwMesh('sph', fol3, 0.1, 2.3, 0.74, 0.58, 0.48, 0.58));
-      g.add(fwMesh('sph', fol3, -0.5, 2.62, 0.4, 0.46, 0.4, 0.46));
+      const folD = fwMat(isC ? '#e58eae' : '#4d8a41', { roughness: 0.92 });
+      const fol3 = fwMat(isC ? '#fbd3e0' : (isA ? '#7cc267' : '#7dbd66'), { roughness: 0.88 });
+      g.add(fwMesh('cylT', trunk, 0, 0.95, 0, 0.21, 1.9, 0.21));
+      g.add(fwMesh('cylT', trunk, 0.3, 1.62, 0.08, 0.09, 0.72, 0.09, 0, 0, -0.68, false));
+      g.add(fwMesh('cylT', trunk, -0.26, 1.72, -0.1, 0.075, 0.62, 0.075, 0, 0, 0.62, false));
+      /* 冠层：深色底层撑轮廓 + 中层蓬松 + 顶部受光层，多球错落出伞形 */
+      g.add(fwMesh('sph', folD, 0, 2.08, 0, 1.06, 0.86, 1.06, 0, 0.4, 0));
+      g.add(fwMesh('sph', fol, 0, 2.38, 0, 0.9, 0.74, 0.9, 0, 0.9, 0));
+      const lobes = [
+        [0.82, 2.16, 0.3, 0.62, 0.52, 0.58, 0.4, 'a'], [-0.8, 2.2, -0.26, 0.64, 0.54, 0.6, 1.6, 'a'],
+        [0.06, 2.02, -0.78, 0.62, 0.5, 0.6, 2.4, 'b'], [0.12, 2.26, 0.76, 0.56, 0.46, 0.56, 3.1, 'b'],
+        [-0.64, 2.46, 0.5, 0.48, 0.42, 0.48, 4.2, 'c'], [0.66, 2.52, -0.34, 0.46, 0.4, 0.46, 5.1, 'c'],
+        [0.04, 2.86, 0.06, 0.55, 0.44, 0.55, 0.7, 'c']
+      ];
+      lobes.forEach(function(L){
+        const m = L[7] === 'a' ? fol2 : (L[7] === 'b' ? fol : fol3);
+        g.add(fwMesh('sph', m, L[0], L[1], L[2], L[3], L[4], L[5], 0.16, L[6], 0.2));
+      });
       if (isA) {
         const ap = fwMat('#e33b32', { roughness: 0.42 });
-        [[0.84, 1.98, 0.58], [-0.8, 1.9, 0.46], [0.24, 1.82, 0.94], [-0.3, 2.1, 0.94], [0.7, 2.22, -0.42], [-0.8, 2.28, -0.44], [0.5, 2.72, 0.3], [-0.2, 2.76, 0.46]].forEach(function(p){
-          g.add(fwMesh('sph', ap, p[0], p[1], p[2], 0.155, 0.155, 0.155));
+        [[0.86, 1.95, 0.56], [-0.82, 1.88, 0.46], [0.26, 1.78, 0.92], [-0.32, 2.08, 0.94], [0.7, 2.2, -0.44], [-0.82, 2.26, -0.46], [0.5, 2.68, 0.3], [-0.24, 2.72, 0.46], [-0.62, 2.02, 0.86], [0.98, 2.3, 0.14], [0.18, 2.5, -0.86]].forEach(function(p){
+          g.add(fwMesh('sph', ap, p[0], p[1], p[2], 0.15, 0.15, 0.15));
         });
       } else if (isC) {
         const bl = fwMat('#ffe4ef', { roughness: 0.7 });
-        [[0.85, 2.0, 0.6], [-0.82, 1.92, 0.5], [0.25, 1.84, 0.96], [-0.3, 2.14, 0.96], [0.72, 2.24, -0.44], [-0.82, 2.3, -0.46], [0.52, 2.76, 0.32], [-0.22, 2.8, 0.5], [0.1, 2.95, -0.2]].forEach(function(p){
+        [[0.86, 2.0, 0.58], [-0.84, 1.92, 0.48], [0.24, 1.82, 0.96], [-0.32, 2.12, 0.96], [0.74, 2.22, -0.46], [-0.84, 2.28, -0.48], [0.54, 2.74, 0.3], [-0.24, 2.78, 0.48], [0.1, 2.94, -0.18], [0.86, 2.54, -0.2], [-0.46, 2.6, -0.72]].forEach(function(p){
           g.add(fwMesh('sph', bl, p[0], p[1], p[2], 0.1, 0.1, 0.1, 0, 0, 0, false));
         });
       }
