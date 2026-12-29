@@ -147,11 +147,11 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 /* 底部操作区 */
 .farm-bottom{position:absolute;left:0;right:0;bottom:0;z-index:12;padding:26px 10px 4px;background:linear-gradient(180deg,rgba(255,247,224,0) 0%,rgba(255,247,224,.5) 28%,rgba(255,246,222,.88) 60%,rgba(255,246,222,.97) 100%);pointer-events:none;}
 .farm-bottom>*{pointer-events:auto;}
-.quickbar{display:flex;justify-content:center;gap:18px;margin-bottom:6px;}
+.quickbar{display:flex;justify-content:center;gap:9px;margin-bottom:6px;}
 .qbtn{position:relative;display:flex;flex-direction:column;align-items:center;}
-.qbtn .q-ic{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff7de,#f2cf90 58%,#dfa95d);border:2.5px solid #fffaec;box-shadow:0 3px 0 rgba(120,70,25,.45),0 6px 12px rgba(60,30,5,.25);display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;transition:transform .1s;}
+.qbtn .q-ic{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff7de,#f2cf90 58%,#dfa95d);border:2.5px solid #fffaec;box-shadow:0 3px 0 rgba(120,70,25,.45),0 6px 12px rgba(60,30,5,.25);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;transition:transform .1s;}
 .qbtn:active .q-ic{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 rgba(120,70,25,.45);}
-.qbtn .q-tx{margin-top:-7px;position:relative;z-index:1;font-size:11px;font-weight:900;color:#5f3c17;background:linear-gradient(180deg,#fffaf0,#f7e3bb);border:1.5px solid #e2bd80;padding:1px 9px;border-radius:99px;box-shadow:0 1px 0 rgba(120,70,25,.25);white-space:nowrap;}
+.qbtn .q-tx{margin-top:-7px;position:relative;z-index:1;font-size:10.5px;font-weight:900;color:#5f3c17;background:linear-gradient(180deg,#fffaf0,#f7e3bb);border:1.5px solid #e2bd80;padding:1px 9px;border-radius:99px;box-shadow:0 1px 0 rgba(120,70,25,.25);white-space:nowrap;}
 .qdot{position:absolute;top:-2px;right:2px;z-index:2;background:#ff6b57;color:#fff;font-size:9px;font-weight:900;min-width:17px;height:17px;padding:0 4px;border-radius:99px;border:2px solid #fff;line-height:13px;text-align:center;display:flex;align-items:center;justify-content:center;}
 .seed-dock{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;}
 .seed-dock::-webkit-scrollbar{display:none;}
@@ -212,7 +212,10 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 
 .order-card{background:#fffdf6;border-radius:18px;padding:12px;box-shadow:0 2px 0 rgba(140,95,35,.16);}
 .oc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;}
-.oc-from{font-size:12px;font-weight:800;color:#5a3a18;}
+.oc-from{display:flex;align-items:center;font-size:12px;font-weight:800;color:#5a3a18;gap:5px;min-width:0;}
+.oc-ava{width:26px;height:26px;border-radius:50%;background:#c9934f;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);}
+.oc-fname{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.oc-fname small{font-size:8.5px;font-weight:800;color:#8a6a3e;background:#f1e3c4;padding:0 5px;border-radius:99px;}
 .oc-reward{font-size:11px;font-weight:900;color:#a25f00;background:#fff3d6;padding:2px 8px;border-radius:99px;white-space:nowrap;}
 .oc-reqs{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
 .oc-req{display:flex;align-items:center;gap:8px;background:#f9f2e1;border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;color:#4a3418;}
@@ -312,6 +315,20 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .linkbtn.danger{color:#c5462c;background:#fdece6;}
 
 /* 邻居家 */
+.nb-tabs{display:flex;gap:6px;margin:10px 0 8px;}
+.nb-tab{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;background:#f6ecd6;border:2px solid transparent;border-radius:14px;padding:6px 2px 5px;transition:transform .1s;}
+.nb-tab:active{transform:scale(.96);}
+.nb-tab.active{background:#fffaf0;border-color:var(--nbc,#7ed957);box-shadow:0 2px 0 rgba(120,70,25,.18);}
+.nb-ava{font-size:21px;line-height:1.1;}
+.nb-tname{font-size:10.5px;font-weight:900;color:#5a3c1c;}
+.nb-tdot{position:absolute;top:-5px;right:-4px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:#ff6b57;color:#fff;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;line-height:1;}
+.nb-tdot.done{background:#8fbf6f;}
+.nb-banner{display:flex;align-items:center;gap:9px;border:1.5px solid #ead9b6;border-radius:14px;padding:7px 10px;margin-bottom:4px;}
+.nb-bava{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14);}
+.nb-btxt{display:flex;flex-direction:column;line-height:1.35;min-width:0;}
+.nb-btxt b{font-size:12.5px;color:#4a3418;display:flex;align-items:center;gap:5px;}
+.nb-btxt b small{font-size:8.5px;font-weight:800;color:#8a6a3e;background:#f1e3c4;padding:0 5px;border-radius:99px;}
+.nb-btxt span{font-size:10.5px;color:#7c6444;}
 .nb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;}
 .nb-plot{background:#f9f2e1;border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid transparent;transition:transform .1s;}
 .nb-plot:not(.taken):active{transform:scale(.95);border-color:#7ed957;}
@@ -322,6 +339,32 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .nb-tag{font-size:9px;font-weight:800;color:#2f7d3c;background:#dff3cf;padding:1px 7px;border-radius:99px;}
 .nb-foot{text-align:center;font-size:11px;color:#9a8262;margin-bottom:10px;}
 .nb-foot b{color:#a2620f;font-size:13px;}
+
+/* 土地升级 */
+.land-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f6eedb;border-radius:14px;padding:8px 10px;margin:8px 0 2px;}
+.land-info{display:flex;align-items:center;gap:8px;min-width:0;}
+.land-emoji{width:34px;height:34px;border-radius:10px;background:#f3e2bd;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;}
+.land-emoji.t2,.li-ic.t2{background:#6e5b45;}
+.land-emoji.t3,.li-ic.t3{background:linear-gradient(180deg,#ffe48a,#f2b33d);}
+.land-emoji.t4,.li-ic.t4{background:linear-gradient(180deg,#d6f6ef,#78d8e8);}
+.land-info b{display:block;font-size:12.5px;color:#4a3418;line-height:1.25;}
+.land-info small{font-size:10px;color:#8a6e48;}
+.land-btn{flex:none;font-size:10.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#f5b942,#e08a1e);padding:6px 9px;border-radius:10px;box-shadow:0 2px 0 #b06a10;white-space:nowrap;}
+.land-max{font-size:10px;font-weight:900;color:#a08a5e;background:#efe4cb;padding:5px 8px;border-radius:9px;white-space:nowrap;}
+.land-legend{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 8px;}
+.land-legend span{font-size:9.5px;font-weight:800;color:#6d4f25;background:#f4e8cd;padding:2px 7px;border-radius:99px;}
+.land-list{display:flex;flex-direction:column;gap:6px;max-height:44vh;overflow:auto;margin-bottom:10px;}
+.land-item{display:flex;align-items:center;gap:8px;background:#fbf5e6;border-radius:12px;padding:6px 8px;}
+.li-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;background:#f3e2bd;}
+.li-info{flex:1;min-width:0;}
+.li-name{font-size:12px;font-weight:900;color:#4a3418;}
+.li-sub{font-size:9.5px;color:#8a6e48;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.li-btn{flex:none;font-size:10px;font-weight:900;color:#fff;background:linear-gradient(180deg,#68c767,#3f9a4f);padding:5px 8px;border-radius:9px;box-shadow:0 2px 0 #2c7a38;white-space:nowrap;}
+.li-max{font-size:9.5px;font-weight:900;color:#a08a5e;background:#efe4cb;padding:4px 7px;border-radius:8px;white-space:nowrap;}
+.up-effect{display:flex;gap:8px;margin:8px 0;}
+.up-effect div{flex:1;background:#f6eedb;border-radius:12px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;}
+.up-effect b{font-size:10px;color:#7c6444;}
+.up-effect span{font-size:13px;font-weight:900;color:#2f7d3c;}
 
 /* 提示与特效 */
 .toast-wrap{position:fixed;top:86px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:120;pointer-events:none;width:max-content;max-width:88vw;}
@@ -457,6 +500,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .pm-price{display:flex;align-items:center;gap:1px;font-size:8.5px;font-weight:900;color:#ffe3a0;letter-spacing:.1px;}
 .pm-price i{font-style:normal;font-size:8px;}
 .pm-lv{font-size:7px;font-weight:800;color:#e6d3b3;opacity:.92;}
+.pm-tier{display:inline-flex;align-items:center;gap:1px;font-size:8px;font-weight:900;color:#5a3410;background:linear-gradient(180deg,#fff4c8,#ffd760);border:1px solid #fff6da;border-radius:99px;padding:0 4px;margin-bottom:1px;line-height:13px;box-shadow:0 1px 2px rgba(0,0,0,.35);}
+.pm-tier.t2{background:linear-gradient(180deg,#e8d9c2,#c9ae8a);color:#3d2a16;}
+.pm-tier.t4{background:linear-gradient(180deg,#e8fbff,#9fe6f2);color:#0f5a6b;}
 .pm-eta{background:rgba(48,30,10,.72);color:#fff8e6;font-size:9px;font-weight:800;padding:0 5px;border-radius:99px;border:1px solid rgba(255,240,200,.4);margin-bottom:1px;letter-spacing:.2px;}
 .pm-bar{width:38px;height:5px;background:rgba(40,24,8,.55);border-radius:99px;overflow:hidden;border:1px solid rgba(255,238,200,.5);}
 .pm-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#c8ea6b,#65bf52);border-radius:99px;}
@@ -518,7 +564,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
         <button class="qbtn" data-action="waterall"><span class="q-ic">💧</span><span class="q-tx">一键浇水</span></button>
         <button class="qbtn" data-action="fertpanel"><span class="q-ic">🌿</span><span class="qdot" id="fertDot">0</span><span class="q-tx">施肥</span></button>
         <button class="qbtn" id="btnHarvestAll" data-action="harvestall"><span class="q-ic">🧺</span><span class="q-tx">一键收获</span></button>
-        <button class="qbtn" data-action="neighbor"><span class="q-ic">🏡</span><span class="qdot" id="neighborDot">3</span><span class="q-tx">邻居家</span></button>
+        <button class="qbtn" data-action="landsheet"><span class="q-ic">🌾</span><span class="q-tx">土地</span></button>
+        <button class="qbtn" data-action="neighbor"><span class="q-ic">🏡</span><span class="qdot" id="neighborDot">8</span><span class="q-tx">邻居家</span></button>
       </div>
       <div class="seed-dock" id="seedDock"></div>
       <div class="tip-line" id="tipLine">💡 点空地播种，成熟后点一下收获</div>
@@ -610,6 +657,26 @@ for (const u of [
     { cost:2400, lvl:12 }, { cost:3000, lvl:15 }, { cost:3800, lvl:18 }, { cost:5000, lvl:21 }
   ];
 
+  const FRIENDS = [
+    { id: 'jindao', name: '金导', emoji: '👨‍🏫', title: '导师', color: '#4f7fd0', line: '论文先放一放，来我农场摘点菜补补脑子～' },
+    { id: 'huang',  name: '黄总', emoji: '🤵', title: '老总', color: '#c08a1e', line: '年轻人随便摘，别跟我客气！' },
+    { id: 'ok',     name: 'OK',  emoji: '🫡', title: 'OK哥', color: '#3a9e66', line: 'OK OK，随便摘，都 OK！' },
+    { id: 'baozi',  name: '包子', emoji: '🥟', title: '包子铺', color: '#d96f4a', line: '刚出笼的包子，换你一颗菜～' }
+  ];
+
+  /* 土地等级：1 黄土地 → 2 肥沃黑土 → 3 金穗灵田 → 4 钻石田 */
+  const SOIL_TIERS = [
+    null,
+    { name: '黄土地',   emoji: '🟫', speed: 1.0,  bonus: 0, cost: 0,    lvl: 1,  desc: '基础土地' },
+    { name: '肥沃黑土', emoji: '🌱', speed: 1.2,  bonus: 1, cost: 300,  lvl: 3,  desc: '生长 +20% · 收成 +1' },
+    { name: '金穗灵田', emoji: '🌾', speed: 1.45, bonus: 2, cost: 1500, lvl: 6,  desc: '生长 +45% · 收成 +2' },
+    { name: '钻石田',   emoji: '💎', speed: 1.8,  bonus: 3, cost: 6000, lvl: 10, desc: '生长 +80% · 收成 +3' }
+  ];
+  function tierOf(p){ return Math.min(4, Math.max(1, (p && p.tier) || 1)); }
+  function tierInfo(t){ return SOIL_TIERS[t] || SOIL_TIERS[1]; }
+  function nextTier(p){ const t = tierOf(p); return t < 4 ? SOIL_TIERS[t + 1] : null; }
+  function friendByName(n){ return FRIENDS.find(f => f.name === n) || null; }
+
   const TIPS = [
     '💡 点空地播种，成熟后点一下收获',
     '💡 浇水进度 +20%，每季只能浇一次',
@@ -617,7 +684,8 @@ for (const u of [
     '💡 仓库价格每 5 分钟波动一次，趁高价卖',
     '💡 点生长中的地块可以施肥、铲除',
     '💡 点底部「施肥」可一键给所有作物施肥加速',
-    '💡 邻居家每 5 分钟刷新，能摘 3 个菜',
+    '💡 金导、黄总、OK、包子 4 位邻居，每家每 5 分钟能摘 2 个菜',
+    '💡 点底部「土地」可升级地块：长得更快、收成更多',
     '💡 完成订单能拿金币和经验，别错过',
     '💡 离开以后，作物也会继续生长哦'
   ];
@@ -637,7 +705,7 @@ for (const u of [
   function fmtTime(sec){ sec = Math.max(0, Math.ceil(sec)); const m = Math.floor(sec / 60), s = sec % 60; return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
   function fmtDur(sec){ if (sec < 60) return sec + '秒'; const m = Math.floor(sec / 60), s = sec % 60; return s ? (m + '分' + s + '秒') : (m + '分钟'); }
   function unlockInfo(i){ return PLOT_UNLOCKS[i - 4] || { cost: 0, lvl: 1 }; }
-  function emptyPlot(){ return { locked: false, crop: null }; }
+  function emptyPlot(){ return { locked: false, crop: null, tier: 1 }; }
 
   /* ================= DOM 引用 ================= */
   const app = $('#app');
@@ -687,7 +755,7 @@ for (const u of [
       selectedSeed: 'carrot',
       market: {},
       marketAt: now,
-      neighbor: null,
+      neighbors: null,
       guideSeen: false,
       redeemed: {}
     };
@@ -699,6 +767,7 @@ for (const u of [
     if (!p || p.locked) return { locked: true };
     return {
       locked: false,
+      tier: Math.min(4, Math.max(1, Math.round(p.tier || 1))),
       crop: p.crop || null,
       progress: Math.max(0, Math.min(1, typeof p.progress === 'number' ? p.progress : 0)),
       last: p.last || Date.now(),
@@ -729,6 +798,9 @@ for (const u of [
     out.orders = Array.isArray(s.orders) ? s.orders : [];
     out.redeemed = (s.redeemed && typeof s.redeemed === 'object') ? s.redeemed : {};
     delete out.weather;   // 老存档里残留的天气字段，直接丢弃
+    out.neighbors = (s.neighbors && typeof s.neighbors === 'object') ? s.neighbors : null;
+    delete out.neighbor;  // 旧版单邻居字段
+    out.orders = (Array.isArray(s.orders) ? s.orders : []).map(o => (o && !FRIENDS.some(f => f.name === o.from)) ? Object.assign({}, o, { from: pickOne(FRIENDS).name }) : o);
     if (typeof out.level !== 'number' || out.level < 1) out.level = 1;
     if (typeof out.xp !== 'number') out.xp = 0;
     if (typeof out.coins !== 'number') out.coins = 0;
@@ -919,7 +991,7 @@ for (const u of [
     if (!p.pest && p.pestAt != null && p.progress >= p.pestAt) p.pest = true;
     let rem = dt, guard = 0;
     while (rem > 0 && p.progress < 1 && guard++ < 6) {
-      const speed = p.pest ? 0.5 : 1;
+      const speed = (p.pest ? 0.5 : 1) * tierInfo(tierOf(p)).speed;
       if (!p.pest && p.pestAt != null && p.progress < p.pestAt) {
         const needSec = (p.pestAt - p.progress) * c.time / speed;
         if (rem >= needSec) {
@@ -962,12 +1034,17 @@ for (const u of [
 
   function plotSig(p){
     if (p.locked) return 'L';
+    const tr = tierOf(p);
     if (!p.crop) {
       const sid = state.selectedSeed;
-      return 'E|' + ((sid && (state.seeds[sid] || 0) > 0) ? sid : '-');
+      return 'E|' + tr + '|' + ((sid && (state.seeds[sid] || 0) > 0) ? sid : '-');
     }
-    if (p.progress >= 1) return 'M|' + p.crop;
-    return 'G|' + p.crop + '|' + stageOf(p.progress) + '|' + (p.watered ? 1 : 0) + '|' + (p.pest ? 1 : 0);
+    if (p.progress >= 1) return 'M|' + p.crop + '|' + tr;
+    return 'G|' + p.crop + '|' + stageOf(p.progress) + '|' + (p.watered ? 1 : 0) + '|' + (p.pest ? 1 : 0) + '|' + tr;
+  }
+  function tierTag(p){
+    const t = tierOf(p);
+    return t > 1 ? '<span class="pm-tier t' + t + '">' + tierInfo(t).emoji + t + '</span>' : '';
   }
 
   function applyPlotCell(i, p){
@@ -984,18 +1061,19 @@ for (const u of [
       el.classList.add('pm-empty');
       const sid = state.selectedSeed;
       const hasSeed = sid && (state.seeds[sid] || 0) > 0;
-      el.innerHTML = '<div class="pm-in"><div class="pm-plus">' + (hasSeed ? '<span class="pm-ghost">' + csIcon(sid) + '</span>' : '<span>🌱</span>') + '<span class="pm-plusic">＋</span></div></div>';
+      el.innerHTML = '<div class="pm-in">' + tierTag(p) + '<div class="pm-plus">' + (hasSeed ? '<span class="pm-ghost">' + csIcon(sid) + '</span>' : '<span>🌱</span>') + '<span class="pm-plusic">＋</span></div></div>';
       return;
     }
     if (p.progress >= 1) {
       el.classList.add('pm-ready');
-      el.innerHTML = '<div class="pm-in"><div class="pm-ready-tag">⭐ 可摘</div></div>';
+      el.innerHTML = '<div class="pm-in">' + tierTag(p) + '<div class="pm-ready-tag">⭐ 可摘</div></div>';
       return;
     }
     el.classList.add('pm-growing');
     if (p.watered) el.classList.add('pm-watered');
     if (p.pest) el.classList.add('pm-haspest');
     el.innerHTML = '<div class="pm-in">' +
+      tierTag(p) +
       '<div class="pm-eta"></div>' +
       (p.watered ? '<span class="pm-badge pm-water">💧</span>' : '') +
       (p.pest ? '<span class="pm-badge pm-pest">🐛</span>' : '') +
@@ -1021,7 +1099,7 @@ for (const u of [
           eta.style.display = 'none';
         } else {
           eta.style.display = '';
-          eta.textContent = fmtTime((1 - p.progress) * crop(p.crop).time);
+          eta.textContent = fmtTime((1 - p.progress) * crop(p.crop).time / tierInfo(tierOf(p)).speed);
         }
       }
     }
@@ -1085,7 +1163,7 @@ for (const u of [
 
   function updateNeighborBadge(){
     if (!neighborDot) return;
-    const left = (state.neighbor && state.neighbor.left) || 0;
+    const left = neighborLeftTotal();
     neighborDot.style.display = left > 0 ? 'flex' : 'none';
     neighborDot.textContent = left;
   }
@@ -1194,7 +1272,7 @@ for (const u of [
     ids.forEach(id => { total += priceOf(id) * state.products[id]; });
     let listHTML = '';
     if (!ids.length) {
-      listHTML = '<div class="empty-box"><div class="eb-emoji">🧺</div><div class="eb-title">仓库空空的</div><div class="eb-sub">收获的作物会放在这里，趁高价卖给村民吧</div></div>';
+      listHTML = '<div class="empty-box"><div class="eb-emoji">🧺</div><div class="eb-title">仓库空空的</div><div class="eb-sub">收获的作物会放在这里，趁高价卖出去吧</div></div>';
     } else {
       listHTML = ids.map(id => {
         const c = crop(id);
@@ -1257,10 +1335,9 @@ for (const u of [
     const value = req.reduce((s, r) => s + crop(r.crop).sell * r.n, 0);
     const coins = Math.max(30, Math.round(value * (1.35 + Math.random() * 0.25) / 5) * 5);
     const xp = Math.max(10, Math.round(req.reduce((s, r) => s + crop(r.crop).xp * r.n, 0) * 0.6 + 8));
-    const names = ['王大爷', '李婶婶', '小明', '张奶奶', '村长老李', '邮递员小刘', '隔壁阿花', '小卖部老板'];
     return {
       id: 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      from: pickOne(names),
+      from: pickOne(FRIENDS).name,
       req: req,
       coins: coins,
       xp: xp
@@ -1287,8 +1364,9 @@ for (const u of [
         '<span class="oc-have ' + (have >= r.n ? 'ok' : 'no') + '">' + Math.min(have, 999) + '/' + r.n + '</span>' +
       '</div>';
     }).join('');
+    const of = friendByName(o.from);
     return '<div class="order-card">' +
-      '<div class="oc-top"><span class="oc-from">👤 ' + o.from + ' 的订单</span><span class="oc-reward">🪙 ' + fmt(o.coins) + ' · ⭐ ' + o.xp + '</span></div>' +
+      '<div class="oc-top"><span class="oc-from"><span class="oc-ava"' + (of ? ' style="background:' + of.color + '"' : '') + '>' + (of ? of.emoji : '👤') + '</span><span class="oc-fname">' + o.from + (of ? '<small>' + of.title + '</small>' : '') + '</span> 的订单</span><span class="oc-reward">🪙 ' + fmt(o.coins) + ' · ⭐ ' + o.xp + '</span></div>' +
       '<div class="oc-reqs">' + reqs + '</div>' +
       '<button class="oc-btn' + (ok ? '' : ' off') + '" data-action="deliver" data-id="' + o.id + '"' + (ok ? '' : ' disabled') + '>' + (ok ? '✅ 交付订单' : '还差一点货') + '</button>' +
     '</div>';
@@ -1298,7 +1376,7 @@ for (const u of [
     const view = document.getElementById('view-orders');
     const sc = view.scrollTop;
     view.innerHTML = '<div class="page">' +
-      '<div class="page-head"><h2>📋 订单板</h2><p>村民们的收购订单，完成可赚金币和经验</p></div>' +
+      '<div class="page-head"><h2>📋 订单板</h2><p>金导、黄总、OK、包子的收购订单，完成可赚金币和经验</p></div>' +
       '<div class="card-list">' + state.orders.map(orderHTML).join('') + '</div>' +
       '<div class="page-note">💡 每完成一单，马上会来一单新的</div>' +
     '</div>';
@@ -1383,8 +1461,9 @@ for (const u of [
           '<li><b>💧 照料</b>：底部一键浇水；点地块可浇水、施肥、铲除</li>' +
           '<li><b>🌿 施肥</b>：点底部「施肥」面板，一键或逐块施肥，立刻加速</li>' +
           '<li><b>🐛 捉虫</b>：有虫害时点一下，生长恢复正常速度</li>' +
-          '<li><b>📋 订单</b>：完成村民订单，赚金币和经验升级</li>' +
-          '<li><b>🏡 邻居家</b>：每 5 分钟能去悄悄摘 3 个菜</li>' +
+          '<li><b>📋 订单</b>：金导、黄总、OK、包子的订单，赚金币和经验升级</li>' +
+          '<li><b>🌾 土地升级</b>：点底部「土地」升级地块，长得更快、收成更多</li>' +
+          '<li><b>🏡 邻居家</b>：4 位邻居家每 5 分钟各能悄悄摘 2 个菜</li>' +
         '</ul>' +
         '<p class="wl-note">进度会自动保存在本机浏览器里，关掉下次再打开还在～</p>' +
         '<button class="btn-primary" data-action="guideok">开始种田！</button>' +
@@ -1403,8 +1482,9 @@ for (const u of [
           '<p><b>🌿 施肥</b>：点底部「施肥」打开面板：普通化肥 +30%、高级化肥 +60%、催熟剂立刻成熟；也能一键给全部作物施肥。点开生长中的地块同样可以用，商店有售。</p>' +
           '<p><b>🧺 收获与卖钱</b>：成熟作物点一下收进仓库，在「仓库」里随时出售。</p>' +
           '<p><b>📋 订单</b>：按订单要求交货，赚金币和经验升级。</p>' +
-          '<p><b>🏡 邻居家</b>：每 5 分钟可摘 3 个邻居的菜。</p>' +
+          '<p><b>🏡 邻居家</b>：金导、黄总、OK、包子 4 位邻居，每家每 5 分钟可摘 2 个菜。</p>' +
           '<p><b>🔒 开垦土地</b>：金币和等级够了，点锁着的地块就能开垦。</p>' +
+          '<p><b>🌾 土地升级</b>：点底部「土地」或地块面板里的升级按钮：黄土地 → 肥沃黑土（+20% 生长，+1 收成）→ 金穗灵田（+45%，+2）→ 钻石田（+80%，+3），收获和铲除后等级保留。</p>' +
           '<p><b>🎁 兑换码</b>：在「设置 → 兑换码」输入兑换码领奖励，每个兑换码每个存档只能兑一次。</p>' +
         '</div>' +
         '<button class="btn-primary" data-action="closemodal">知道啦</button>' +
@@ -1446,38 +1526,64 @@ for (const u of [
     location.reload();
   }
 
-  /* ================= 邻居家 ================= */
-  function ensureNeighbor(now){
-    const N = state.neighbor;
-    if (N && Array.isArray(N.plots) && N.plots.length === 6 && now < N.nextRefresh) return;
-    const pool = CROPS.filter(c => c.lvl <= Math.max(1, state.level + 2));
-    const plots = [];
-    for (let k = 0; k < 6; k++) {
-      const c = pool[Math.floor(Math.random() * pool.length)];
-      plots.push({ crop: c.id, taken: false });
-    }
-    state.neighbor = { plots: plots, left: 3, nextRefresh: now + 5 * 60 * 1000 };
+  /* ================= 邻居家（金导 / 黄总 / OK / 包子） ================= */
+  const NB_EACH = 2;
+  let nbActive = FRIENDS[0].id;
+
+  function ensureNeighbors(now){
+    if (!state.neighbors || typeof state.neighbors !== 'object') state.neighbors = {};
+    FRIENDS.forEach(function(f){
+      const N = state.neighbors[f.id];
+      if (N && Array.isArray(N.plots) && N.plots.length === 6 && now < (N.nextRefresh || 0)) return;
+      const pool = CROPS.filter(c => c.lvl <= Math.max(2, state.level + 2));
+      const plots = [];
+      for (let k = 0; k < 6; k++) {
+        const c = pool[Math.floor(Math.random() * pool.length)];
+        plots.push({ crop: c.id, taken: false });
+      }
+      state.neighbors[f.id] = { plots: plots, left: NB_EACH, nextRefresh: now + 5 * 60 * 1000 };
+    });
+  }
+
+  function neighborLeftTotal(){
+    let t = 0;
+    FRIENDS.forEach(f => { const N = state.neighbors && state.neighbors[f.id]; if (N) t += N.left || 0; });
+    return t;
   }
 
   function neighborHTML(){
-    const N = state.neighbor;
+    ensureNeighbors(Date.now());
+    const now = Date.now();
+    const f = FRIENDS.find(x => x.id === nbActive) || FRIENDS[0];
+    const N = state.neighbors[f.id];
     if (!N) return '';
-    const remain = Math.max(0, N.nextRefresh - Date.now());
-    return '<h2 class="m-title">🏡 邻居家的农场</h2>' +
-      '<p class="m-sub">趁邻居不在家，悄悄摘几个～每轮最多摘 3 个，5 分钟后刷新</p>' +
-      '<div class="nb-grid">' +
-        N.plots.map((it, k) => {
-          const c = crop(it.crop);
-          if (it.taken) return '<div class="nb-plot taken"><div class="nb-emoji">🍂</div><div class="nb-name">摘完了</div></div>';
-          return '<button class="nb-plot" data-action="steal" data-k="' + k + '"><div class="nb-emoji">' + csIcon(it.crop) + '</div><div class="nb-name">' + c.name + '</div><div class="nb-tag">摘 1 个</div></button>';
-        }).join('') +
+    const remain = Math.max(0, N.nextRefresh - now);
+    const tabs = FRIENDS.map(x => {
+      const nx = state.neighbors[x.id];
+      const left = nx ? nx.left : 0;
+      return '<button class="nb-tab' + (x.id === f.id ? ' active' : '') + '" data-action="nbtab" data-nb="' + x.id + '" style="--nbc:' + x.color + '">' +
+        '<span class="nb-ava">' + x.emoji + '</span><span class="nb-tname">' + x.name + '</span>' +
+        (left > 0 ? '<span class="nb-tdot">' + left + '</span>' : '<span class="nb-tdot done">✓</span>') +
+      '</button>';
+    }).join('');
+    const grid = N.plots.map((it, k) => {
+      const c = crop(it.crop);
+      if (it.taken) return '<div class="nb-plot taken"><div class="nb-emoji">🍂</div><div class="nb-name">摘完了</div></div>';
+      return '<button class="nb-plot" data-action="steal" data-k="' + k + '" data-nb="' + f.id + '"><div class="nb-emoji">' + csIcon(it.crop) + '</div><div class="nb-name">' + c.name + '</div><div class="nb-tag">摘 1 个</div></button>';
+    }).join('');
+    return '<h2 class="m-title">🏡 去邻居家串门</h2>' +
+      '<div class="nb-tabs">' + tabs + '</div>' +
+      '<div class="nb-banner" style="background:' + f.color + '1c;border-color:' + f.color + '55">' +
+        '<span class="nb-bava" style="background:' + f.color + '">' + f.emoji + '</span>' +
+        '<div class="nb-btxt"><b>' + f.name + '<small>' + f.title + '</small></b><span>' + f.line + '</span></div>' +
       '</div>' +
-      '<div class="nb-foot">还能摘 <b>' + N.left + '</b> 个 · <span id="nbTimer">' + fmtTime(remain / 1000) + '</span> 后邻居回家</div>' +
+      '<div class="nb-grid">' + grid + '</div>' +
+      '<div class="nb-foot">' + f.name + ' 家还能摘 <b>' + N.left + '</b> 个 · <span id="nbTimer">' + fmtTime(remain / 1000) + '</span> 后刷新</div>' +
       '<button class="btn-ghost" data-action="closemodal" style="width:100%;">溜了溜了</button>';
   }
 
   function openNeighbor(){
-    ensureNeighbor(Date.now());
+    ensureNeighbors(Date.now());
     openModal('<div id="nbWrap">' + neighborHTML() + '</div>');
     neighborOpen = true;
     updateNeighborBadge();
@@ -1489,12 +1595,14 @@ for (const u of [
     if (w) w.innerHTML = neighborHTML();
   }
 
-  function stealFromNeighbor(k){
-    const N = state.neighbor;
+  function stealFromNeighbor(k, nbId){
+    ensureNeighbors(Date.now());
+    const f = FRIENDS.find(x => x.id === (nbId || nbActive)) || FRIENDS[0];
+    const N = state.neighbors[f.id];
     if (!N) return;
     const it = N.plots[k];
     if (!it || it.taken) return;
-    if (N.left <= 0) { sfx('error'); toast('邻居快回来了，歇一会儿再来吧 😆'); return; }
+    if (N.left <= 0) { sfx('error'); toast(f.name + ' 家已经摘够啦，过一会儿再来吧 😆'); return; }
     const c = crop(it.crop);
     it.taken = true;
     N.left--;
@@ -1502,7 +1610,7 @@ for (const u of [
     state.stats.stolen = (state.stats.stolen || 0) + 1;
     addXp(2);
     sfx('coin');
-    toast('🤫 悄悄摘走了 1 个' + c.name);
+    toast('🤫 从 ' + f.name + ' 家悄悄摘走了 1 个' + c.name);
     refreshNeighborModal();
     updateNeighborBadge();
     renderHUD();
@@ -1585,17 +1693,21 @@ for (const u of [
     const p = state.plots[i];
     if (!p || p.locked || !p.crop || p.progress < 1) return false;
     const c = crop(p.crop);
-    state.products[c.id] = (state.products[c.id] || 0) + c.yield;
+    const bonus = tierInfo(tierOf(p)).bonus;
+    const gain = c.yield + bonus;
+    state.products[c.id] = (state.products[c.id] || 0) + gain;
     state.stats.harvested++;
-    state.stats.harvestedItems = (state.stats.harvestedItems || 0) + c.yield;
+    state.stats.harvestedItems = (state.stats.harvestedItems || 0) + gain;
     if (!state.album[c.id]) state.album[c.id] = { count: 0 };
     const isNew = state.album[c.id].count === 0;
     state.album[c.id].count++;
+    const keepTier = tierOf(p);
     state.plots[i] = emptyPlot();
+    state.plots[i].tier = keepTier;
     addXp(c.xp + (isNew ? 30 : 0));
     sfx('harvest');
     const el = plotEls[i];
-    floatAt(el, '+' + c.yield + ' ' + c.emoji, '#fff3b0');
+    floatAt(el, '+' + gain + ' ' + c.emoji, '#fff3b0');
     burst(el, [c.emoji, '✨', '💛']);
     if (isNew) toast('📖 新图鉴：' + c.name + '！（额外 +30 经验）');
     return true;
@@ -1782,7 +1894,9 @@ for (const u of [
   function doShovel(i){
     const p = state.plots[i];
     if (!p || !p.crop) return;
+    const keepTier = tierOf(p);
     state.plots[i] = emptyPlot();
+    state.plots[i].tier = keepTier;
     closeModal();
     sfx('pop');
     toast('已铲除，重新种点别的吧');
@@ -1794,10 +1908,13 @@ for (const u of [
     if (!p || p.locked || !p.crop) return;
     const c = crop(p.crop);
     const mature = p.progress >= 1;
-    const etaSec = (1 - p.progress) * c.time * (p.pest ? 2 : 1);
+    const ti = tierInfo(tierOf(p));
+    const nt = nextTier(p);
+    const gain = c.yield + ti.bonus;
+    const etaSec = (1 - p.progress) * c.time * (p.pest ? 2 : 1) / ti.speed;
     let actions = '';
     if (mature) {
-      actions = '<button class="btn-primary" data-action="harvestone" data-i="' + i + '">🧺 立即收获（×' + c.yield + '）</button>';
+      actions = '<button class="btn-primary" data-action="harvestone" data-i="' + i + '">🧺 立即收获（×' + gain + '）</button>';
     } else {
       const f1 = state.items.fert1 || 0, f2 = state.items.fert2 || 0, fi = state.items.insta || 0;
       actions = '<div class="sheet-actions">' +
@@ -1812,15 +1929,83 @@ for (const u of [
         '<div class="sheet-emoji">' + csIcon(c.id) + '</div>' +
         '<div>' +
           '<div class="sheet-name">' + c.name + ' <span class="sheet-lv">Lv.' + c.lvl + '</span></div>' +
-          '<div class="sheet-desc">' + (mature ? '✅ 已经成熟啦，快收获吧！' : (p.pest ? '🐛 有虫害，生长速度减半，点地块可以捉虫' : '预计还需 ' + fmtTime(etaSec) + ' · 收获 ' + c.yield + ' 个 · 经验 +' + c.xp)) + '</div>' +
+          '<div class="sheet-desc">' + (mature ? '✅ 已经成熟啦，快收获吧！' : (p.pest ? '🐛 有虫害，生长速度减半，点地块可以捉虫' : '预计还需 ' + fmtTime(etaSec) + ' · 收获 ' + gain + ' 个 · 经验 +' + c.xp)) + '</div>' +
         '</div>' +
       '</div>' +
       (mature ? '' : '<div class="sheet-prog"><div class="bar"><i style="width:' + (p.progress * 100) + '%"></i></div><span>' + Math.round(p.progress * 100) + '%</span></div>') +
+      '<div class="land-row">' +
+        '<div class="land-info"><span class="land-emoji t' + tierOf(p) + '">' + ti.emoji + '</span><div><b>' + ti.name + '</b><small>' + ti.desc + '</small></div></div>' +
+        (nt ? '<button class="land-btn" data-action="upgradeask" data-i="' + i + '">升级 ' + nt.emoji + ' 🪙' + fmt(nt.cost) + '</button>' : '<span class="land-max">已满级</span>') +
+      '</div>' +
       actions +
       '<div class="sheet-row">' +
         (mature ? '' : '<button class="btn-ghost" data-action="shovel" data-i="' + i + '">🗑️ 铲除</button>') +
         '<button class="btn-ghost" data-action="closemodal">关闭</button>' +
       '</div>'
+    );
+  }
+
+  /* ================= 土地升级 ================= */
+  function askUpgrade(i){
+    const p = state.plots[i];
+    if (!p || p.locked) return;
+    const cur = tierInfo(tierOf(p)), nx = nextTier(p);
+    if (!nx) { toast('✨ 这块地已经是最高级啦'); return; }
+    sfx('pop');
+    openModal(
+      '<div class="levelup">' +
+        '<div class="lu-emoji">' + nx.emoji + '</div>' +
+        '<h2 class="m-title">升级为「' + nx.name + '」？</h2>' +
+        '<p class="m-sub center">' + cur.emoji + ' ' + cur.name + '  →  ' + nx.emoji + ' ' + nx.name + '</p>' +
+        '<div class="up-effect">' +
+          '<div><b>⏱ 生长速度</b><span>+' + Math.round((nx.speed / cur.speed - 1) * 100) + '%</span></div>' +
+          '<div><b>🧺 每次收成</b><span>+' + (nx.bonus - cur.bonus) + ' 个</span></div>' +
+        '</div>' +
+        '<p class="m-sub center">花费 <b>🪙 ' + fmt(nx.cost) + '</b> · 需要 Lv.' + nx.lvl + '（当前 Lv.' + state.level + '）</p>' +
+        '<div class="sheet-row">' +
+          '<button class="btn-ghost" data-action="closemodal">再想想</button>' +
+          '<button class="btn-primary" data-action="upgradeok" data-i="' + i + '">确认升级</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function confirmUpgrade(i){
+    const p = state.plots[i];
+    if (!p || p.locked) { closeModal(); return; }
+    const nx = nextTier(p);
+    if (!nx) { closeModal(); return; }
+    if (state.level < nx.lvl) { sfx('error'); toast('🔒 达到 Lv.' + nx.lvl + ' 才能升级这块地'); return; }
+    if (state.coins < nx.cost) { sfx('error'); toast('金币不够，还差 🪙' + fmt(nx.cost - state.coins)); return; }
+    state.coins -= nx.cost;
+    p.tier = tierOf(p) + 1;
+    state.stats.landUps = (state.stats.landUps || 0) + 1;
+    addXp(4);
+    sfx('harvest');
+    closeModal();
+    toast(nx.emoji + ' 土地升级为「' + nx.name + '」！' + nx.desc);
+    renderCurrent(); save(); flushLevelUps();
+  }
+
+  function openLandSheet(){
+    const rows = [];
+    for (let i = 0; i < 16; i++) {
+      const p = state.plots[i];
+      if (!p || p.locked) continue;
+      const ti = tierInfo(tierOf(p)), nx = nextTier(p);
+      const cropTxt = p.crop ? (crop(p.crop).name + ' · ' + Math.round(p.progress * 100) + '%') : '空闲中';
+      rows.push('<div class="land-item">' +
+        '<div class="li-ic t' + tierOf(p) + '">' + ti.emoji + '</div>' +
+        '<div class="li-info"><div class="li-name">' + (i + 1) + ' 号地 · ' + ti.name + '</div><div class="li-sub">' + cropTxt + ' · ' + ti.desc + '</div></div>' +
+        (nx ? '<button class="li-btn" data-action="upgradeask" data-i="' + i + '">' + nx.emoji + ' 🪙' + fmt(nx.cost) + '</button>' : '<span class="li-max">MAX</span>') +
+      '</div>');
+    }
+    openModal(
+      '<h2 class="m-title">🌾 土地升级</h2>' +
+      '<p class="m-sub">升级地块：作物长得更快、收成更多（收获 / 铲除后土地等级保留）</p>' +
+      '<div class="land-legend">' + SOIL_TIERS.slice(1).map(t => '<span>' + t.emoji + ' ' + t.name + '</span>').join('') + '</div>' +
+      '<div class="land-list">' + rows.join('') + '</div>' +
+      '<button class="btn-ghost" data-action="closemodal" style="width:100%;">关闭</button>'
     );
   }
 
@@ -1925,7 +2110,7 @@ for (const u of [
     addXp(o.xp);
     state.orders[idx] = newOrder();
     sfx('coin');
-    toast('✅ 订单完成！+🪙' + fmt(o.coins) + ' · +⭐' + o.xp);
+    toast('✅ 帮 ' + o.from + ' 搞定了！+🪙' + fmt(o.coins) + ' · +⭐' + o.xp);
     renderCurrent(); save(); flushLevelUps();
   }
 
@@ -2038,7 +2223,11 @@ for (const u of [
         renderCurrent(); save(); flushLevelUps();
         break;
       case 'confirmunlock': confirmUnlock(+el.dataset.i); break;
-      case 'steal': stealFromNeighbor(+el.dataset.k); break;
+      case 'steal': stealFromNeighbor(+el.dataset.k, el.dataset.nb); break;
+      case 'nbtab': nbActive = el.dataset.nb; refreshNeighborModal(); break;
+      case 'landsheet': openLandSheet(); break;
+      case 'upgradeask': askUpgrade(+el.dataset.i); break;
+      case 'upgradeok': confirmUpgrade(+el.dataset.i); break;
       case 'togglesound': toggleSound(!!document.getElementById('settingsSheet')); break;
       case 'help': openHelp(); break;
       case 'redeemask': openRedeem(); break;
@@ -2085,11 +2274,17 @@ for (const u of [
       if (currentTab === 'warehouse') renderWarehouse();
       else if (currentTab === 'shop') renderShop();
     }
-    if (!state.neighbor || now >= state.neighbor.nextRefresh) {
-      const wasOpen = neighborOpen;
-      ensureNeighbor(now);
+    let nbExpired = !state.neighbors;
+    if (!nbExpired) {
+      for (const f of FRIENDS) {
+        const N = state.neighbors[f.id];
+        if (!N || !Array.isArray(N.plots) || now >= (N.nextRefresh || 0)) { nbExpired = true; break; }
+      }
+    }
+    if (nbExpired) {
+      ensureNeighbors(now);
       updateNeighborBadge();
-      if (wasOpen) refreshNeighborModal();
+      if (neighborOpen) refreshNeighborModal();
     }
     if (currentTab === 'farm') {
       for (let i = 0; i < 16; i++) updatePlotCell(i, now);
@@ -2102,7 +2297,7 @@ for (const u of [
     }
     renderSky(now);
     const nbT = document.getElementById('nbTimer');
-    if (nbT && state.neighbor) nbT.textContent = fmtTime((state.neighbor.nextRefresh - now) / 1000);
+    if (nbT && state.neighbors && state.neighbors[nbActive]) nbT.textContent = fmtTime((state.neighbors[nbActive].nextRefresh - now) / 1000);
     if (now - lastSaveAt > 5000) save();
   }
 
@@ -2123,9 +2318,10 @@ for (const u of [
     canvas: null, renderer: null, scene: null, camera: null, barn: null,
     W: 0, H: 0, animT: 0, lastFrame: 0, shown: false,
     target: null, geo: null, colliders: [], markers: [],
-    plotGroups: [], plotSlots: [], plotBases: [], plotWorld: [], plotHalos: [], plotSigs: [],
+    plotGroups: [], plotSlots: [], plotBases: [], plotWorld: [], plotHalos: [], plotSigs: [], plotSoilSigs: [],
     matCache: {}, modelCache: {}, haloGeo: null, haloMat: null, sparkGeo: null, sparkMat: null,
     slabGeo: null, goldSoilMat: null, darkSoilMat: null, furrowMat: null,
+    soilTpl: null, tex: null, surfMap: null, blobMat: null, fill: null,
     cam: { theta: -0.34, phi: 0.93, zoom: 1, tTheta: -0.34, tPhi: 0.93, tZoom: 1, baseR: 28 },
     skyMat: null, skyKeys: [], sun: null, moon: null, hemi: null, ambient: null,
     sunDisc: null, moonDisc: null, stars: null, waterMat: null, pondMat: null,
@@ -2170,7 +2366,7 @@ for (const u of [
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.04;
+    renderer.toneMappingExposure = 1.08;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -2186,6 +2382,7 @@ for (const u of [
     FARM.tmpC2 = new THREE.Color('#17527c');
     FARM.tmpC3 = new THREE.Color('#57b6d8');
 
+    initSurfTextures();
     buildSky3D();
     buildLights3D();
     buildTerrain3D();
@@ -2359,7 +2556,8 @@ for (const u of [
 
     const sun = new THREE.DirectionalLight('#fff2d0', 2.1);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.radius = 2.4;
     sun.shadow.camera.left = -13; sun.shadow.camera.right = 13;
     sun.shadow.camera.top = 13; sun.shadow.camera.bottom = -13;
     sun.shadow.camera.near = 2; sun.shadow.camera.far = 72;
@@ -2371,6 +2569,11 @@ for (const u of [
     const moon = new THREE.DirectionalLight('#9fb7ff', 0);
     FARM.scene.add(moon);
     FARM.moon = moon;
+
+    const fill = new THREE.DirectionalLight('#ffe7c2', 0.42);
+    fill.position.set(-18, 9, -10);
+    FARM.scene.add(fill); FARM.scene.add(fill.target);
+    FARM.fill = fill;
   }
 
   function skyAt3D(h, out){
@@ -2395,18 +2598,22 @@ for (const u of [
 
   /* ---------- 地形 / 水面 ---------- */
   function grassTexture(){
-    return makeCanvasTex(256, 256, function(x){
-      x.fillStyle = '#7cbb5b'; x.fillRect(0, 0, 256, 256);
-      const cols = ['#6ea94f', '#8cc966', '#75b356', '#93d06f', '#68a44c', '#86c25f'];
-      for (let i = 0; i < 240; i++) {
-        x.fillStyle = cols[i % cols.length]; x.globalAlpha = 0.32 + srand() * 0.3;
-        const px = srand() * 256, py = srand() * 256, r = 6 + srand() * 26;
+    return makeCanvasTex(512, 512, function(x){
+      x.fillStyle = '#7fbe5c'; x.fillRect(0, 0, 512, 512);
+      const cols = ['#6fa94f', '#93d06b', '#78b558', '#a0d878', '#699f4a', '#8cc864', '#b3de7e'];
+      for (let i = 0; i < 260; i++) {
+        x.fillStyle = cols[i % cols.length]; x.globalAlpha = 0.24 + srand() * 0.3;
+        const px = srand() * 512, py = srand() * 512, r = 14 + srand() * 54;
         x.beginPath(); x.ellipse(px, py, r, r * 0.55, srand() * 3.14, 0, 6.3); x.fill();
       }
       x.globalAlpha = 1;
-      for (let i = 0; i < 1500; i++) {
-        x.fillStyle = srand() < 0.5 ? 'rgba(60,110,45,.42)' : 'rgba(170,225,130,.48)';
-        x.fillRect(srand() * 256, srand() * 256, 1.5, 3 + srand() * 3);
+      for (let i = 0; i < 5200; i++) {
+        x.fillStyle = srand() < 0.5 ? 'rgba(52,104,40,.44)' : 'rgba(186,236,140,.5)';
+        x.fillRect(srand() * 512, srand() * 512, 1.6, 4 + srand() * 6);
+      }
+      for (let i = 0; i < 46; i++) {
+        x.fillStyle = srand() < 0.5 ? 'rgba(255,246,170,.6)' : 'rgba(255,255,255,.55)';
+        x.beginPath(); x.arc(srand() * 512, srand() * 512, 1.4 + srand() * 1.5, 0, 6.3); x.fill();
       }
     });
   }
@@ -2436,7 +2643,7 @@ for (const u of [
   function buildTerrain3D(){
     const scene = FARM.scene;
     const gtex = grassTexture(); gtex.repeat.set(6, 6);
-    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, roughness: 0.96, metalness: 0 });
+    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, bumpMap: gtex, bumpScale: 0.4, roughness: 0.96, metalness: 0 });
     const grass = new THREE.Mesh(new THREE.CircleGeometry(12.4, 64), grassMat);
     grass.rotation.x = -Math.PI / 2; grass.position.y = 0; grass.receiveShadow = true;
     scene.add(grass);
@@ -2515,11 +2722,104 @@ for (const u of [
     return g;
   }
 
+  /* 程序生成表面纹理（带凹凸），让材质有细节不再像平涂色块 */
+  function initSurfTextures(){
+    if (FARM.tex) return;
+    const T = {};
+    T.wood = makeCanvasTex(128, 128, function(x){
+      x.fillStyle = '#efe4cf'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 46; i++) {
+        const px = srand() * 128;
+        x.strokeStyle = srand() < 0.5 ? 'rgba(112,74,38,.22)' : 'rgba(255,248,232,.38)';
+        x.lineWidth = 0.8 + srand() * 1.8;
+        x.beginPath(); x.moveTo(px + sr(-3, 3), 0); x.bezierCurveTo(px + sr(-8, 8), 42, px + sr(-8, 8), 86, px + sr(-4, 4), 128); x.stroke();
+      }
+      for (let k = 0; k < 4; k++) {
+        x.strokeStyle = 'rgba(100,64,32,.3)'; x.lineWidth = 1.2;
+        x.beginPath(); x.ellipse(srand() * 128, srand() * 128, 3 + srand() * 3.5, 1.8 + srand() * 2, srand() * 3, 0, 6.3); x.stroke();
+      }
+    });
+    T.roof = makeCanvasTex(128, 128, function(x){
+      x.fillStyle = '#f6e8e0'; x.fillRect(0, 0, 128, 128);
+      const rows = 8, cols = 8, rh = 128 / rows, cw = 128 / cols;
+      for (let r = 0; r < rows; r++) {
+        for (let c = -1; c <= cols; c++) {
+          const x0 = c * cw + (r % 2) * cw * 0.5, y0 = r * rh;
+          const gr = x.createLinearGradient(0, y0, 0, y0 + rh);
+          gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(0.66, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(84,36,26,.46)');
+          x.fillStyle = gr; x.fillRect(x0 + 0.8, y0, cw - 1.6, rh);
+          x.fillStyle = 'rgba(80,30,22,.42)'; x.fillRect(x0, y0 + rh - 1.6, cw, 1.6);
+          x.fillStyle = 'rgba(90,36,26,.3)'; x.fillRect(x0, y0, 1.5, rh);
+        }
+      }
+    });
+    T.plaster = makeCanvasTex(128, 128, function(x){
+      x.fillStyle = '#fbf6ec'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 420; i++) { x.fillStyle = srand() < 0.5 ? 'rgba(150,128,96,.15)' : 'rgba(255,255,255,.3)'; const r = 1 + srand() * 5; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.7, 0, 0, 6.3); x.fill(); }
+    });
+    T.leaf = makeCanvasTex(128, 128, function(x){
+      x.fillStyle = '#f1f5ea'; x.fillRect(0, 0, 128, 128);
+      const cs = ['rgba(70,110,60,.34)', 'rgba(255,255,240,.52)', 'rgba(48,86,44,.3)', 'rgba(200,230,150,.42)'];
+      for (let i = 0; i < 240; i++) { x.fillStyle = cs[i % 4]; const r = 3 + srand() * 7; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.62, srand() * 3.1, 0, 6.3); x.fill(); }
+    });
+    T.stone = makeCanvasTex(128, 128, function(x){
+      x.fillStyle = '#f3efe6'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 160; i++) { x.fillStyle = srand() < 0.55 ? 'rgba(96,88,74,.22)' : 'rgba(255,255,250,.4)'; const r = 2 + srand() * 9; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
+      for (let i = 0; i < 24; i++) { x.strokeStyle = 'rgba(90,82,70,.28)'; x.lineWidth = 1; x.beginPath(); const px = srand() * 128, py = srand() * 128; x.moveTo(px, py); x.lineTo(px + sr(-16, 16), py + sr(-10, 10)); x.stroke(); }
+    });
+    T.fert = makeCanvasTex(128, 128, function(x){
+      x.fillStyle = '#4a392a'; x.fillRect(0, 0, 128, 128);
+      const cs = ['rgba(96,74,50,.5)', 'rgba(30,22,14,.55)', 'rgba(132,104,70,.35)', 'rgba(70,52,34,.5)'];
+      for (let i = 0; i < 160; i++) { x.fillStyle = cs[i % 4]; const r = 3 + srand() * 11; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
+      for (let i = 0; i < 110; i++) { x.fillStyle = srand() < 0.5 ? 'rgba(196,166,110,.5)' : 'rgba(20,14,8,.6)'; const sz = 1 + srand() * 2; x.fillRect(srand() * 128, srand() * 128, sz, sz); }
+    });
+    T.ice = makeCanvasTex(128, 128, function(x){
+      x.fillStyle = '#eefcfb'; x.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 26; i++) {
+        const px = srand() * 128, py = srand() * 128, r = 14 + srand() * 28;
+        x.fillStyle = srand() < 0.5 ? 'rgba(120,214,236,.3)' : 'rgba(255,255,255,.55)';
+        x.beginPath(); x.moveTo(px, py - r); x.lineTo(px + r * 0.78, py); x.lineTo(px, py + r); x.lineTo(px - r * 0.78, py); x.closePath(); x.fill();
+      }
+    });
+    FARM.tex = T;
+    FARM.surfMap = {
+      '#b98a56': ['wood', 0.28], '#9a6d3f': ['wood', 0.28], '#a9743f': ['wood', 0.28], '#7d5330': ['wood', 0.28],
+      '#8a5a2f': ['wood', 0.3], '#c89a63': ['wood', 0.26], '#b07a45': ['wood', 0.28], '#8a5a36': ['wood', 0.26], '#6d4d2e': ['wood', 0.28],
+      '#c94b3b': ['roof', 0.34], '#a8382c': ['roof', 0.3],
+      '#f7ecd3': ['plaster', 0.22], '#f5ead2': ['plaster', 0.22],
+      '#3f7d46': ['leaf', 0.42], '#4a8c50': ['leaf', 0.42], '#569a58': ['leaf', 0.42],
+      '#5a9a4a': ['leaf', 0.4], '#6cae58': ['leaf', 0.4], '#4d8a41': ['leaf', 0.4], '#5d9f4b': ['leaf', 0.4], '#6eb35a': ['leaf', 0.4],
+      '#5a9e4a': ['leaf', 0.4], '#67ad52': ['leaf', 0.4], '#78bb5f': ['leaf', 0.4],
+      '#f2a6c0': ['leaf', 0.36], '#f7bfd3': ['leaf', 0.36], '#e58eae': ['leaf', 0.36],
+      '#bdb5a3': ['stone', 0.3], '#a8a091': ['stone', 0.3], '#b5ad9c': ['stone', 0.3], '#9f9787': ['stone', 0.3],
+      '#e7d6a6': ['stone', 0.26], '#dcc795': ['stone', 0.26], '#b0a898': ['stone', 0.28]
+    };
+  }
+
+  function blobMesh(rx, rz){
+    if (!FARM.blobMat) {
+      const tx = makeCanvasTex(128, 128, function(x){
+        x.clearRect(0, 0, 128, 128);
+        const g = x.createRadialGradient(64, 64, 4, 64, 64, 62);
+        g.addColorStop(0, 'rgba(16,28,8,.78)'); g.addColorStop(0.5, 'rgba(16,28,8,.42)'); g.addColorStop(1, 'rgba(16,28,8,0)');
+        x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+      });
+      FARM.blobMat = new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, opacity: 0.82 });
+    }
+    const m = new THREE.Mesh(FARM.geo.plane, FARM.blobMat);
+    m.rotation.x = -Math.PI / 2; m.scale.set(rx * 2, rz * 2, 1); m.position.y = 0.04; m.renderOrder = 1;
+    return m;
+  }
+  function addBlob(x, z, rx, rz){ const m = blobMesh(rx, rz); m.position.x = x; m.position.z = z; FARM.scene.add(m); return m; }
+
   function fwMat(color, opt){
     const key = color + (opt ? JSON.stringify(opt) : '');
     let m = FARM.matCache[key];
     if (!m) {
-      m = new THREE.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.78, metalness: 0 }, opt || {}));
+      const o = Object.assign({ color: color, roughness: 0.78, metalness: 0 }, opt || {});
+      const d = (!opt && FARM.surfMap) ? FARM.surfMap[String(color).toLowerCase()] : null;
+      if (d && FARM.tex && FARM.tex[d[0]]) { o.map = FARM.tex[d[0]]; o.bumpMap = FARM.tex[d[0]]; o.bumpScale = d[1]; }
+      m = new THREE.MeshStandardMaterial(o);
       FARM.matCache[key] = m;
     }
     return m;
@@ -2550,8 +2850,8 @@ for (const u of [
 
     const goldTex = soilTexture('gold');
     const darkTex = soilTexture('dark');
-    FARM.goldSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: goldTex, roughness: 0.94 });
-    FARM.darkSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: darkTex, roughness: 0.98 });
+    FARM.goldSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: goldTex, bumpMap: goldTex, bumpScale: 0.32, roughness: 0.94 });
+    FARM.darkSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: darkTex, bumpMap: darkTex, bumpScale: 0.32, roughness: 0.98 });
     FARM.furrowMat = new THREE.MeshStandardMaterial({ color: '#e6ab60', roughness: 0.95 });
 
     const slabGeo = makeSlabGeo(1.72, 1.72, 0.24, 0.25, 0.075);
@@ -2559,19 +2859,70 @@ for (const u of [
     const furrowGeo = new THREE.CapsuleGeometry(0.085, 1.28, 3, 8);
     furrowGeo.rotateZ(Math.PI / 2);
 
+    /* —— 4 档土地外观模板 —— */
+    const soilTpl = [];
+    function soilBase(mat, fMat){
+      const grp = new THREE.Group();
+      const slab = new THREE.Mesh(slabGeo, mat);
+      slab.castShadow = true; slab.receiveShadow = true; grp.add(slab);
+      [-0.44, 0, 0.44].forEach(function(fz){
+        const f = new THREE.Mesh(furrowGeo, fMat);
+        f.position.set(0, 0.41, fz); f.receiveShadow = true; grp.add(f);
+      });
+      return grp;
+    }
+    // Lv1 黄土地
+    soilTpl[1] = soilBase(FARM.goldSoilMat, FARM.furrowMat);
+    // Lv2 肥沃黑土：深褐沃土 + 四角小嫩芽
+    (function(){
+      const tx = FARM.tex.fert;
+      const m = new THREE.MeshStandardMaterial({ color: '#ffffff', map: tx, bumpMap: tx, bumpScale: 0.36, roughness: 0.97 });
+      const fm = new THREE.MeshStandardMaterial({ color: '#3d2e20', roughness: 0.98 });
+      const grp = soilBase(m, fm);
+      const leafM = fwMat('#6fbf58', { roughness: 0.8 });
+      [[-0.66, -0.66], [0.66, -0.66], [-0.66, 0.66], [0.66, 0.66]].forEach(function(p, k){
+        grp.add(fwMesh('sph', leafM, p[0], 0.44, p[1], 0.1, 0.035, 0.06, 0, k, 0.35, false));
+        grp.add(fwMesh('sph', leafM, p[0], 0.44, p[1], 0.1, 0.035, 0.06, 0, k + 1.6, -0.35, false));
+      });
+      soilTpl[2] = grp;
+    })();
+    // Lv3 金穗灵田：金灿灿的灵土 + 四角金穗
+    (function(){
+      const m = new THREE.MeshStandardMaterial({ color: '#ffe39a', map: goldTex, bumpMap: goldTex, bumpScale: 0.3, roughness: 0.72, emissive: '#7a4d00', emissiveIntensity: 0.22 });
+      const fm = new THREE.MeshStandardMaterial({ color: '#ffc94f', roughness: 0.6, emissive: '#8a5a00', emissiveIntensity: 0.35 });
+      const grp = soilBase(m, fm);
+      const goldM = fwMat('#ffd24a', { roughness: 0.35, metalness: 0.55, emissive: '#a06a00', emissiveIntensity: 0.3 });
+      const stalkM = fwMat('#e0a83c', { roughness: 0.7 });
+      [[-0.68, -0.66], [0.7, -0.64], [-0.68, 0.68], [0.68, 0.68]].forEach(function(p, k){
+        grp.add(fwMesh('cyl', stalkM, p[0], 0.55, p[1], 0.03, 0.34, 0.03, 0, 0, k % 2 ? 0.18 : -0.18, false));
+        grp.add(fwMesh('caps', goldM, p[0] + (k % 2 ? 0.03 : -0.03), 0.78, p[1], 0.07, 0.075, 0.07, 0, 0, k % 2 ? 0.3 : -0.3, false));
+        grp.add(fwMesh('sph', goldM, p[0] * 0.62, 0.43, p[1] * 0.62, 0.05, 0.035, 0.05, 0, 0, 0, false));
+      });
+      soilTpl[3] = grp;
+    })();
+    // Lv4 钻石田：冰晶灵田 + 四角水晶簇
+    (function(){
+      const tx = FARM.tex.ice;
+      const m = new THREE.MeshStandardMaterial({ color: '#dff8f5', map: tx, bumpMap: tx, bumpScale: 0.25, roughness: 0.28, metalness: 0.15, emissive: '#3fa9c9', emissiveIntensity: 0.22 });
+      const fm = new THREE.MeshStandardMaterial({ color: '#b6ece6', roughness: 0.3, metalness: 0.1, emissive: '#2f8ba8', emissiveIntensity: 0.25 });
+      const grp = soilBase(m, fm);
+      const gemM = new THREE.MeshStandardMaterial({ color: '#8fe6f6', roughness: 0.12, metalness: 0.25, emissive: '#3fb8e0', emissiveIntensity: 0.55 });
+      const gemGeo = new THREE.OctahedronGeometry(1, 0);
+      [[-0.7, -0.68], [0.7, -0.66], [-0.68, 0.68], [0.7, 0.68]].forEach(function(p, k){
+        const g1 = new THREE.Mesh(gemGeo, gemM); g1.position.set(p[0], 0.62, p[1]); g1.scale.set(0.11, 0.26, 0.11); g1.rotation.z = k % 2 ? 0.25 : -0.22; grp.add(g1);
+        const g2 = new THREE.Mesh(gemGeo, gemM); g2.position.set(p[0] + (k % 2 ? -0.12 : 0.12), 0.52, p[1] + 0.06); g2.scale.set(0.07, 0.16, 0.07); g2.rotation.z = k % 2 ? -0.35 : 0.4; grp.add(g2);
+      });
+      soilTpl[4] = grp;
+    })();
+    FARM.soilTpl = soilTpl;
+
     for (let i = 0; i < 16; i++) {
       const r = Math.floor(i / 4), c = i % 4;
       const px = (c - 1.5) * 1.92, pz = (r - 1.5) * 1.92;
       FARM.plotWorld[i] = { x: px, z: pz };
       const g = new THREE.Group(); g.position.set(px, 0, pz);
 
-      const gold = new THREE.Group();
-      const slab = new THREE.Mesh(slabGeo, FARM.goldSoilMat);
-      slab.castShadow = true; slab.receiveShadow = true; gold.add(slab);
-      [-0.44, 0, 0.44].forEach(function(fz){
-        const f = new THREE.Mesh(furrowGeo, FARM.furrowMat);
-        f.position.set(0, 0.40, fz); f.receiveShadow = true; gold.add(f);
-      });
+      const soil = new THREE.Group();
 
       const dark = new THREE.Group();
       const dslab = new THREE.Mesh(slabGeo, FARM.darkSoilMat);
@@ -2591,7 +2942,7 @@ for (const u of [
 
       const slot = new THREE.Group(); slot.position.y = 0.40;
       const haloHolder = new THREE.Group();
-      g.add(gold); g.add(dark); g.add(slot); g.add(haloHolder);
+      g.add(soil); g.add(dark); g.add(slot); g.add(haloHolder);
 
       const col = new THREE.Mesh(FARM.geo.box, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }));
       col.scale.set(1.85, 1.6, 1.85); col.position.y = 0.85; col.userData.pi = i;
@@ -2599,8 +2950,8 @@ for (const u of [
 
       scene.add(g);
       FARM.plotGroups[i] = g; FARM.plotSlots[i] = slot;
-      FARM.plotBases[i] = { gold: gold, dark: dark };
-      FARM.plotHalos[i] = haloHolder; FARM.plotSigs[i] = '';
+      FARM.plotBases[i] = { soil: soil, dark: dark };
+      FARM.plotHalos[i] = haloHolder; FARM.plotSigs[i] = ''; FARM.plotSoilSigs[i] = -1;
     }
 
     buildFence3D();
@@ -2950,15 +3301,20 @@ for (const u of [
     for (let i = 0; i < 16; i++) {
       const p = state.plots[i];
       if (!p) continue;
+      const base = FARM.plotBases[i];
+      base.dark.visible = !!p.locked;
+      const tSig = p.locked ? 0 : tierOf(p);
+      if (FARM.plotSoilSigs[i] !== tSig) {
+        FARM.plotSoilSigs[i] = tSig;
+        while (base.soil.children.length) base.soil.remove(base.soil.children[0]);
+        if (tSig && FARM.soilTpl && FARM.soilTpl[tSig]) base.soil.add(FARM.soilTpl[tSig].clone(true));
+      }
       const sig = plot3Sig(p);
       if (FARM.plotSigs[i] === sig) continue;
       FARM.plotSigs[i] = sig;
       const slot = FARM.plotSlots[i], halo = FARM.plotHalos[i];
       while (slot.children.length) slot.remove(slot.children[0]);
       while (halo.children.length) halo.remove(halo.children[0]);
-      const base = FARM.plotBases[i];
-      base.gold.visible = !p.locked;
-      base.dark.visible = !!p.locked;
       if (!p.locked && p.crop) {
         if (p.progress >= 1) {
           slot.add(makeCropModel(p.crop, 'mature'));
@@ -3018,6 +3374,9 @@ for (const u of [
     g.add(fwMesh('box', woodD, 0, 0.66, 1.41, 0.74, 1.2, 0.08));
     g.add(fwMesh('box', wood, 0, 0.66, 1.45, 0.56, 1.0, 0.03));
     g.add(fwMesh('sph', fwMat('#ffd76a', { roughness: 0.4, metalness: 0.3 }), 0.18, 0.66, 1.48, 0.05, 0.05, 0.05));
+    g.add(fwMesh('box', woodD, 0, 1.72, 1.42, 0.52, 0.46, 0.07));
+    g.add(fwMesh('box', winMat, 0, 1.72, 1.455, 0.38, 0.32, 0.05));
+    g.add(fwMesh('box', woodD, 0, 1.72, 1.48, 0.05, 0.32, 0.03));
 
     [-1.05, 1.05].forEach(function(wx){
       g.add(fwMesh('box', woodD, wx, 1.42, 1.40, 0.66, 0.66, 0.05));
@@ -3126,25 +3485,38 @@ for (const u of [
   function makeTree3D(kind){
     const g = new THREE.Group();
     const trunk = fwMat('#8a5a2f', { roughness: 0.92 });
+    g.add(fwMesh('cone', trunk, 0, 0.22, 0, 0.32, 0.44, 0.32));
     if (kind === 'pine') {
-      g.add(fwMesh('cyl', trunk, 0, 0.7, 0, 0.2, 1.4, 0.2));
-      const g1 = fwMat('#3f7d46'), g2 = fwMat('#4a8c50'), g3 = fwMat('#569a58');
-      g.add(fwMesh('cone', g1, 0, 1.8, 0, 1.25, 1.6, 1.25));
-      g.add(fwMesh('cone', g2, 0, 2.65, 0, 1.0, 1.45, 1.0));
-      g.add(fwMesh('cone', g3, 0, 3.42, 0, 0.74, 1.25, 0.74));
+      g.add(fwMesh('cyl', trunk, 0, 0.78, 0, 0.19, 1.5, 0.19));
+      const g1 = fwMat('#3f7d46'), g2 = fwMat('#4a8c50'), g3 = fwMat('#569a58'), g4 = fwMat('#63a862');
+      g.add(fwMesh('cone', g1, 0, 1.6, 0, 1.32, 1.5, 1.32));
+      g.add(fwMesh('cone', g2, 0.12, 2.28, 0.08, 1.05, 1.4, 1.05, 0, 0.5, 0));
+      g.add(fwMesh('cone', g3, -0.08, 2.92, -0.05, 0.82, 1.3, 0.82, 0, 1.1, 0));
+      g.add(fwMesh('cone', g4, 0.02, 3.52, 0.02, 0.56, 1.1, 0.56, 0, 1.7, 0));
     } else {
-      const fol = fwMat(kind === 'cherry' ? '#f2a6c0' : (kind === 'apple' ? '#5d9f4b' : '#5a9a4a'), { roughness: 0.9 });
-      const fol2 = fwMat(kind === 'cherry' ? '#f7bfd3' : (kind === 'apple' ? '#6eb35a' : '#6cae58'), { roughness: 0.9 });
-      const folD = fwMat(kind === 'cherry' ? '#e58eae' : '#4d8a41', { roughness: 0.9 });
-      g.add(fwMesh('cyl', trunk, 0, 0.85, 0, 0.19, 1.7, 0.19));
-      g.add(fwMesh('sph', fol, 0, 2.2, 0, 1.05, 0.85, 1.05));
-      g.add(fwMesh('sph', fol2, 0.72, 2.02, 0.3, 0.72, 0.6, 0.72));
-      g.add(fwMesh('sph', folD, -0.72, 2.05, -0.25, 0.72, 0.6, 0.72));
-      g.add(fwMesh('sph', fol, 0.05, 1.92, -0.72, 0.68, 0.56, 0.68));
-      if (kind === 'apple') {
-        const ap = fwMat('#e33b32');
-        [[0.78, 1.85, 0.55], [-0.72, 1.78, 0.42], [0.2, 1.72, 0.9], [-0.28, 2.05, 0.88], [0.62, 2.1, -0.35], [-0.75, 2.15, -0.4]].forEach(function(p){
-          g.add(fwMesh('sph', ap, p[0], p[1], p[2], 0.16, 0.16, 0.16));
+      const isC = kind === 'cherry', isA = kind === 'apple';
+      const fol = fwMat(isC ? '#f2a6c0' : (isA ? '#5d9f4b' : '#5a9a4a'), { roughness: 0.9 });
+      const fol2 = fwMat(isC ? '#f7bfd3' : (isA ? '#6eb35a' : '#6cae58'), { roughness: 0.9 });
+      const folD = fwMat(isC ? '#e58eae' : '#4d8a41', { roughness: 0.9 });
+      const fol3 = fwMat(isC ? '#fbd3e0' : (isA ? '#7cc267' : '#7dbd66'), { roughness: 0.9 });
+      g.add(fwMesh('cyl', trunk, 0, 0.95, 0, 0.18, 1.9, 0.18));
+      g.add(fwMesh('cyl', trunk, 0.28, 1.6, 0.1, 0.09, 0.7, 0.09, 0, 0, -0.7, false));
+      g.add(fwMesh('sph', folD, 0, 2.12, 0, 1.02, 0.86, 1.02));
+      g.add(fwMesh('sph', fol, 0, 2.38, 0, 0.92, 0.76, 0.92));
+      g.add(fwMesh('sph', fol2, 0.78, 2.12, 0.32, 0.66, 0.56, 0.66));
+      g.add(fwMesh('sph', fol2, -0.76, 2.16, -0.28, 0.68, 0.58, 0.68));
+      g.add(fwMesh('sph', fol, 0.06, 1.98, -0.76, 0.66, 0.54, 0.66));
+      g.add(fwMesh('sph', fol3, 0.1, 2.3, 0.74, 0.58, 0.48, 0.58));
+      g.add(fwMesh('sph', fol3, -0.5, 2.62, 0.4, 0.46, 0.4, 0.46));
+      if (isA) {
+        const ap = fwMat('#e33b32', { roughness: 0.42 });
+        [[0.84, 1.98, 0.58], [-0.8, 1.9, 0.46], [0.24, 1.82, 0.94], [-0.3, 2.1, 0.94], [0.7, 2.22, -0.42], [-0.8, 2.28, -0.44], [0.5, 2.72, 0.3], [-0.2, 2.76, 0.46]].forEach(function(p){
+          g.add(fwMesh('sph', ap, p[0], p[1], p[2], 0.155, 0.155, 0.155));
+        });
+      } else if (isC) {
+        const bl = fwMat('#ffe4ef', { roughness: 0.7 });
+        [[0.85, 2.0, 0.6], [-0.82, 1.92, 0.5], [0.25, 1.84, 0.96], [-0.3, 2.14, 0.96], [0.72, 2.24, -0.44], [-0.82, 2.3, -0.46], [0.52, 2.76, 0.32], [-0.22, 2.8, 0.5], [0.1, 2.95, -0.2]].forEach(function(p){
+          g.add(fwMesh('sph', bl, p[0], p[1], p[2], 0.1, 0.1, 0.1, 0, 0, 0, false));
         });
       }
     }
@@ -3232,6 +3604,7 @@ for (const u of [
       bg.add(fwMesh('sph', m2, 0.32 * b[2], 0.3 * b[2], 0.14, 0.36 * b[2], 0.3 * b[2], 0.36 * b[2]));
       bg.add(fwMesh('sph', m1, -0.3 * b[2], 0.26 * b[2], -0.12, 0.34 * b[2], 0.28 * b[2], 0.34 * b[2]));
       FARM.scene.add(bg);
+      addBlob(b[0], b[1], 0.78 * b[2], 0.66 * b[2]);
     });
 
     [[-7.6, 5.9, 0.5], [7.9, 6.1, 0.42], [-2.9, 8.2, 0.36], [2.2, 8.4, 0.3], [9.3, -4.6, 0.5], [-9.6, -4.2, 0.45], [10.6, -6.2, 0.5], [-10.8, 0.4, 0.42], [4.4, 9.6, 0.4], [-4.6, 9.5, 0.38], [10.9, 2.4, 0.42], [-10.5, -6.6, 0.45]].forEach(function(r, k){
@@ -3240,16 +3613,22 @@ for (const u of [
       rock.scale.set(r[2], r[2] * 0.62, r[2] * 0.85);
       rock.rotation.y = sr(0, 3); rock.castShadow = true;
       FARM.scene.add(rock);
+      addBlob(r[0], r[1], r[2] * 1.1, r[2] * 0.95);
     });
   }
 
   function buildScenery3D(){
     const scene = FARM.scene;
     const barn = makeBarn3D(); barn.position.set(-5.7, 0, -5.3); barn.rotation.y = 0.42; scene.add(barn); FARM.barn = barn;
+    addBlob(-5.7, -5.3, 2.5, 2.15);
     const wm = makeWindmill3D(); wm.position.set(7.1, 0, -6.1); wm.rotation.y = -0.86; scene.add(wm);
+    addBlob(7.1, -6.1, 1.5, 1.5);
     const sc = makeScarecrow3D(); sc.position.set(-5.75, 0, 0.9); sc.rotation.y = 1.35; scene.add(sc);
+    addBlob(-5.75, 0.9, 0.55, 0.55);
     scene.add(makeLamp3D(-5.5, 5.3, 0.4));
+    addBlob(-5.5, 5.3, 0.45, 0.45);
     scene.add(makeLamp3D(5.5, 5.3, -0.4));
+    addBlob(5.5, 5.3, 0.45, 0.45);
     scene.add(makePond3D());
 
     const baseDuck = makeDuck3D('#ffffff', 1.05);
@@ -3264,6 +3643,7 @@ for (const u of [
     ];
     trees.forEach(function(t){
       const tr = makeTree3D(t[0]); tr.position.set(t[1], 0, t[2]); tr.scale.setScalar(t[3]); tr.rotation.y = sr(0, 3); scene.add(tr);
+      addBlob(t[1], t[2], 1.2 * t[3], 1.05 * t[3]);
     });
     addPaths3D();
     scatter3D();
@@ -3271,6 +3651,7 @@ for (const u of [
 
   function makeFlowerBed3D(x, z){
     const g = new THREE.Group(); g.position.set(x, 0, z);
+    g.add(blobMesh(1.15, 0.62));
     const wood = fwMat('#a9743f'), soil = fwMat('#6b4f36');
     g.add(fwMesh('box', wood, 0, 0.16, 0, 1.8, 0.32, 0.8));
     g.add(fwMesh('box', soil, 0, 0.26, 0, 1.62, 0.18, 0.62));
@@ -3286,6 +3667,7 @@ for (const u of [
 
   function makeDog3D(){
     const g = new THREE.Group(); g.position.set(4.5, 0, 5.85); g.rotation.y = -0.45;
+    g.add(blobMesh(0.55, 0.45));
     const fur = fwMat('#b07a45'), furL = fwMat('#e8cba0'), dark = fwMat('#3a2a1c'), red = fwMat('#d94a3d');
     g.add(fwMesh('sph', fur, 0, 0.36, 0, 0.26, 0.24, 0.4));
     g.add(fwMesh('sph', furL, 0, 0.3, 0.0, 0.2, 0.15, 0.28));
@@ -3309,6 +3691,7 @@ for (const u of [
 
   function makeReeds3D(x, z){
     const g = new THREE.Group(); g.position.set(x, 0, z);
+    g.add(blobMesh(0.6, 0.55));
     const reed = fwMat('#5a9e46'), reed2 = fwMat('#73b85a'), top = fwMat('#8a5a36');
     for (let k = 0; k < 7; k++) {
       const rx = sr(-0.45, 0.45), rz = sr(-0.35, 0.35), h = sr(0.9, 1.5);
@@ -3319,7 +3702,9 @@ for (const u of [
   }
 
   function makeBigCherry3D(x, z){
-    const g = makeTree3D('cherry'); g.position.set(x, 0, z); g.scale.setScalar(1.45); return g;
+    const g = makeTree3D('cherry'); g.position.set(x, 0, z); g.scale.setScalar(1.45);
+    g.add(blobMesh(1.6, 1.45));
+    return g;
   }
 
   function makeDuck3D(color, s){
@@ -3432,6 +3817,7 @@ for (const u of [
     FARM.hemi.groundColor.set('#7c9a5b').lerp(new THREE.Color('#2c3a55'), sky.nightF);
     FARM.hemi.intensity = 0.32 + 0.85 * sky.dayF;
     FARM.ambient.intensity = 0.10 + 0.10 * sky.dayF;
+    if (FARM.fill) { FARM.fill.intensity = 0.46 * sky.dayF; FARM.fill.visible = sky.dayF > 0.02; }
 
     FARM.sunDisc.position.copy(sky.sunDir).multiplyScalar(186);
     FARM.sunDisc.lookAt(0, 0, 0);
@@ -3671,7 +4057,7 @@ for (const u of [
     });
     ensureOrders();
     if (!state.marketAt || now - state.marketAt > 5 * 60 * 1000) rollMarket(now);
-    ensureNeighbor(now);
+    ensureNeighbors(now);
 
     buildPlotGrid();
     initFarm3D();
