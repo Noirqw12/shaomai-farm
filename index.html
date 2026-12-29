@@ -2322,7 +2322,7 @@ for (const u of [
     matCache: {}, modelCache: {}, haloGeo: null, haloMat: null, sparkGeo: null, sparkMat: null,
     slabGeo: null, goldSoilMat: null, darkSoilMat: null, furrowMat: null,
     soilTpl: null, tex: null, surfMap: null, blobMat: null, fill: null,
-    cam: { theta: -0.34, phi: 0.93, zoom: 1, tTheta: -0.34, tPhi: 0.93, tZoom: 1, baseR: 28 },
+    cam: { theta: -0.34, phi: 1.16, zoom: 1, tTheta: -0.34, tPhi: 1.16, tZoom: 1, baseR: 28 },
     skyMat: null, skyKeys: [], sun: null, moon: null, hemi: null, ambient: null,
     sunDisc: null, moonDisc: null, stars: null, waterMat: null, pondMat: null,
     windowMats: [], lampMats: [], lampLights: [],
@@ -2371,7 +2371,7 @@ for (const u of [
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     FARM.scene = new THREE.Scene();
-    FARM.scene.fog = new THREE.Fog(0xcfe9ff, 46, 150);
+    FARM.scene.fog = new THREE.Fog(0xcfe9ff, 64, 250);
     FARM.camera = new THREE.PerspectiveCamera(36, 0.6, 0.5, 420);
     FARM.target = new THREE.Vector3(0, 0.9, 0.2);
     FARM.tmpV = new THREE.Vector3();
@@ -2438,8 +2438,8 @@ for (const u of [
     const c = FARM.cam;
     if (!FARM.shown) {
       FARM.shown = true;
-      c.theta = -0.95; c.phi = 1.1; c.zoom = 1.32;
-      c.tTheta = -0.34; c.tPhi = 0.93; c.tZoom = 1;
+      c.theta = -0.95; c.phi = 1.3; c.zoom = 1.32;
+      c.tTheta = -0.34; c.tPhi = 1.16; c.tZoom = 1;
     }
     const hint = document.getElementById('camHint');
     if (hint) {
@@ -2640,22 +2640,54 @@ for (const u of [
     });
   }
 
+  function meadowH(x, z){
+    const r = Math.sqrt(x * x + z * z);
+    if (r <= 15) return 0;
+    const a = Math.atan2(z, x);
+    const rise = fwClamp((r - 15) / 11, 0, 1);
+    const rs = rise * rise * (3 - 2 * rise);
+    const amp = 3.1 + 1.5 * Math.sin(a * 3 + 0.9) + 1.0 * Math.sin(a * 5 + 2.2) + 0.6 * Math.sin(a * 8 + 0.4);
+    let h = rs * Math.max(1.0, amp);
+    h += rs * 0.45 * Math.sin(x * 0.24 + z * 0.19) * Math.sin(z * 0.21 - x * 0.15);
+    const mid = fwClamp((r - 30) / 26, 0, 1);
+    const ms = mid * mid * (3 - 2 * mid);
+    h += ms * (1.1 + 1.3 * Math.sin(x * 0.055 + 0.8) * Math.cos(z * 0.05 + 0.3) + 0.8 * Math.sin(x * 0.09 - z * 0.07 + 2.0));
+    return h;
+  }
+
   function buildTerrain3D(){
     const scene = FARM.scene;
-    const gtex = grassTexture(); gtex.repeat.set(6, 6);
-    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, bumpMap: gtex, bumpScale: 0.4, roughness: 0.96, metalness: 0 });
-    const grass = new THREE.Mesh(new THREE.CircleGeometry(12.4, 64), grassMat);
-    grass.rotation.x = -Math.PI / 2; grass.position.y = 0; grass.receiveShadow = true;
+    const gtex = grassTexture(); gtex.repeat.set(78, 78);
+    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, bumpMap: gtex, bumpScale: 0.4, roughness: 0.96, metalness: 0, vertexColors: true });
+
+    /* 一整片连绵的草原：近处平坦，往外缓缓隆起成草坡，一直铺进雾里（不再是浮在水上的圆盘小岛） */
+    const geo = new THREE.PlaneGeometry(320, 320, 140, 140);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position;
+    const col = new Float32Array(pos.count * 3);
+    const cFar = new THREE.Color('#c8dcd2');
+    const tc = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i), vz = pos.getZ(i);
+      const hh = meadowH(vx, vz);
+      pos.setY(i, hh);
+      const r = Math.sqrt(vx * vx + vz * vz);
+      const f0 = Math.min(1, Math.max(0, (r - 22) / 34));
+      const f = f0 * f0 * (3 - 2 * f0);
+      /* 山坡明暗：山谷压深、山脊提亮，再加一点大块草色斑驳，让远处的坡有立体感 */
+      const patch = 0.5 + 0.32 * Math.sin(vx * 0.31 + 1.1) * Math.sin(vz * 0.27 + 0.5) + 0.18 * Math.sin((vx + vz) * 0.17 + 2.2);
+      const lift = Math.min(1, Math.max(0, (hh - 0.6) / 6.2));
+      const k1 = 0.72 + 0.34 * lift + 0.16 * (patch - 0.5);
+      tc.setRGB(k1, k1, k1 * 0.99).lerp(cFar, f * 0.8);
+      col[i * 3] = tc.r; col[i * 3 + 1] = tc.g; col[i * 3 + 2] = tc.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.computeVertexNormals();
+    const grass = new THREE.Mesh(geo, grassMat);
+    grass.receiveShadow = true;
     scene.add(grass);
 
-    const sand = new THREE.Mesh(new THREE.CircleGeometry(13.15, 64), new THREE.MeshStandardMaterial({ color: '#e8d29c', roughness: 1 }));
-    sand.rotation.x = -Math.PI / 2; sand.position.y = -0.12; sand.receiveShadow = true;
-    scene.add(sand);
-
-    const dtex = dirtTexture(); dtex.repeat.set(6, 1);
-    const side = new THREE.Mesh(new THREE.CylinderGeometry(12.4, 10.9, 1.5, 64, 1, true), new THREE.MeshStandardMaterial({ color: '#ffffff', map: dtex, roughness: 1 }));
-    side.position.y = -0.86; scene.add(side);
-
+    /* 池塘水面动画用的 shader 材质（周围不再需要大海盘） */
     const waterMat = new THREE.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
@@ -2688,24 +2720,38 @@ for (const u of [
       ].join('\n')
     });
     FARM.waterMat = waterMat;
-    const water = new THREE.Mesh(new THREE.PlaneGeometry(320, 320), waterMat);
-    water.rotation.x = -Math.PI / 2; water.position.y = -1.08;
-    scene.add(water);
 
-    const hillMats = [
-      new THREE.MeshStandardMaterial({ color: '#9ccf9f', roughness: 1, flatShading: true, fog: false }),
-      new THREE.MeshStandardMaterial({ color: '#8bc394', roughness: 1, flatShading: true, fog: false }),
-      new THREE.MeshStandardMaterial({ color: '#a9d8a8', roughness: 1, flatShading: true, fog: false })
-    ];
-    const hills = [[-46, -50, 14, 8], [-22, -58, 17, 12], [2, -64, 19, 14], [26, -56, 15, 11], [48, -50, 13, 8], [-60, -28, 12, 7], [60, -28, 12, 8], [-10, -76, 22, 16]];
-    hills.forEach(function(hh, k){
-      const m = new THREE.Mesh(new THREE.ConeGeometry(hh[2], hh[3], 6, 1), hillMats[k % 3]);
-      m.position.set(hh[0], hh[3] / 2 - 1.3, hh[1]);
-      m.rotation.y = sr(0, 3);
-      scene.add(m);
+    /* 远山：一圈柔和的山影幕布，随雾色和昼夜融进天空，取代之前的尖锥山 */
+    const ridgeTex = makeCanvasTex(1024, 256, function(x){
+      x.clearRect(0, 0, 1024, 256);
+      function layer(base, amp, seed, cTop, cBot){
+        const gr = x.createLinearGradient(0, base - amp * 1.35, 0, 256);
+        gr.addColorStop(0, cTop); gr.addColorStop(1, cBot);
+        x.fillStyle = gr; x.beginPath(); x.moveTo(0, 256);
+        for (let i = 0; i <= 180; i++) {
+          const ang = i / 180 * Math.PI * 2;
+          const yv = base - amp * (0.55
+            + 0.42 * Math.sin(ang * 2 + seed)
+            + 0.2 * Math.sin(ang * 5 + seed * 1.7)
+            + 0.1 * Math.sin(ang * 11 + seed * 2.9)
+            + 0.05 * Math.sin(ang * 17 + seed * 3.7));
+          x.lineTo(i / 180 * 1024, yv);
+        }
+        x.lineTo(1024, 256); x.closePath(); x.fill();
+      }
+      layer(128, 64, 0.4, 'rgba(150,188,216,0.94)', 'rgba(142,180,186,0.97)');
+      layer(160, 50, 2.1, 'rgba(112,162,138,0.94)', 'rgba(104,152,116,0.98)');
+      layer(196, 36, 4.3, 'rgba(104,156,98,0.95)', 'rgba(112,164,96,1)');
     });
+    ridgeTex.wrapS = THREE.RepeatWrapping;
+    const ridgeMat = new THREE.MeshBasicMaterial({ map: ridgeTex, transparent: true, side: THREE.BackSide, depthWrite: false, fog: true });
+    const ridge = new THREE.Mesh(new THREE.CylinderGeometry(96, 96, 25, 72, 1, true), ridgeMat);
+    ridge.position.y = 3;
+    ridge.renderOrder = -2;
+    scene.add(ridge);
+    FARM.ridgeMat = ridgeMat;
+    FARM.ridgeNight = new THREE.Color('#3a4c7e');
   }
-
 
   /* ---------- 农田地块 ---------- */
   function makeSlabGeo(w, d, r, h, bevel){
@@ -3645,6 +3691,28 @@ for (const u of [
       const tr = makeTree3D(t[0]); tr.position.set(t[1], 0, t[2]); tr.scale.setScalar(t[3]); tr.rotation.y = sr(0, 3); scene.add(tr);
       addBlob(t[1], t[2], 1.2 * t[3], 1.05 * t[3]);
     });
+    /* 草坡上的树丛：环绕农场一圈，远处也有树影，画面不会空 */
+    const kinds = ['pine', 'round', 'round', 'apple', 'pine', 'cherry'];
+    for (let k = 0; k < 40; k++) {
+      const ang = k * 2.399963 + sr(-0.22, 0.22);
+      const rr = 17.2 + (k % 3 === 0 ? sr(8.5, 15) : sr(0.4, 6.5));
+      const tx = Math.cos(ang) * rr, tz = Math.sin(ang) * rr;
+      const tr = makeTree3D(kinds[k % kinds.length]);
+      tr.position.set(tx, meadowH(tx, tz) - 0.15, tz);
+      tr.scale.setScalar(sr(0.95, 1.4));
+      tr.rotation.y = sr(0, 6.28);
+      scene.add(tr);
+    }
+    for (let k = 0; k < 26; k++) {
+      const ang = k * 2.399963 + 1.2 + sr(-0.2, 0.2);
+      const rr = 30 + sr(0, 24);
+      const tx = Math.cos(ang) * rr, tz = Math.sin(ang) * rr;
+      const tr = makeTree3D(kinds[(k + 2) % kinds.length]);
+      tr.position.set(tx, meadowH(tx, tz) - 0.2, tz);
+      tr.scale.setScalar(sr(1.1, 1.7));
+      tr.rotation.y = sr(0, 6.28);
+      scene.add(tr);
+    }
     addPaths3D();
     scatter3D();
   }
@@ -3803,6 +3871,7 @@ for (const u of [
     FARM.skyMat.uniforms.cTop.value.copy(sky.top);
     FARM.skyMat.uniforms.cBot.value.copy(sky.bot);
     FARM.scene.fog.color.copy(sky.bot).lerp(sky.top, 0.22);
+    if (FARM.ridgeMat) FARM.ridgeMat.color.setRGB(1, 1, 1).lerp(FARM.ridgeNight, sky.nightF);
 
     FARM.sun.position.set(sky.sunDir.x * 26, Math.max(1.5, sky.sunDir.y * 26), sky.sunDir.z * 26 + 2);
     FARM.sun.intensity = 2.15 * sky.dayF;
@@ -3978,7 +4047,7 @@ for (const u of [
       if (ptrs.size === 1 && dragStart) {
         dragStart.moved += Math.abs(dx) + Math.abs(dy);
         c.tTheta = fwClamp(c.tTheta - dx * 0.0062, -1.15, 1.15);
-        c.tPhi = fwClamp(c.tPhi - dy * 0.0052, 0.62, 1.2);
+        c.tPhi = fwClamp(c.tPhi - dy * 0.0052, 0.62, 1.32);
         if (dragStart.moved > 7) hideCamHint();
       } else if (ptrs.size === 2 && pinchDist > 0) {
         const vals = Array.from(ptrs.values());
@@ -4007,7 +4076,7 @@ for (const u of [
       hideCamHint();
     }, { passive: false });
     cv.addEventListener('dblclick', function(){
-      c.tTheta = -0.34; c.tPhi = 0.93; c.tZoom = 1;
+      c.tTheta = -0.34; c.tPhi = 1.16; c.tZoom = 1;
     });
   }
 
