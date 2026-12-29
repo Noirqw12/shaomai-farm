@@ -148,11 +148,11 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 /* 底部操作区 */
 .farm-bottom{position:absolute;left:0;right:0;bottom:0;z-index:12;padding:26px 10px 4px;background:linear-gradient(180deg,rgba(255,247,224,0) 0%,rgba(255,247,224,.5) 28%,rgba(255,246,222,.88) 60%,rgba(255,246,222,.97) 100%);pointer-events:none;}
 .farm-bottom>*{pointer-events:auto;}
-.quickbar{display:flex;justify-content:center;gap:9px;margin-bottom:6px;}
+.quickbar{display:flex;justify-content:center;gap:6px;margin-bottom:6px;}
 .qbtn{position:relative;display:flex;flex-direction:column;align-items:center;}
 .qbtn .q-ic{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff7de,#f2cf90 58%,#dfa95d);border:2.5px solid #fffaec;box-shadow:0 3px 0 rgba(120,70,25,.45),0 6px 12px rgba(60,30,5,.25);display:flex;align-items:center;justify-content:center;font-size:21px;line-height:1;transition:transform .1s;}
 .qbtn:active .q-ic{transform:translateY(2px) scale(.96);box-shadow:0 1px 0 rgba(120,70,25,.45);}
-.qbtn .q-tx{margin-top:-7px;position:relative;z-index:1;font-size:10.5px;font-weight:900;color:#5f3c17;background:linear-gradient(180deg,#fffaf0,#f7e3bb);border:1.5px solid #e2bd80;padding:1px 9px;border-radius:99px;box-shadow:0 1px 0 rgba(120,70,25,.25);white-space:nowrap;}
+.qbtn .q-tx{margin-top:-7px;position:relative;z-index:1;font-size:10.5px;font-weight:900;color:#5f3c17;background:linear-gradient(180deg,#fffaf0,#f7e3bb);border:1.5px solid #e2bd80;padding:1px 6px;border-radius:99px;box-shadow:0 1px 0 rgba(120,70,25,.25);white-space:nowrap;}
 .qdot{position:absolute;top:-2px;right:2px;z-index:2;background:#ff6b57;color:#fff;font-size:9px;font-weight:900;min-width:17px;height:17px;padding:0 4px;border-radius:99px;border:2px solid #fff;line-height:13px;text-align:center;display:flex;align-items:center;justify-content:center;}
 .seed-dock{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;}
 .seed-dock::-webkit-scrollbar{display:none;}
@@ -287,6 +287,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .act-btn.off{opacity:.45;}
 .act-btn:disabled{opacity:.45;}
 .sheet-row{display:flex;gap:8px;margin-top:8px;}
+.sheet-row .btn-ghost{flex:none;padding:12px 18px;white-space:nowrap;}
+.sheet-row .btn-primary{flex:1;min-width:0;width:auto;}
 .levelup{text-align:center;}
 .lu-emoji{font-size:52px;line-height:1.1;animation:popIn .4s cubic-bezier(.2,1.6,.4,1);display:flex;justify-content:center;align-items:center;min-height:60px;}
 .lu-emoji .cs{width:64px;height:64px;}
@@ -307,7 +309,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 .help-list{background:#f9f2e1;border-radius:16px;padding:10px 14px;margin-bottom:12px;}
 .help-list p{margin:6px 0;font-size:12px;line-height:1.7;color:#4f3d24;}
 .help-list b{color:#a2620f;}
-.set-row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #f0e6cf;font-size:13px;font-weight:800;color:#4a3418;}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 4px;border-bottom:1px solid #f0e6cf;font-size:13px;font-weight:800;color:#4a3418;}
+.set-row small{display:block;font-weight:600;color:#8a6e48;font-size:10px;margin-top:2px;line-height:1.35;}
 .switch{width:46px;height:26px;border-radius:99px;background:#e0d7c2;position:relative;transition:background .2s;}
 .switch i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s;}
 .switch.on{background:#4fae5a;}
@@ -477,7 +480,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 @media (max-height:720px){
   .plot-zone{top:59%;}
   .farm-bottom{padding-top:16px;}
-  .quickbar{margin-bottom:2px;gap:14px;}
+  .quickbar{margin-bottom:2px;gap:6px;}
   .qbtn .q-ic{width:44px;height:44px;font-size:21px;}
   .side-fabs{top:80px;}
   .sky-chip{top:76px;}
@@ -554,7 +557,7 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
     <div class="farm-vignette" aria-hidden="true"></div>
     <div class="plot-marks" id="plotMarks"></div>
     <div class="sky-chip"><span id="skyInfo">☀️ 第1天 08:00</span></div>
-    <div class="field-sign"><span class="fs-title">🌾 我的小菜地</span><span class="fs-count" id="plotCount">4/16 块地</span></div>
+    <div class="field-sign"><span class="fs-title">🌾 我的小菜地</span><span class="fs-count" id="plotCount">4/24 块地</span></div>
     <div class="side-fabs">
       <button class="fab" data-action="settings" aria-label="设置"><span class="fab-ic">⚙️</span><span class="fab-tx">设置</span></button>
       <button class="fab" id="btnSound" data-action="sound" aria-label="音效开关"><span class="fab-ic" id="soundIco">🔊</span><span class="fab-tx">音效</span></button>
@@ -566,6 +569,8 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
         <button class="qbtn" data-action="fertpanel"><span class="q-ic">🌿</span><span class="qdot" id="fertDot">0</span><span class="q-tx">施肥</span></button>
         <button class="qbtn" id="btnHarvestAll" data-action="harvestall"><span class="q-ic">🧺</span><span class="q-tx">一键收获</span></button>
         <button class="qbtn" data-action="landsheet"><span class="q-ic">🌾</span><span class="q-tx">土地</span></button>
+        <button class="qbtn" data-action="autosheet"><span class="q-ic">🤖</span><span class="q-tx">管家</span></button>
+        <button class="qbtn" data-action="machsheet"><span class="q-ic">🚜</span><span class="q-tx">农机</span></button>
         <button class="qbtn" data-action="neighbor"><span class="q-ic">🏡</span><span class="qdot" id="neighborDot">8</span><span class="q-tx">邻居家</span></button>
       </div>
       <div class="seed-dock" id="seedDock"></div>
@@ -676,6 +681,39 @@ for (const u of [
     { name: '金穗灵田', emoji: '🌾', speed: 1.45, bonus: 2, cost: 1500, lvl: 6,  desc: '生长 +45% · 收成 +2' },
     { name: '钻石田',   emoji: '💎', speed: 1.8,  bonus: 3, cost: 6000, lvl: 10, desc: '生长 +80% · 收成 +3' }
   ];
+  /* 荒地与农机：基础 16 块地全开垦后，用拖拉机逐级翻垦农场南边的 8 块荒地 */
+  const BASE_PLOTS = 16, PLOT_TOTAL = 24;
+  const WASTE_UNLOCKS = [
+    { cost: 2000, mach: 1 }, { cost: 2400, mach: 1 },
+    { cost: 2800, mach: 2 }, { cost: 3200, mach: 2 },
+    { cost: 3800, mach: 3 }, { cost: 4400, mach: 3 },
+    { cost: 5000, mach: 4 }, { cost: 5800, mach: 4 }
+  ];
+  function wasteInfo(i){ return WASTE_UNLOCKS[i - BASE_PLOTS] || null; }
+
+  /* 农舍管家：等级解锁的自动化 */
+  const AUTO_CFG = [
+    { k: 'water',   name: '自动浇水', emoji: '💧', lv: 5,  desc: '给生长中的地自动浇水（+15% 进度），每块地扣 🪙4' },
+    { k: 'harvest', name: '自动收获', emoji: '🧺', lv: 10, desc: '成熟作物自动收进仓库，不用一个个点' },
+    { k: 'sow',     name: '自动播种', emoji: '🌱', lv: 15, desc: '空地自动补种：先用库存种子，没种子时自动买（会留 2 倍种子钱的余量）' }
+  ];
+  const AUTO_WATER_COST = 4;
+
+  /* 农机研发：花钱买、花钱升级 */
+  const MACHINES = [
+    { id: 'tractor',   name: '拖拉机', emoji: '🚜', max: 4, base: 6000, ups: [8000, 12000, 18000],
+      desc: function(lv){ return lv ? ('已可开垦荒地 ' + lv * 2 + '/8 块') : '开垦荒地的前提，每级多开垦 2 块'; } },
+    { id: 'sprinkler', name: '喷灌机', emoji: '🚿', max: 5, base: 3000, ups: [3500, 4500, 6000, 8000],
+      desc: function(lv){ return '全部作物生长 +' + (lv * 4) + '%'; } },
+    { id: 'harvester', name: '收割机', emoji: '🛻', max: 3, base: 5000, ups: [7000, 10000],
+      desc: function(lv){ return '每次收获产量 +' + lv; } }
+  ];
+  const MACHINE_MAP = {}; MACHINES.forEach(function(m){ MACHINE_MAP[m.id] = m; });
+  function machLv(id){ return (state && state.mach && state.mach[id]) || 0; }
+  function machSpeed(){ return 1 + 0.04 * machLv('sprinkler'); }
+  function machYield(){ return machLv('harvester'); }
+  function machCost(m){ const lv = machLv(m.id); if (lv >= m.max) return 0; return lv === 0 ? m.base : m.ups[lv - 1]; }
+
   function tierOf(p){ return Math.min(4, Math.max(1, (p && p.tier) || 1)); }
   function tierInfo(t){ return SOIL_TIERS[t] || SOIL_TIERS[1]; }
   function nextTier(p){ const t = tierOf(p); return t < 4 ? SOIL_TIERS[t + 1] : null; }
@@ -691,7 +729,9 @@ for (const u of [
     '💡 金导、黄总、OK、包子 4 位邻居，每家每 5 分钟能摘 2 个菜',
     '💡 点底部「土地」可升级地块：长得更快、收成更多',
     '💡 完成订单能拿金币和经验，别错过',
-    '💡 离开以后，作物也会继续生长哦'
+    '💡 离开以后，作物也会继续生长哦',
+    '💡 Lv.5 解锁「管家」：自动浇水、自动收获、自动播种',
+    '💡 16 块地都开垦后，买拖拉机就能开垦农场南边的 8 块荒地'
   ];
 
   const MAX_LEVEL = 30;
@@ -736,6 +776,7 @@ for (const u of [
   let tipIdx = 0;
   let audioCtx = null;
   let lastCoinShown = -1;
+  let lastAutoAt = 0;
 
   /* ================= 存档 ================= */
   function newState(){
@@ -750,7 +791,9 @@ for (const u of [
       seeds: { carrot: 4, cabbage: 2 },
       items: { fert1: 1, fert2: 0, insta: 0 },
       products: {},
-      plots: Array.from({ length: 16 }, (_, i) => i < 4 ? emptyPlot() : { locked: true }),
+      plots: Array.from({ length: PLOT_TOTAL }, (_, i) => i < 4 ? emptyPlot() : { locked: true }),
+      mach: { tractor: 0, sprinkler: 0, harvester: 0 },
+      auto: { water: false, harvest: false, sow: false },
       decor: [],
       orders: [],
       album: {},
@@ -798,7 +841,13 @@ for (const u of [
     out.album = (s.album && typeof s.album === 'object') ? s.album : {};
     out.market = Object.assign({}, base.market, s.market || {});
     out.decor = Array.isArray(s.decor) ? s.decor.filter(id => DECOR_MAP[id]) : [];
-    out.plots = (Array.isArray(s.plots) && s.plots.length === 16) ? s.plots.map(normalizePlot) : base.plots;
+    if (Array.isArray(s.plots) && s.plots.length >= BASE_PLOTS) {
+      out.plots = s.plots.map(normalizePlot);
+      while (out.plots.length < PLOT_TOTAL) out.plots.push({ locked: true });
+      out.plots = out.plots.slice(0, PLOT_TOTAL);
+    } else out.plots = base.plots;
+    out.mach = Object.assign({ tractor: 0, sprinkler: 0, harvester: 0 }, s.mach || {});
+    out.auto = Object.assign({ water: false, harvest: false, sow: false }, s.auto || {});
     out.orders = Array.isArray(s.orders) ? s.orders : [];
     out.redeemed = (s.redeemed && typeof s.redeemed === 'object') ? s.redeemed : {};
     delete out.weather;   // 老存档里残留的天气字段，直接丢弃
@@ -995,7 +1044,7 @@ for (const u of [
     if (!p.pest && p.pestAt != null && p.progress >= p.pestAt) p.pest = true;
     let rem = dt, guard = 0;
     while (rem > 0 && p.progress < 1 && guard++ < 6) {
-      const speed = (p.pest ? 0.5 : 1) * tierInfo(tierOf(p)).speed;
+      const speed = (p.pest ? 0.5 : 1) * tierInfo(tierOf(p)).speed * machSpeed();
       if (!p.pest && p.pestAt != null && p.progress < p.pestAt) {
         const needSec = (p.pestAt - p.progress) * c.time / speed;
         if (rem >= needSec) {
@@ -1025,7 +1074,7 @@ for (const u of [
     wrap.innerHTML = '';
     plotEls = [];
     FARM.markers = [];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const m = document.createElement('div');
       m.className = 'pm';
       m.dataset.action = 'plot';
@@ -1056,9 +1105,14 @@ for (const u of [
     if (!el) return;
     el.className = 'pm';
     if (p.locked) {
-      const info = unlockInfo(i);
       el.classList.add('pm-locked');
-      el.innerHTML = '<div class="pm-in"><div class="pm-lock"><span class="pm-price"><i>🔒</i>' + fmt(info.cost) + '</span><span class="pm-lv">Lv.' + info.lvl + '</span></div></div>';
+      if (i >= BASE_PLOTS) {
+        const wi = wasteInfo(i);
+        el.innerHTML = '<div class="pm-in"><div class="pm-lock"><span class="pm-price"><i>🚜</i>' + fmt(wi.cost) + '</span><span class="pm-lv">农机' + wi.mach + '</span></div></div>';
+      } else {
+        const info = unlockInfo(i);
+        el.innerHTML = '<div class="pm-in"><div class="pm-lock"><span class="pm-price"><i>🔒</i>' + fmt(info.cost) + '</span><span class="pm-lv">Lv.' + info.lvl + '</span></div></div>';
+      }
       return;
     }
     if (!p.crop) {
@@ -1103,16 +1157,16 @@ for (const u of [
           eta.style.display = 'none';
         } else {
           eta.style.display = '';
-          eta.textContent = fmtTime((1 - p.progress) * crop(p.crop).time / tierInfo(tierOf(p)).speed);
+          eta.textContent = fmtTime((1 - p.progress) * crop(p.crop).time / (tierInfo(tierOf(p)).speed * machSpeed()));
         }
       }
     }
   }
 
   function renderAllPlots(now){
-    for (let i = 0; i < 16; i++) updatePlotCell(i, now);
+    for (let i = 0; i < PLOT_TOTAL; i++) updatePlotCell(i, now);
     const unlocked = state.plots.filter(p => !p.locked).length;
-    plotCount.textContent = unlocked + '/16 块地';
+    plotCount.textContent = unlocked + '/' + PLOT_TOTAL + ' 块地';
     if (FARM.ready) syncPlotVisuals();
   }
 
@@ -1488,6 +1542,9 @@ for (const u of [
           '<p><b>📋 订单</b>：按订单要求交货，赚金币和经验升级。</p>' +
           '<p><b>🏡 邻居家</b>：金导、黄总、OK、包子 4 位邻居，每家每 5 分钟可摘 2 个菜。</p>' +
           '<p><b>🔒 开垦土地</b>：金币和等级够了，点锁着的地块就能开垦。</p>' +
+          '<p><b>🤖 农舍管家</b>：点底部「管家」打开开关，Lv.5 自动浇水（每块扣 🪙4）、Lv.10 自动收获、Lv.15 自动播种补种。</p>' +
+          '<p><b>🚜 农机研发</b>：点底部「农机」花钱购买 / 研发：拖拉机负责开垦荒地，喷灌机每级全田生长 +4%，收割机每级每次收获产量 +1。</p>' +
+          '<p><b>🪨 开垦荒地</b>：原来的 16 块地全部开垦后，农场南边出现 8 块荒地，拖拉机等级达标 + 金币就能逐块翻成良田，一共 24 块地。</p>' +
           '<p><b>🌾 土地升级</b>：点底部「土地」或地块面板里的升级按钮：黄土地 → 肥沃黑土（+20% 生长，+1 收成）→ 金穗灵田（+45%，+2）→ 钻石田（+80%，+3），收获和铲除后等级保留。</p>' +
           '<p><b>🎁 兑换码</b>：在「设置 → 兑换码」输入兑换码领奖励，每个兑换码每个存档只能兑一次。</p>' +
         '</div>' +
@@ -1634,6 +1691,28 @@ for (const u of [
   }
 
   function tryUnlock(i){
+    const p = state.plots[i];
+    if (!p || !p.locked) return;
+    if (i >= BASE_PLOTS) {
+      const wi = wasteInfo(i);
+      const baseLeft = state.plots.slice(0, BASE_PLOTS).filter(x => x.locked).length;
+      if (baseLeft > 0) { sfx('error'); toast('🚜 先把原来的 16 块地全部开垦，才能开垦旁边荒地'); return; }
+      if (machLv('tractor') < wi.mach) { sfx('error'); toast('🚜 需要拖拉机升到 Lv.' + wi.mach + ' 才能开垦这块荒地'); return; }
+      if (state.coins < wi.cost) { sfx('error'); toast('金币不够，还差 🪙' + fmt(wi.cost - state.coins)); return; }
+      sfx('pop');
+      openModal(
+        '<div class="levelup">' +
+          '<div class="lu-emoji">🚜</div>' +
+          '<h2 class="m-title">开垦这块荒地？</h2>' +
+          '<p class="m-sub center">拖拉机已就位，花费 <b>🪙 ' + fmt(wi.cost) + '</b> 把荒地翻成良田。</p>' +
+          '<div class="sheet-row">' +
+            '<button class="btn-ghost" data-action="closemodal">再等等</button>' +
+            '<button class="btn-primary" data-action="confirmunlock" data-i="' + i + '">确认开垦</button>' +
+          '</div>' +
+        '</div>'
+      );
+      return;
+    }
     const info = unlockInfo(i);
     if (state.level < info.lvl) { sfx('error'); toast('🔒 达到 Lv.' + info.lvl + ' 才能开垦这块地'); return; }
     if (state.coins < info.cost) { sfx('error'); toast('金币不够，还差 🪙' + fmt(info.cost - state.coins)); return; }
@@ -1652,15 +1731,24 @@ for (const u of [
   }
 
   function confirmUnlock(i){
-    const info = unlockInfo(i);
     const p = state.plots[i];
     if (!p || !p.locked) return;
-    if (state.level < info.lvl || state.coins < info.cost) { closeModal(); return; }
-    state.coins -= info.cost;
+    let cost = 0;
+    if (i >= BASE_PLOTS) {
+      const wi = wasteInfo(i);
+      const baseLeft = state.plots.slice(0, BASE_PLOTS).filter(x => x.locked).length;
+      if (baseLeft > 0 || machLv('tractor') < wi.mach || state.coins < wi.cost) { closeModal(); return; }
+      cost = wi.cost;
+    } else {
+      const info = unlockInfo(i);
+      if (state.level < info.lvl || state.coins < info.cost) { closeModal(); return; }
+      cost = info.cost;
+    }
+    state.coins -= cost;
     state.plots[i] = emptyPlot();
     sfx('harvest');
     closeModal();
-    toast('🪴 开垦成功！新地块可以种菜啦');
+    toast(i >= BASE_PLOTS ? '🚜 荒地开垦成功！新地块可以种菜啦' : '🪴 开垦成功！新地块可以种菜啦');
     renderCurrent(); save(); flushLevelUps();
   }
 
@@ -1697,7 +1785,7 @@ for (const u of [
     const p = state.plots[i];
     if (!p || p.locked || !p.crop || p.progress < 1) return false;
     const c = crop(p.crop);
-    const bonus = tierInfo(tierOf(p)).bonus;
+    const bonus = tierInfo(tierOf(p)).bonus + machYield();
     const gain = c.yield + bonus;
     state.products[c.id] = (state.products[c.id] || 0) + gain;
     state.stats.harvested++;
@@ -1784,7 +1872,7 @@ for (const u of [
   /* —— 施肥面板 —— */
   function growingPlots(){
     const out = [];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const p = state.plots[i];
       if (!p.locked && p.crop && p.progress < 1) out.push(i);
     }
@@ -1915,7 +2003,7 @@ for (const u of [
     const ti = tierInfo(tierOf(p));
     const nt = nextTier(p);
     const gain = c.yield + ti.bonus;
-    const etaSec = (1 - p.progress) * c.time * (p.pest ? 2 : 1) / ti.speed;
+    const etaSec = (1 - p.progress) * c.time * (p.pest ? 2 : 1) / (ti.speed * machSpeed());
     let actions = '';
     if (mature) {
       actions = '<button class="btn-primary" data-action="harvestone" data-i="' + i + '">🧺 立即收获（×' + gain + '）</button>';
@@ -1993,7 +2081,7 @@ for (const u of [
 
   function openLandSheet(){
     const rows = [];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const p = state.plots[i];
       if (!p || p.locked) continue;
       const ti = tierInfo(tierOf(p)), nx = nextTier(p);
@@ -2015,7 +2103,7 @@ for (const u of [
 
   function harvestAll(){
     let cnt = 0;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const p = state.plots[i];
       if (!p.locked && p.crop && p.progress >= 1) {
         if (harvestAt(i)) cnt++;
@@ -2230,6 +2318,10 @@ for (const u of [
       case 'steal': stealFromNeighbor(+el.dataset.k, el.dataset.nb); break;
       case 'nbtab': nbActive = el.dataset.nb; refreshNeighborModal(); break;
       case 'landsheet': openLandSheet(); break;
+      case 'autosheet': openAutoSheet(); break;
+      case 'toggleauto': toggleAuto(el.dataset.k); break;
+      case 'machsheet': openMachSheet(); break;
+      case 'machup': buyMachine(el.dataset.id); break;
       case 'upgradeask': askUpgrade(+el.dataset.i); break;
       case 'upgradeok': confirmUpgrade(+el.dataset.i); break;
       case 'togglesound': toggleSound(!!document.getElementById('settingsSheet')); break;
@@ -2266,12 +2358,147 @@ for (const u of [
     window.addEventListener('pagehide', () => save());
   }
 
+  /* ================= 农舍管家（自动化） ================= */
+  function autoOn(k){
+    if (!state.auto || !state.auto[k]) return false;
+    const cfg = AUTO_CFG.find(a => a.k === k);
+    return !!cfg && state.level >= cfg.lv;
+  }
+  function autoRun(){
+    if (!state || !state.auto) return { h: 0, w: 0, s: 0 };
+    const now = Date.now();
+    let h = 0, w = 0, s = 0;
+    if (autoOn('harvest')) {
+      for (let i = 0; i < PLOT_TOTAL; i++) {
+        const p = state.plots[i];
+        if (p.locked || !p.crop || p.progress < 1) continue;
+        const c = crop(p.crop); if (!c) continue;
+        const gain = c.yield + tierInfo(tierOf(p)).bonus + machYield();
+        state.products[c.id] = (state.products[c.id] || 0) + gain;
+        state.stats.harvested++;
+        state.stats.harvestedItems = (state.stats.harvestedItems || 0) + gain;
+        if (!state.album[c.id]) state.album[c.id] = { count: 0 };
+        const isNew = state.album[c.id].count === 0;
+        state.album[c.id].count++;
+        addXp(c.xp + (isNew ? 30 : 0));
+        const keepTier = tierOf(p);
+        state.plots[i] = emptyPlot(); state.plots[i].tier = keepTier;
+        h++;
+      }
+    }
+    if (autoOn('water')) {
+      for (let i = 0; i < PLOT_TOTAL; i++) {
+        const p = state.plots[i];
+        if (p.locked || !p.crop || p.progress >= 1 || p.watered) continue;
+        if (state.coins < AUTO_WATER_COST) break;
+        state.coins -= AUTO_WATER_COST;
+        p.watered = true;
+        bumpProgress(p, 0.15);
+        state.stats.watered = (state.stats.watered || 0) + 1;
+        w++;
+      }
+    }
+    if (autoOn('sow')) {
+      for (let i = 0; i < PLOT_TOTAL; i++) {
+        const p = state.plots[i];
+        if (p.locked || p.crop) continue;
+        let sid = (state.selectedSeed && (state.seeds[state.selectedSeed] || 0) > 0) ? state.selectedSeed : null;
+        if (!sid) { const own = CROPS.find(c => (state.seeds[c.id] || 0) > 0); sid = own ? own.id : null; }
+        if (sid) { state.seeds[sid]--; if ((state.seeds[sid] || 0) <= 0) delete state.seeds[sid]; }
+        else {
+          let pickC = null;
+          if (state.selectedSeed) { const sc = crop(state.selectedSeed); if (sc && sc.lvl <= state.level && state.coins >= sc.buy * 2) pickC = sc; }
+          if (!pickC) { const list = CROPS.filter(c => c.lvl <= state.level && state.coins >= c.buy * 2).sort((a, b) => a.buy - b.buy); pickC = list[0] || null; }
+          if (!pickC) break;
+          state.coins -= pickC.buy; sid = pickC.id;
+        }
+        const c = crop(sid); if (!c) continue;
+        p.crop = sid; p.progress = 0; p.last = now; p.watered = false; p.pest = false;
+        p.pestAt = Math.random() < 0.15 ? 0.3 : null;
+        state.stats.planted++;
+        addXp(1);
+        s++;
+      }
+    }
+    return { h: h, w: w, s: s };
+  }
+
+  function toggleAuto(k){
+    if (!state.auto) state.auto = { water: false, harvest: false, sow: false };
+    const cfg = AUTO_CFG.find(a => a.k === k); if (!cfg) return;
+    if (state.level < cfg.lv) { sfx('error'); toast('🔒 达到 Lv.' + cfg.lv + ' 才能启用' + cfg.name); return; }
+    state.auto[k] = !state.auto[k];
+    sfx('pop');
+    openAutoSheet();
+    renderCurrent(); save();
+  }
+
+  function openAutoSheet(){
+    const rows = AUTO_CFG.map(function(a){
+      const okLv = state.level >= a.lv;
+      const on = !!state.auto[a.k] && okLv;
+      return '<div class="set-row"><span>' + a.emoji + ' <b>' + a.name + '</b>' + (okLv ? '' : ' · Lv.' + a.lv + ' 解锁') + '<small>' + a.desc + '</small></span>' +
+        '<button class="switch' + (on ? ' on' : '') + '" data-action="toggleauto" data-k="' + a.k + '"' + (okLv ? '' : ' disabled') + '><i></i></button></div>';
+    }).join('');
+    openModal(
+      '<h2 class="m-title">🤖 农舍管家</h2>' +
+      '<p class="m-sub">管家按开关自动干活；手动仍然更划算（手动浇水 +20% 还有经验），管家只收一点跑腿费</p>' +
+      rows +
+      '<button class="btn-ghost" data-action="closemodal" style="width:100%;">关闭</button>'
+    );
+  }
+
+  function buyMachine(id){
+    const m = MACHINE_MAP[id]; if (!m) return;
+    const lv = machLv(id);
+    if (lv >= m.max) return;
+    const cost = machCost(m);
+    if (state.coins < cost) { sfx('error'); toast('金币不够，还差 🪙' + fmt(cost - state.coins)); return; }
+    state.coins -= cost;
+    if (!state.mach) state.mach = { tractor: 0, sprinkler: 0, harvester: 0 };
+    state.mach[id] = lv + 1;
+    sfx('harvest');
+    toast(m.emoji + ' ' + m.name + ' ' + (lv === 0 ? '到手！' : '研发到 Lv.' + (lv + 1) + '！'));
+    openMachSheet();
+    renderCurrent(); save();
+  }
+
+  function openMachSheet(){
+    const baseUnlocked = state.plots.slice(0, BASE_PLOTS).filter(p => !p.locked).length;
+    const reclaimed = state.plots.slice(BASE_PLOTS).filter(p => !p.locked).length;
+    const rows = MACHINES.map(function(m){
+      const lv = machLv(m.id), maxed = lv >= m.max, cost = machCost(m);
+      return '<div class="land-item">' +
+        '<div class="li-ic">' + m.emoji + '</div>' +
+        '<div class="li-info"><div class="li-name">' + m.name + ' Lv.' + lv + '/' + m.max + '</div>' +
+        '<div class="li-sub">' + m.desc(lv) + '</div></div>' +
+        (maxed ? '<span class="li-max">MAX</span>' : '<button class="li-btn" data-action="machup" data-id="' + m.id + '">' + (lv ? '研发' : '购买') + ' 🪙' + fmt(cost) + '</button>') +
+      '</div>';
+    }).join('');
+    openModal(
+      '<h2 class="m-title">🚜 农机研发中心</h2>' +
+      '<p class="m-sub">基础 16 块地全开垦后，用拖拉机翻垦农场南边的 8 块荒地（基础地 ' + baseUnlocked + '/16 · 荒地 ' + reclaimed + '/8）</p>' +
+      '<div class="land-list">' + rows + '</div>' +
+      '<p class="m-sub" style="margin-top:8px;">开垦荒地 = 16 块基础地全开垦 + 拖拉机等级达标 + 金币</p>' +
+      '<button class="btn-ghost" data-action="closemodal" style="width:100%;">关闭</button>'
+    );
+  }
+
   /* ================= 主循环 ================= */
   function tick(){
     if (!state) return;
     const now = Date.now();
     for (const p of state.plots) {
       if (!p.locked && p.crop && p.progress < 1) advancePlot(p, now);
+    }
+    if (now - lastAutoAt > 1200) {
+      lastAutoAt = now;
+      const ar = autoRun();
+      if (ar.h || ar.w || ar.s) {
+        renderHUD();
+        if (currentTab === 'farm') { renderDock(); renderAllPlots(now); } else renderCurrent();
+        save();
+      }
     }
     if (now - (state.marketAt || 0) > 5 * 60 * 1000) {
       rollMarket(now);
@@ -2291,7 +2518,7 @@ for (const u of [
       if (neighborOpen) refreshNeighborModal();
     }
     if (currentTab === 'farm') {
-      for (let i = 0; i < 16; i++) updatePlotCell(i, now);
+      for (let i = 0; i < PLOT_TOTAL; i++) updatePlotCell(i, now);
       const hb = document.getElementById('btnHarvestAll');
       if (hb) {
         let anyReady = false;
@@ -2914,7 +3141,7 @@ for (const u of [
     T.stone = makeCanvasTex(128, 128, function(x){
       x.fillStyle = '#f2eee6'; x.fillRect(0, 0, 128, 128);
       for (let i = 0; i < 120; i++) { x.fillStyle = srand() < 0.55 ? 'rgba(98,90,78,.13)' : 'rgba(255,255,250,.22)'; const r = 3 + srand() * 10; x.beginPath(); x.ellipse(srand() * 128, srand() * 128, r, r * 0.6, srand() * 3, 0, 6.3); x.fill(); }
-      for (let i = 0; i < 16; i++) { x.strokeStyle = 'rgba(92,84,72,.15)'; x.lineWidth = 1; x.beginPath(); const px = srand() * 128, py = srand() * 128; x.moveTo(px, py); x.lineTo(px + sr(-14, 14), py + sr(-8, 8)); x.stroke(); }
+      for (let ci = 0; ci < 16; ci++) { x.strokeStyle = 'rgba(92,84,72,.15)'; x.lineWidth = 1; x.beginPath(); const px = srand() * 128, py = srand() * 128; x.moveTo(px, py); x.lineTo(px + sr(-14, 14), py + sr(-8, 8)); x.stroke(); }
     });
     T.fert = makeCanvasTex(128, 128, function(x){
       x.fillStyle = '#4d3e30'; x.fillRect(0, 0, 128, 128);
@@ -3086,9 +3313,23 @@ for (const u of [
     })();
     FARM.soilTpl = soilTpl;
 
-    for (let i = 0; i < 16; i++) {
-      const r = Math.floor(i / 4), c = i % 4;
-      const px = (c - 1.5) * 1.92, pz = (r - 1.5) * 1.92;
+    /* 荒地模板：碎石 + 荒草土台，开垦后才变成农田 */
+    const wasteTpl = new THREE.Group();
+    const wasteMat = new THREE.MeshStandardMaterial({ color: '#978a6e', map: FARM.tex.stone, bumpMap: FARM.tex.stone, bumpScale: 0.3, roughness: 0.98, envMap: FARM.envMap, envMapIntensity: 0.16 });
+    const wslab = new THREE.Mesh(slabGeo, wasteMat); wslab.castShadow = true; wslab.receiveShadow = true; wasteTpl.add(wslab);
+    [[-0.55, -0.5, 0.24], [0.5, 0.42, 0.2], [0.28, -0.56, 0.16], [-0.4, 0.52, 0.15]].forEach(function(rk, k){
+      const rock = new THREE.Mesh(FARM.geo.sphLo, fwMat(k % 2 ? '#9b9484' : '#8f8878', { roughness: 0.95, flatShading: true }));
+      rock.position.set(rk[0], 0.46 + rk[2] * 0.35, rk[1]); rock.scale.set(rk[2], rk[2] * 0.7, rk[2] * 0.85); rock.castShadow = true; wasteTpl.add(rock);
+    });
+    [[-0.62, 0.1], [-0.15, -0.2], [0.2, 0.6], [0.66, -0.1], [-0.32, 0.62], [0.5, -0.62], [0.02, 0.18]].forEach(function(p, k){
+      const weed = new THREE.Mesh(FARM.geo.cone, fwMat(k % 2 ? '#75854e' : '#88985c', { roughness: 0.95 }));
+      weed.position.set(p[0], 0.56, p[1]); weed.scale.set(0.08, 0.3 + (k % 3) * 0.08, 0.08); weed.rotation.z = sr(-0.35, 0.35); weed.castShadow = true; wasteTpl.add(weed);
+    });
+
+    for (let i = 0; i < PLOT_TOTAL; i++) {
+      const c = i % 4;
+      const px = (c - 1.5) * 1.92;
+      const pz = i < BASE_PLOTS ? (Math.floor(i / 4) - 1.5) * 1.92 : (7.05 + Math.floor((i - BASE_PLOTS) / 4) * 1.92);
       FARM.plotWorld[i] = { x: px, z: pz };
       const g = new THREE.Group(); g.position.set(px, 0, pz);
 
@@ -3108,6 +3349,10 @@ for (const u of [
         weed.position.set(sr(-0.5, 0.5), 0.54, sr(-0.5, 0.5));
         weed.scale.set(0.09, 0.24, 0.09); weed.rotation.z = sr(-0.3, 0.3);
         dark.add(weed);
+      }
+      if (i >= BASE_PLOTS) {
+        while (dark.children.length) dark.remove(dark.children[0]);
+        wasteTpl.children.forEach(function(ch){ dark.add(ch.clone(true)); });
       }
 
       const slot = new THREE.Group(); slot.position.y = 0.40;
@@ -3468,7 +3713,7 @@ for (const u of [
 
   function syncPlotVisuals(){
     if (!FARM.ready || !state) return;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const p = state.plots[i];
       if (!p) continue;
       const base = FARM.plotBases[i];
@@ -3496,12 +3741,13 @@ for (const u of [
         }
       }
     }
+    if (FARM.tractor) FARM.tractor.visible = machLv('tractor') > 0;
   }
 
   function updateMarkers3D(){
     if (!FARM.ready || !state) return;
     const cam = FARM.camera, W = FARM.W, H = FARM.H, v = FARM.tmpV;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const m = FARM.markers[i]; if (!m) continue;
       const p = state.plots[i]; if (!p) continue;
       const w = FARM.plotWorld[i];
@@ -3662,6 +3908,41 @@ for (const u of [
     return g;
   }
 
+  function makeTractor3D(){
+    const g = new THREE.Group();
+    const red = fwMat('#c94b3b', { roughness: 0.5 }), redD = fwMat('#a8382c', { roughness: 0.55 }), dark = fwMat('#3a332b', { roughness: 0.85 });
+    const tire = fwMat('#3a3128', { roughness: 0.95 }), cream = fwMat('#f5ead2', { roughness: 0.6 }), metal = fwMat('#8f8f8f', { roughness: 0.4, metalness: 0.55 });
+    g.add(fwMesh('box', redD, 0, 0.62, 0, 0.72, 0.3, 1.66));
+    g.add(fwMesh('box', red, 0, 0.92, 0.58, 0.6, 0.42, 0.92));
+    g.add(fwMesh('box', redD, 0, 0.66, 1.07, 0.64, 0.5, 0.12));
+    g.add(fwMesh('box', cream, 0, 1.15, 0.58, 0.62, 0.07, 0.86));
+    g.add(fwMesh('box', dark, 0, 1.0, -0.26, 0.5, 0.14, 0.44));
+    g.add(fwMesh('box', red, 0, 1.22, -0.5, 0.56, 0.44, 0.28));
+    g.add(fwMesh('cyl', dark, 0, 1.1, 0.12, 0.03, 0.44, 0.03, 0.55, 0, 0));
+    g.add(fwMesh('torus', dark, 0, 1.3, 0.0, 0.16, 0.16, 0.5, -0.85, 0, 0));
+    g.add(fwMesh('cyl', metal, 0.36, 1.4, 0.82, 0.045, 0.56, 0.045));
+    g.add(fwMesh('cyl', dark, 0.36, 1.7, 0.82, 0.07, 0.1, 0.07));
+    [-0.3, 0.3].forEach(function(x){
+      [-0.6, -0.06].forEach(function(z){ g.add(fwMesh('cyl', redD, x, 1.48, z, 0.03, 0.62, 0.03)); });
+    });
+    g.add(fwMesh('box', red, 0, 1.82, -0.33, 0.76, 0.08, 0.76));
+    [-0.52, 0.52].forEach(function(x){
+      const rear = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.28, 20), tire);
+      rear.rotation.z = Math.PI / 2; rear.position.set(x, 0.44, -0.4); rear.castShadow = true; g.add(rear);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.3, 14), cream);
+      hub.rotation.z = Math.PI / 2; hub.position.set(x, 0.44, -0.4); g.add(hub);
+    });
+    [-0.42, 0.42].forEach(function(x){
+      const fw = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.2, 16), tire);
+      fw.rotation.z = Math.PI / 2; fw.position.set(x, 0.26, 0.76); fw.castShadow = true; g.add(fw);
+    });
+    const hl = new THREE.MeshStandardMaterial({ color: '#fff0be', emissive: '#ffbe4a', emissiveIntensity: 0.15, roughness: 0.35 });
+    FARM.lampMats.push(hl);
+    [-0.2, 0.2].forEach(function(x){ g.add(fwMesh('sph', hl, x, 0.88, 1.15, 0.09, 0.09, 0.06, 0, 0, 0, false)); });
+    g.add(blobMesh(1.05, 1.15));
+    return g;
+  }
+
   function makeScarecrow3D(){
     const g = new THREE.Group();
     const wood = fwMat('#8a5a2f'), straw = fwMat('#e8c468'), cloth = fwMat('#d06a55'), cloth2 = fwMat('#5f7fb0'), skin = fwMat('#f2d8a6'), hat = fwMat('#c9a05a');
@@ -3796,7 +4077,7 @@ for (const u of [
     const stoneMat2 = fwMat('#dcc795', { roughness: 0.95 });
     const routes = [
       [[-0.95, 5.3], [-2.2, 6.3], [-4.4, 6.0], [-5.9, 3.6], [-6.2, 0.6], [-5.4, -1.8], [-4.4, -3.6]],
-      [[0.95, 5.3], [2.4, 5.7], [4.2, 5.1], [5.4, 4.0], [5.85, 3.75]]
+      [[0.95, 5.3], [2.1, 5.2], [3.6, 4.85], [4.7, 4.3], [5.5, 3.9], [5.85, 3.75]]
     ];
     routes.forEach(function(pts){
       const curve = new THREE.CatmullRomCurve3(pts.map(function(p){ return new THREE.Vector3(p[0], 0.02, p[1]); }));
@@ -3822,6 +4103,8 @@ for (const u of [
       if (Math.hypot(x + 5.9, z - 4.9) < 1.35) return true;
       if (Math.hypot(x - 4.5, z - 5.85) < 1.15) return true;
       if (Math.hypot(x, z) > 11.55) return true;
+      if (x > -4.1 && x < 4.1 && z > 5.3 && z < 10.35) return true;
+      if (Math.hypot(x - 5.15, z - 7.6) < 1.7) return true;
       return false;
     }
     const dummy = new THREE.Object3D();
@@ -3875,7 +4158,7 @@ for (const u of [
       addBlob(b[0], b[1], 0.78 * b[2], 0.66 * b[2]);
     });
 
-    [[-7.6, 5.9, 0.5], [7.9, 6.1, 0.42], [-2.9, 8.2, 0.36], [2.2, 8.4, 0.3], [9.3, -4.6, 0.5], [-9.6, -4.2, 0.45], [10.6, -6.2, 0.5], [-10.8, 0.4, 0.42], [4.4, 9.6, 0.4], [-4.6, 9.5, 0.38], [10.9, 2.4, 0.42], [-10.5, -6.6, 0.45]].forEach(function(r, k){
+    [[-7.6, 5.9, 0.5], [7.9, 6.1, 0.42], [-5.1, 8.6, 0.36], [7.6, 9.2, 0.3], [9.3, -4.6, 0.5], [-9.6, -4.2, 0.45], [10.6, -6.2, 0.5], [-10.8, 0.4, 0.42], [4.4, 9.6, 0.4], [-4.6, 9.5, 0.38], [10.9, 2.4, 0.42], [-10.5, -6.6, 0.45]].forEach(function(r, k){
       const rock = new THREE.Mesh(FARM.geo.sphLo, fwMat(k % 2 ? '#b5ad9c' : '#9f9787', { roughness: 0.95, flatShading: true }));
       rock.position.set(r[0], r[2] * 0.45, r[1]);
       rock.scale.set(r[2], r[2] * 0.62, r[2] * 0.85);
@@ -3899,6 +4182,9 @@ for (const u of [
     scene.add(makeLamp3D(5.5, 5.3, -0.4));
     addBlob(5.5, 5.3, 0.45, 0.45);
     scene.add(makePond3D());
+
+    const tractor = makeTractor3D(); tractor.position.set(5.15, 0, 7.6); tractor.rotation.y = -1.15; tractor.visible = false; scene.add(tractor);
+    FARM.tractor = tractor;
 
     const baseDuck = makeDuck3D('#ffffff', 1.05);
     scene.add(baseDuck);
@@ -3940,7 +4226,7 @@ for (const u of [
       scene.add(tr);
     }
     /* 院子里的三只小母鸡，会慢悠悠散步、低头啄食 */
-    [[2.5, 6.9, '#fffaf0'], [3.5, 6.1, '#ffe9c9'], [-2.3, 7.2, '#fff2d6']].forEach(function(c, k){
+    [[-4.8, 6.5, '#fffaf0'], [-4.3, 7.7, '#ffe9c9'], [-5.1, 5.6, '#fff2d6']].forEach(function(c, k){
       const cg = makeChicken3D(c[2]); cg.position.set(c[0], 0, c[1]); cg.rotation.y = k * 1.9; scene.add(cg);
       FARM.chickens.push({ g: cg, cx: c[0], cz: c[1], rx: 0.85 + k * 0.18, rz: 0.55 + k * 0.12, sp: 0.32 + k * 0.09, ph: k * 2.1 });
     });
@@ -4296,7 +4582,7 @@ for (const u of [
 
     if (FARM.pondMat) FARM.pondMat.emissiveIntensity = 0.16 + 0.1 * Math.sin(t * 1.2);
 
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const slot = FARM.plotSlots[i], halo = FARM.plotHalos[i];
       if (!slot) continue;
       const p = state.plots[i];
@@ -4416,7 +4702,7 @@ for (const u of [
     const px = cx - rect.left, py = cy - rect.top;
     let best = -1, bestD = cell * 0.74;
     const tmp = [0, 0];
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < PLOT_TOTAL; i++) {
       const p = state.plots[i], w = FARM.plotWorld[i];
       let lift = 0.42;
       if (p && !p.locked && p.crop) lift = p.progress >= 1 ? 1.05 : 0.78;
@@ -4442,6 +4728,7 @@ for (const u of [
         advancePlot(p, now);
       }
     });
+    const autoOff = autoRun();
     ensureOrders();
     if (!state.marketAt || now - state.marketAt > 5 * 60 * 1000) rollMarket(now);
     ensureNeighbors(now);
@@ -4459,6 +4746,9 @@ for (const u of [
       setTimeout(openWelcome, 350);
     } else if (away > 120000 && hadGrowing) {
       toast('🌾 欢迎回来！你不在的 ' + Math.round(away / 60000) + ' 分钟里，作物也在努力长大～');
+    }
+    if (autoOff.h || autoOff.w || autoOff.s) {
+      setTimeout(function(){ toast('🤖 管家离线自动：收获 ' + autoOff.h + ' · 浇水 ' + autoOff.w + ' · 播种 ' + autoOff.s); }, 700);
     }
     save();
   }
