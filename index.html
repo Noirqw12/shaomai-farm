@@ -658,10 +658,10 @@ for (const u of [
   ];
 
   const FRIENDS = [
-    { id: 'jindao', name: '金导', emoji: '👨‍🏫', title: '导师', color: '#4f7fd0', line: '论文先放一放，来我农场摘点菜补补脑子～' },
-    { id: 'huang',  name: '黄总', emoji: '🤵', title: '老总', color: '#c08a1e', line: '年轻人随便摘，别跟我客气！' },
-    { id: 'ok',     name: 'OK',  emoji: '🫡', title: 'OK哥', color: '#3a9e66', line: 'OK OK，随便摘，都 OK！' },
-    { id: 'baozi',  name: '包子', emoji: '🥟', title: '包子铺', color: '#d96f4a', line: '刚出笼的包子，换你一颗菜～' }
+    { id: 'jindao', name: '金导', emoji: '😎', color: '#4f7fd0', line: '来我农场摘点菜吧～' },
+    { id: 'huang',  name: '黄总', emoji: '🤵', color: '#c08a1e', line: '年轻人随便摘，别跟我客气！' },
+    { id: 'ok',     name: 'OK',  emoji: '🫡', color: '#3a9e66', line: 'OK OK，随便摘，都 OK！' },
+    { id: 'baozi',  name: '包子', emoji: '🥟', color: '#d96f4a', line: '刚出笼的包子，换你一颗菜～' }
   ];
 
   /* 土地等级：1 黄土地 → 2 肥沃黑土 → 3 金穗灵田 → 4 钻石田 */
@@ -1366,7 +1366,7 @@ for (const u of [
     }).join('');
     const of = friendByName(o.from);
     return '<div class="order-card">' +
-      '<div class="oc-top"><span class="oc-from"><span class="oc-ava"' + (of ? ' style="background:' + of.color + '"' : '') + '>' + (of ? of.emoji : '👤') + '</span><span class="oc-fname">' + o.from + (of ? '<small>' + of.title + '</small>' : '') + '</span> 的订单</span><span class="oc-reward">🪙 ' + fmt(o.coins) + ' · ⭐ ' + o.xp + '</span></div>' +
+      '<div class="oc-top"><span class="oc-from"><span class="oc-ava"' + (of ? ' style="background:' + of.color + '"' : '') + '>' + (of ? of.emoji : '👤') + '</span><span class="oc-fname">' + o.from + '</span> 的订单</span><span class="oc-reward">🪙 ' + fmt(o.coins) + ' · ⭐ ' + o.xp + '</span></div>' +
       '<div class="oc-reqs">' + reqs + '</div>' +
       '<button class="oc-btn' + (ok ? '' : ' off') + '" data-action="deliver" data-id="' + o.id + '"' + (ok ? '' : ' disabled') + '>' + (ok ? '✅ 交付订单' : '还差一点货') + '</button>' +
     '</div>';
@@ -1575,7 +1575,7 @@ for (const u of [
       '<div class="nb-tabs">' + tabs + '</div>' +
       '<div class="nb-banner" style="background:' + f.color + '1c;border-color:' + f.color + '55">' +
         '<span class="nb-bava" style="background:' + f.color + '">' + f.emoji + '</span>' +
-        '<div class="nb-btxt"><b>' + f.name + '<small>' + f.title + '</small></b><span>' + f.line + '</span></div>' +
+        '<div class="nb-btxt"><b>' + f.name + '</b><span>' + f.line + '</span></div>' +
       '</div>' +
       '<div class="nb-grid">' + grid + '</div>' +
       '<div class="nb-foot">' + f.name + ' 家还能摘 <b>' + N.left + '</b> 个 · <span id="nbTimer">' + fmtTime(remain / 1000) + '</span> 后刷新</div>' +
