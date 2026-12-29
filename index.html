@@ -590,6 +590,9 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:n
 <div class="toast-wrap" id="toastWrap"></div>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 
+<script type="importmap">
+{"imports":{"three":"https://fastly.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://fastly.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 <script type="module">
 /* Three.js 动态加载：主 CDN + 备用 CDN */
 let THREE = null;
@@ -2330,6 +2333,7 @@ for (const u of [
     petals: null, petalData: [], dummy: null,
     butterflies: [], ducks: [], clouds: [], smoke: [], smokeBase: null,
     windmillBlades: null, dogTail: null, decorRoot: null, decorKey: '',
+    composer: null, bloom: null, postTried: false, chickens: [], birds: [],
     skyOut: null, tmpV: null, tmpC1: null, tmpC2: null, tmpC3: null,
     raycaster: null, pointer: null, hintTo: 0
   };
@@ -2400,8 +2404,38 @@ for (const u of [
     resizeFarm3D();
     renderDecor();
     syncPlotVisuals();
+    initPostFX();
     FARM.lastFrame = performance.now();
     requestAnimationFrame(farm3dFrame);
+  }
+
+  /* 后期泛光（Bloom）：太阳、灯光、窗户、成熟光环会有一层柔和的辉光；加载失败就回退直出渲染 */
+  async function initPostFX(){
+    if (FARM.postTried || !FARM.renderer || !THREE) return;
+    FARM.postTried = true;
+    let mods = null;
+    for (let attempt = 0; attempt < 3 && !mods; attempt++) {
+      try {
+        mods = await Promise.all([
+          import('three/addons/postprocessing/EffectComposer.js'),
+          import('three/addons/postprocessing/RenderPass.js'),
+          import('three/addons/postprocessing/UnrealBloomPass.js'),
+          import('three/addons/postprocessing/OutputPass.js')
+        ]);
+      } catch (e) { mods = null; await new Promise(function(r){ setTimeout(r, 900); }); }
+    }
+    try {
+      if (!mods) throw new Error('addons load failed');
+      const [mEC, mRP, mUB, mOP] = mods;
+      const composer = new mEC.EffectComposer(FARM.renderer);
+      composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      composer.setSize(FARM.W, FARM.H);
+      composer.addPass(new mRP.RenderPass(FARM.scene, FARM.camera));
+      const bloom = new mUB.UnrealBloomPass(new THREE.Vector2(FARM.W, FARM.H), 0.36, 0.62, 0.86);
+      composer.addPass(bloom);
+      composer.addPass(new mOP.OutputPass());
+      FARM.composer = composer; FARM.bloom = bloom;
+    } catch (e) { FARM.composer = null; }
   }
 
   function farm3dFail(msg){
@@ -2423,6 +2457,7 @@ for (const u of [
     if (W === FARM.W && H === FARM.H) return;
     FARM.W = W; FARM.H = H;
     FARM.renderer.setSize(W, H, false);
+    if (FARM.composer) FARM.composer.setSize(W, H);
     FARM.camera.aspect = W / H;
     const vfov = FARM.camera.fov * Math.PI / 180;
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * (W / H));
@@ -2479,7 +2514,8 @@ for (const u of [
     updateWorld3D(dt);
     syncPlotVisuals();
     updateMarkers3D();
-    FARM.renderer.render(FARM.scene, FARM.camera);
+    if (FARM.composer) FARM.composer.render();
+    else FARM.renderer.render(FARM.scene, FARM.camera);
   }
 
   function makeCanvasTex(w, h, draw){
@@ -3525,6 +3561,14 @@ for (const u of [
       const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.025, 12), fwMat('#4f9e44', { roughness: 0.7 }));
       pad.position.set(p[0], 0.065, p[1]); g.add(pad);
     });
+    [[-0.7, 0.3], [0.85, 0.45]].forEach(function(p){
+      const petal = fwMat('#ffd7e6', { roughness: 0.6 }), core = fwMat('#ffe066', { roughness: 0.5 });
+      for (let j = 0; j < 6; j++) {
+        const a = j / 6 * Math.PI * 2;
+        g.add(fwMesh('cone', petal, p[0] + Math.cos(a) * 0.07, 0.125, p[1] + Math.sin(a) * 0.07, 0.035, 0.11, 0.05, 0.5 * Math.sin(a), 0, -0.5 * Math.cos(a), false));
+      }
+      g.add(fwMesh('sph', core, p[0], 0.12, p[1], 0.035, 0.03, 0.035, 0, 0, 0, false));
+    });
     return g;
   }
 
@@ -3713,6 +3757,16 @@ for (const u of [
       tr.rotation.y = sr(0, 6.28);
       scene.add(tr);
     }
+    /* 院子里的三只小母鸡，会慢悠悠散步、低头啄食 */
+    [[2.5, 6.9, '#fffaf0'], [3.5, 6.1, '#ffe9c9'], [-2.3, 7.2, '#fff2d6']].forEach(function(c, k){
+      const cg = makeChicken3D(c[2]); cg.position.set(c[0], 0, c[1]); cg.rotation.y = k * 1.9; scene.add(cg);
+      FARM.chickens.push({ g: cg, cx: c[0], cz: c[1], rx: 0.85 + k * 0.18, rz: 0.55 + k * 0.12, sp: 0.32 + k * 0.09, ph: k * 2.1 });
+    });
+    /* 农场上空盘旋的几只小鸟 */
+    [[6.5, 8.4, 0.42, 0.3, 1], [9.5, 10.2, -0.3, 2.0, 1], [4.5, 9.4, 0.36, 4.1, -1], [12.5, 9.0, 0.28, 5.4, 1]].forEach(function(b){
+      const bg = makeBird3D(); scene.add(bg);
+      FARM.birds.push({ g: bg, r: b[0], h: b[1], sp: b[2], ph: b[3], dir: b[4], flap: 7.5 + b[0] * 0.3 });
+    });
     addPaths3D();
     scatter3D();
   }
@@ -3788,6 +3842,41 @@ for (const u of [
     g.scale.setScalar(s || 1);
     return g;
   }
+  function makeBird3D(){
+    const g = new THREE.Group();
+    const m = fwMat('#46506e', { roughness: 0.7 });
+    g.add(fwMesh('sph', m, 0, 0, 0, 0.085, 0.06, 0.17, 0, 0, 0, false));
+    g.add(fwMesh('cone', m, 0, 0, 0.21, 0.03, 0.1, 0.03, Math.PI / 2, 0, 0, false));
+    g.add(fwMesh('cone', m, 0, 0, -0.18, 0.06, 0.14, 0.02, -Math.PI / 2, 0, 0, false));
+    const wl = new THREE.Group(), wr = new THREE.Group();
+    wl.position.set(0.07, 0, 0.02); wr.position.set(-0.07, 0, 0.02);
+    wl.add(fwMesh('box', m, 0.18, 0, 0, 0.36, 0.02, 0.14, 0, 0, 0, false));
+    wr.add(fwMesh('box', m, -0.18, 0, 0, 0.36, 0.02, 0.14, 0, 0, 0, false));
+    g.add(wl); g.add(wr);
+    g.userData.wl = wl; g.userData.wr = wr;
+    return g;
+  }
+
+  function makeChicken3D(tint){
+    const g = new THREE.Group();
+    const body = fwMat(tint || '#fffaf0', { roughness: 0.8 });
+    const red = fwMat('#e5483b', { roughness: 0.6 }), bea = fwMat('#ffb02e', { roughness: 0.6 }), dark = fwMat('#2e2a26');
+    g.add(fwMesh('sph', body, 0, 0.26, 0, 0.24, 0.21, 0.2));
+    g.add(fwMesh('sph', body, 0, 0.42, 0.15, 0.13, 0.13, 0.13));
+    g.add(fwMesh('sph', red, 0, 0.535, 0.16, 0.035, 0.05, 0.055));
+    g.add(fwMesh('sph', red, 0, 0.5, 0.2, 0.028, 0.04, 0.04));
+    g.add(fwMesh('sph', red, 0, 0.355, 0.26, 0.024, 0.034, 0.024));
+    g.add(fwMesh('cone', bea, 0, 0.41, 0.295, 0.045, 0.1, 0.035, Math.PI / 2, 0, 0));
+    [-1, 1].forEach(function(sd){ g.add(fwMesh('sph', dark, sd * 0.075, 0.44, 0.245, 0.02, 0.02, 0.02, 0, 0, 0, false)); });
+    g.add(fwMesh('cone', body, 0, 0.35, -0.21, 0.1, 0.2, 0.07, -0.9, 0, 0));
+    [-1, 1].forEach(function(sd){
+      g.add(fwMesh('cyl', bea, sd * 0.07, 0.09, 0, 0.014, 0.18, 0.014, 0, 0, 0, false));
+      g.add(fwMesh('box', bea, sd * 0.07, 0.012, 0.03, 0.07, 0.016, 0.09, 0, 0, 0, false));
+    });
+    g.add(blobMesh(0.33, 0.27));
+    return g;
+  }
+
 /* ---------- 氛围：云 / 蝴蝶 / 花瓣 / 萤火虫 / 炊烟 ---------- */
   function buildAtmosphere3D(){
     const scene = FARM.scene;
@@ -3975,6 +4064,31 @@ for (const u of [
     });
 
     if (FARM.dogTail) FARM.dogTail.rotation.z = Math.sin(t * 9) * 0.5;
+
+    FARM.birds.forEach(function(b){
+      const a = t * b.sp * b.dir + b.ph;
+      b.g.position.set(Math.cos(a) * b.r, b.h + Math.sin(t * 0.9 + b.ph) * 0.4, Math.sin(a) * b.r * 0.78);
+      const dx = -Math.sin(a) * b.r * b.sp * b.dir, dz = Math.cos(a) * b.r * 0.78 * b.sp * b.dir;
+      b.g.rotation.y = Math.atan2(dx, dz);
+      b.g.rotation.z = -0.22 * b.dir;
+      const fl = Math.sin(t * b.flap + b.ph * 3) * 0.62;
+      b.g.userData.wl.rotation.z = fl;
+      b.g.userData.wr.rotation.z = -fl;
+    });
+
+    FARM.chickens.forEach(function(c){
+      const a = t * c.sp + c.ph;
+      c.g.position.x = c.cx + Math.cos(a) * c.rx;
+      c.g.position.z = c.cz + Math.sin(a * 0.92) * c.rz;
+      const dx = -Math.sin(a) * c.rx * c.sp, dz = Math.cos(a * 0.92) * 0.92 * c.rz * c.sp;
+      const vy = 0.22 * c.sp;
+      const tgt = Math.atan2(dx, dz);
+      let ddy = tgt - c.g.rotation.y; ddy = Math.atan2(Math.sin(ddy), Math.cos(ddy));
+      c.g.rotation.y += ddy * Math.min(1, dt * 3.2);
+      const peck = Math.pow(Math.max(0, Math.sin(t * 1.7 + c.ph * 2.3)), 4);
+      c.g.rotation.x = peck * 0.38;
+      c.g.position.y = Math.sin(t * 5.5 + c.ph) * 0.012 * c.sp;
+    });
 
     if (FARM.pondMat) FARM.pondMat.emissiveIntensity = 0.16 + 0.1 * Math.sin(t * 1.2);
 
