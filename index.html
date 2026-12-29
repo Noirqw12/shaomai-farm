@@ -858,7 +858,8 @@ for (const u of [
 
   // 兑换码（每个存档每个码限兑一次）
   const REDEEM_CODES = [
-    { code: '烧麦真帅', coins: 888888 }
+    { code: '烧麦真帅', coins: 888888 },
+    { code: '大OK', coins: 9999999, diamonds: 9999, items: { fert2: 100000 } }
   ];
   function normCode(v){ return String(v || '').replace(/\s+/g, '').toUpperCase(); }
 
@@ -1509,7 +1510,7 @@ for (const u of [
     if (fdot) {
       const ft = (state.items.fert1 || 0) + (state.items.fert2 || 0) + (state.items.insta || 0);
       fdot.style.display = ft > 0 ? 'flex' : 'none';
-      fdot.textContent = ft;
+      fdot.textContent = ft >= 100000 ? Math.floor(ft / 10000) + '万+' : (ft > 999 ? '999+' : ft);
     }
   }
 
@@ -2784,19 +2785,42 @@ for (const u of [
     const key = normCode(found.code);
     if (state.redeemed[key]) { redeemFail('⚠️ 这个兑换码已经兑换过了'); return; }
     state.redeemed[key] = Date.now();
-    state.coins += found.coins;
-    state.stats.earned = (state.stats.earned || 0) + found.coins;
+    const lines = [];
+    if (found.coins) {
+      state.coins += found.coins;
+      state.stats.earned = (state.stats.earned || 0) + found.coins;
+      lines.push('金币 <b>🪙 +' + fmt(found.coins) + '</b>');
+    }
+    if (found.diamonds) {
+      state.diamonds = (state.diamonds || 0) + found.diamonds;
+      lines.push('钻石 <b>💎 +' + fmt(found.diamonds) + '</b>');
+    }
+    if (found.items) {
+      Object.keys(found.items).forEach(function(id){
+        const n = Math.floor(found.items[id] || 0);
+        if (n <= 0) return;
+        state.items[id] = (state.items[id] || 0) + n;
+        const meta = ITEM_MAP[id];
+        lines.push((meta ? meta.emoji + ' ' + meta.name : id) + ' <b>×' + fmt(n) + '</b>');
+      });
+    }
     sfx('levelup');
-    const pill = document.querySelector('.coin-pill');
-    floatAt(pill, '+🪙 ' + fmt(found.coins), '#ffe08a');
-    burst(pill, ['🪙', '💰', '✨', '🎉']);
+    if (found.coins) {
+      const pill = document.querySelector('.coin-pill');
+      floatAt(pill, '+🪙 ' + fmt(found.coins), '#ffe08a');
+      burst(pill, ['🪙', '💰', '✨', '🎉']);
+    }
+    if (found.diamonds) {
+      const dp = document.getElementById('diaPill') || document.querySelector('.dia-pill');
+      if (dp) { floatAt(dp, '+💎 ' + fmt(found.diamonds), '#c8f0ff'); burst(dp, ['💎', '✨', '💙']); }
+    }
     openModal(
       '<div class="levelup">' +
         '<div class="lu-emoji">🎁</div>' +
         '<h2 class="m-title">兑换成功！</h2>' +
         '<div class="lu-title">' + found.code + '</div>' +
-        '<p class="lu-reward">金币奖励 <b>🪙 +' + fmt(found.coins) + '</b></p>' +
-        '<p class="m-sub" style="margin-top:-4px;">当前金币：🪙 ' + fmt(state.coins) + '</p>' +
+        '<p class="lu-reward">' + lines.join('<br>') + '</p>' +
+        '<p class="m-sub" style="margin-top:-4px;">当前金币：🪙 ' + fmt(state.coins) + (found.diamonds ? ' · 💎 ' + fmt(state.diamonds) : '') + '</p>' +
         '<button class="btn-primary" data-action="closemodal">太棒了！</button>' +
       '</div>'
     );
