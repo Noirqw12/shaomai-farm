@@ -2358,6 +2358,30 @@ for (const u of [
   function fwClamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function smooth01(x){ x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
 
+  /* 程序化环境反射贴图：给金属/果实/水面一层柔和天光反射，PBR 质感更立体 */
+  function initEnvMap3D(){
+    try {
+      const pm = new THREE.PMREMGenerator(FARM.renderer);
+      const es = new THREE.Scene();
+      const geo = new THREE.SphereGeometry(10, 24, 16);
+      const pos = geo.attributes.position, cols = [];
+      const cTop = new THREE.Color('#a6c8e4'), cHor = new THREE.Color('#ece8dc'), cGnd = new THREE.Color('#728c66');
+      const tmp = new THREE.Color();
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i) / 10;
+        if (y > 0) tmp.copy(cHor).lerp(cTop, Math.pow(y, 0.55)); else tmp.copy(cHor).lerp(cGnd, Math.pow(-y, 0.5));
+        cols.push(tmp.r, tmp.g, tmp.b);
+      }
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+      es.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true })));
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(1.7, 12, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(4.2, 3.7, 3.0) }));
+      sp.position.set(4.5, 6.2, 5.0); es.add(sp);
+      const rt = pm.fromScene(es, 0.035);
+      FARM.envMap = rt.texture;
+      pm.dispose();
+    } catch (e) { FARM.envMap = null; }
+  }
+
   function initFarm3D(){
     const canvas = document.getElementById('farm3d');
     if (!canvas) return;
@@ -2378,6 +2402,8 @@ for (const u of [
     renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    FARM.aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
+    initEnvMap3D();
 
     FARM.scene = new THREE.Scene();
     FARM.scene.fog = new THREE.Fog(0xcfe9ff, 64, 250);
@@ -2433,7 +2459,7 @@ for (const u of [
       if (!mods) throw new Error('addons load failed');
       const [mEC, mRP, mUB, mOP] = mods;
       const composer = new mEC.EffectComposer(FARM.renderer);
-      composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       composer.setSize(FARM.W, FARM.H);
       composer.addPass(new mRP.RenderPass(FARM.scene, FARM.camera));
       const bloom = new mUB.UnrealBloomPass(new THREE.Vector2(FARM.W, FARM.H), 0.36, 0.62, 0.86);
@@ -2529,7 +2555,7 @@ for (const u of [
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = 4;
+    t.anisotropy = FARM.aniso || 4;
     return t;
   }
   function glowTexture(){
@@ -2640,6 +2666,11 @@ for (const u of [
     fill.position.set(-18, 9, -10);
     FARM.scene.add(fill); FARM.scene.add(fill.target);
     FARM.fill = fill;
+
+    /* 背面冷色轮廓光：给物体边缘一层天光勾边 */
+    const rim = new THREE.DirectionalLight('#bcd6ff', 0);
+    FARM.scene.add(rim); FARM.scene.add(rim.target);
+    FARM.rim = rim;
   }
 
   function skyAt3D(h, out){
@@ -2724,7 +2755,8 @@ for (const u of [
   function buildTerrain3D(){
     const scene = FARM.scene;
     const gtex = grassTexture(); gtex.repeat.set(78, 78);
-    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, bumpMap: gtex, bumpScale: 0.14, roughness: 0.97, metalness: 0, vertexColors: true });
+    const grassMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gtex, bumpMap: gtex, bumpScale: 0.14, roughness: 0.97, metalness: 0, vertexColors: true, envMap: FARM.envMap, envMapIntensity: 0.22 });
+    FARM.envMats = [{ m: grassMat, base: 0.22 }];
 
     /* 一整片连绵的草原：近处平坦，往外缓缓隆起成草坡，一直铺进雾里（不再是浮在水上的圆盘小岛） */
     const geo = new THREE.PlaneGeometry(320, 320, 140, 140);
@@ -2951,9 +2983,11 @@ for (const u of [
     let m = FARM.matCache[key];
     if (!m) {
       const o = Object.assign({ color: col, roughness: 0.84, metalness: 0 }, opt || {});
+      if (FARM.envMap && !o.envMap) { o.envMap = FARM.envMap; if (o.envMapIntensity == null) o.envMapIntensity = 0.42; }
       const d = (!opt && FARM.surfMap) ? FARM.surfMap[orig] : null;
       if (d && FARM.tex && FARM.tex[d[0]]) { o.map = FARM.tex[d[0]]; o.bumpMap = FARM.tex[d[0]]; o.bumpScale = d[1]; }
       m = new THREE.MeshStandardMaterial(o);
+      if (o.envMap) m.userData.envBase = o.envMapIntensity;
       FARM.matCache[key] = m;
     }
     return m;
@@ -2985,9 +3019,10 @@ for (const u of [
 
     const goldTex = soilTexture('gold');
     const darkTex = soilTexture('dark');
-    FARM.goldSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: goldTex, bumpMap: goldTex, bumpScale: 0.18, roughness: 0.95 });
-    FARM.darkSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: darkTex, bumpMap: darkTex, bumpScale: 0.18, roughness: 0.98 });
-    FARM.furrowMat = new THREE.MeshStandardMaterial({ color: '#e6ab60', roughness: 0.95 });
+    FARM.goldSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: goldTex, bumpMap: goldTex, bumpScale: 0.18, roughness: 0.95, envMap: FARM.envMap, envMapIntensity: 0.28 });
+    FARM.darkSoilMat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: darkTex, bumpMap: darkTex, bumpScale: 0.18, roughness: 0.98, envMap: FARM.envMap, envMapIntensity: 0.28 });
+    FARM.furrowMat = new THREE.MeshStandardMaterial({ color: '#e6ab60', roughness: 0.95, envMap: FARM.envMap, envMapIntensity: 0.28 });
+    FARM.envMats.push({ m: FARM.goldSoilMat, base: 0.28 }, { m: FARM.darkSoilMat, base: 0.28 }, { m: FARM.furrowMat, base: 0.28 });
 
     const slabGeo = makeSlabGeo(1.72, 1.72, 0.24, 0.25, 0.075);
     FARM.slabGeo = slabGeo;
@@ -3675,8 +3710,9 @@ for (const u of [
 
   function makePond3D(){
     const g = new THREE.Group(); g.position.set(6.0, 0, 2.6);
-    const pondMat = new THREE.MeshStandardMaterial({ color: '#63a3b6', roughness: 0.16, metalness: 0.15, emissive: '#1c586c', emissiveIntensity: 0.18, transparent: true, opacity: 0.94 });
+    const pondMat = new THREE.MeshStandardMaterial({ color: '#63a3b6', roughness: 0.14, metalness: 0.2, emissive: '#1c586c', emissiveIntensity: 0.18, transparent: true, opacity: 0.94, envMap: FARM.envMap, envMapIntensity: 0.9 });
     FARM.pondMat = pondMat;
+    if (FARM.envMats) FARM.envMats.push({ m: pondMat, base: 0.9 });
     const sandBase = new THREE.Mesh(new THREE.CircleGeometry(2.15, 26), fwMat('#e3d09a', { roughness: 1 }));
     sandBase.rotation.x = -Math.PI / 2; sandBase.scale.set(1, 0.76, 1); sandBase.position.y = 0.015; sandBase.receiveShadow = true; g.add(sandBase);
     const water = new THREE.Mesh(new THREE.CircleGeometry(1.86, 30), pondMat);
@@ -4128,6 +4164,17 @@ for (const u of [
     FARM.hemi.intensity = 0.42 + 0.72 * sky.dayF;
     FARM.ambient.intensity = 0.12 + 0.10 * sky.dayF;
     if (FARM.fill) { FARM.fill.intensity = 0.34 * sky.dayF; FARM.fill.visible = sky.dayF > 0.02; }
+    if (FARM.rim) {
+      FARM.rim.position.set(-sky.sunDir.x * 20, 9.5, -sky.sunDir.z * 20);
+      FARM.rim.intensity = 0.34 * sky.dayF + 0.12 * sky.nightF;
+      FARM.rim.visible = true;
+    }
+    /* 环境反射随昼夜衰减，夜里只留一点月光清辉 */
+    if (FARM.envMap) {
+      const envK = 0.22 + 0.78 * sky.dayF;
+      for (const mk in FARM.matCache) { const mm = FARM.matCache[mk]; if (mm.userData && mm.userData.envBase != null) mm.envMapIntensity = mm.userData.envBase * envK; }
+      if (FARM.envMats) for (let ei = 0; ei < FARM.envMats.length; ei++) FARM.envMats[ei].m.envMapIntensity = FARM.envMats[ei].base * envK;
+    }
 
     FARM.sunDisc.position.copy(sky.sunDir).multiplyScalar(186);
     FARM.sunDisc.lookAt(0, 0, 0);
